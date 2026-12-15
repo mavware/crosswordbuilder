@@ -3,6 +3,11 @@
 use App\Filament\Resources\Users\Pages\CreateUser;
 use App\Filament\Resources\Users\Pages\EditUser;
 use App\Filament\Resources\Users\Pages\ListUsers;
+use App\Filament\Resources\Users\RelationManagers\CrosswordsRelationManager;
+use App\Filament\Resources\Users\RelationManagers\PuzzleAttemptsRelationManager;
+use App\Filament\Resources\Users\UserResource;
+use App\Models\Crossword;
+use App\Models\PuzzleAttempt;
 use App\Models\User;
 use Filament\Actions\DeleteAction;
 use Livewire\Livewire;
@@ -235,4 +240,113 @@ test('edit form loads existing user data', function () {
             'email' => 'existing@example.com',
             'copyright_name' => 'My Copyright',
         ]);
+});
+
+test('user list shows built puzzles and puzzle attempts counts and sorts by them', function () {
+    $prolificBuilder = User::factory()->create(['name' => 'Builder User']);
+    $prolificSolver = User::factory()->create(['name' => 'Solver User']);
+
+    Crossword::factory()->count(3)->for($prolificBuilder)->create();
+    $otherCrossword = Crossword::factory()->for($prolificSolver)->create();
+
+    PuzzleAttempt::factory()->for($prolificBuilder)->for($otherCrossword)->create();
+    PuzzleAttempt::factory()->count(2)->for($prolificSolver)->create();
+
+    Livewire::test(ListUsers::class)
+        ->assertSuccessful()
+        ->assertTableColumnExists('crosswords_count')
+        ->assertTableColumnExists('puzzle_attempts_count')
+        ->assertTableColumnStateSet('crosswords_count', 3, record: $prolificBuilder)
+        ->assertTableColumnStateSet('puzzle_attempts_count', 1, record: $prolificBuilder)
+        ->assertTableColumnStateSet('crosswords_count', 1, record: $prolificSolver)
+        ->assertTableColumnStateSet('puzzle_attempts_count', 2, record: $prolificSolver)
+        ->sortTable('crosswords_count', 'desc')
+        ->assertCanSeeTableRecords([$prolificBuilder, $prolificSolver, $this->admin], inOrder: true)
+        ->sortTable('puzzle_attempts_count', 'desc')
+        ->assertCanSeeTableRecords([$prolificSolver, $prolificBuilder, $this->admin], inOrder: true);
+});
+
+test('edit user page renders built puzzles and puzzle attempts relation tabs', function () {
+    $user = User::factory()->create();
+    $crossword = Crossword::factory()->for($user)->create(['title' => 'User Built Puzzle']);
+    $otherCrossword = Crossword::factory()->create(['title' => 'Solved Target Puzzle']);
+    PuzzleAttempt::factory()->for($user)->for($otherCrossword)->completed()->create();
+
+    $this->get(UserResource::getUrl('edit', ['record' => $user]))
+        ->assertSuccessful()
+        ->assertSee('Built Puzzles')
+        ->assertSee('Puzzle Attempts')
+        ->assertSee('User Built Puzzle');
+
+    $this->get(UserResource::getUrl('edit', ['record' => $user, 'relation' => 1]))
+        ->assertSuccessful()
+        ->assertSee('Solved Target Puzzle');
+
+    Livewire::test(EditUser::class, ['record' => $user->id])
+        ->assertSuccessful()
+        ->assertSeeLivewire(CrosswordsRelationManager::class);
+});
+
+test('built puzzles relation manager lists only the user crosswords', function () {
+    $user = User::factory()->create();
+    $otherUser = User::factory()->create();
+
+    $publishedPuzzle = Crossword::factory()->for($user)->published()->create(['title' => 'Sunday Special']);
+    $draftPuzzle = Crossword::factory()->for($user)->create(['title' => 'Work In Progress']);
+    $otherUsersPuzzle = Crossword::factory()->for($otherUser)->create(['title' => 'Someone Elses Puzzle']);
+
+    Livewire::test(CrosswordsRelationManager::class, [
+        'ownerRecord' => $user,
+        'pageClass' => EditUser::class,
+    ])
+        ->assertSuccessful()
+        ->assertCanSeeTableRecords([$publishedPuzzle, $draftPuzzle])
+        ->assertCanNotSeeTableRecords([$otherUsersPuzzle])
+        ->searchTable('Sunday Special')
+        ->assertCanSeeTableRecords([$publishedPuzzle])
+        ->assertCanNotSeeTableRecords([$draftPuzzle])
+        ->resetTableFilters()
+        ->searchTable('')
+        ->filterTable('is_published', true)
+        ->assertCanSeeTableRecords([$publishedPuzzle])
+        ->assertCanNotSeeTableRecords([$draftPuzzle]);
+});
+
+test('puzzle attempts relation manager lists only the user attempts', function () {
+    $user = User::factory()->create();
+    $otherUser = User::factory()->create();
+
+    $firstPuzzle = Crossword::factory()->published()->create(['title' => 'Daily Mini']);
+    $secondPuzzle = Crossword::factory()->published()->create(['title' => 'Weekend Cryptic']);
+
+    $completedAttempt = PuzzleAttempt::factory()
+        ->for($user)
+        ->for($firstPuzzle)
+        ->completed()
+        ->create(['solve_time_seconds' => 125]);
+    $inProgressAttempt = PuzzleAttempt::factory()
+        ->for($user)
+        ->for($secondPuzzle)
+        ->create(['is_completed' => false]);
+    $otherUserAttempt = PuzzleAttempt::factory()
+        ->for($otherUser)
+        ->for($firstPuzzle)
+        ->completed()
+        ->create();
+
+    Livewire::test(PuzzleAttemptsRelationManager::class, [
+        'ownerRecord' => $user,
+        'pageClass' => EditUser::class,
+    ])
+        ->assertSuccessful()
+        ->assertCanSeeTableRecords([$completedAttempt, $inProgressAttempt])
+        ->assertCanNotSeeTableRecords([$otherUserAttempt])
+        ->assertTableColumnStateSet('solve_time_seconds', 125, record: $completedAttempt)
+        ->searchTable('Daily Mini')
+        ->assertCanSeeTableRecords([$completedAttempt])
+        ->assertCanNotSeeTableRecords([$inProgressAttempt])
+        ->searchTable('')
+        ->filterTable('is_completed', true)
+        ->assertCanSeeTableRecords([$completedAttempt])
+        ->assertCanNotSeeTableRecords([$inProgressAttempt]);
 });

@@ -1,0 +1,10 @@
+{
+  "toolPermission": "always-proceed",
+  "enableTerminalSandbox": true,
+  "model": "Gemini 4 Carbon (High)",
+  "colorScheme": "dark",
+  "enableTelemetry": false,
+  "trustedWorkspaces": [
+    "/Users/yourname/projects/my-app"
+  ]
+}

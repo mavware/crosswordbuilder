@@ -68,6 +68,10 @@ export function crosswordSolver({
         showShortcuts: false,
         // Virtual keyboard: false shows letters, true shows digits and symbols.
         virtualKeyboardSymbols: false,
+        virtualKeyboardHeight: 0,
+        mobileClueBottomPadding: 0,
+        _keyboardResizeObserver: null,
+        _onViewportResize: null,
         celebrationTime: '',
         shareCopied: false,
         persistence: persistence || null,
@@ -96,22 +100,43 @@ export function crosswordSolver({
 
             if (!this.solved) this._startTimer();
 
-            this._onVisibilityChange = () => {
-                if (document.hidden) {
-                    this._stopTimer();
-                } else if (!this.solved) {
-                    this._startTimer();
-                }
-            };
-            document.addEventListener('visibilitychange', this._onVisibilityChange);
+            if (typeof window !== 'undefined') {
+                this._onVisibilityChange = () => {
+                    if (document.hidden) {
+                        this._stopTimer();
+                    } else if (!this.solved) {
+                        this._startTimer();
+                    }
+                };
+                document.addEventListener('visibilitychange', this._onVisibilityChange);
+
+                this._onViewportResize = () => this._syncVirtualKeyboardMetrics();
+                window.addEventListener('resize', this._onViewportResize);
+
+                this.$nextTick(() => {
+                    this._syncVirtualKeyboardMetrics();
+                    if (typeof ResizeObserver !== 'undefined' && this.$refs?.virtualKeyboard) {
+                        this._keyboardResizeObserver = new ResizeObserver(() => {
+                            this._syncVirtualKeyboardMetrics();
+                        });
+                        this._keyboardResizeObserver.observe(this.$refs.virtualKeyboard);
+                    }
+                });
+            }
         },
 
         destroy() {
             this._stopTimer();
-            if (this._onVisibilityChange) {
+            if (this._onVisibilityChange && typeof document !== 'undefined') {
                 document.removeEventListener('visibilitychange', this._onVisibilityChange);
                 this._onVisibilityChange = null;
             }
+            if (this._onViewportResize && typeof window !== 'undefined') {
+                window.removeEventListener('resize', this._onViewportResize);
+                this._onViewportResize = null;
+            }
+            this._keyboardResizeObserver?.disconnect();
+            this._keyboardResizeObserver = null;
             this._autosave?.destroy();
             clearTimeout(this._celebrationTimer);
             for (const t of this._achievementTimers) clearTimeout(t);
@@ -185,6 +210,13 @@ export function crosswordSolver({
         get activeClueNumber() {
             if (this.selectedRow < 0) return -1;
             return this.getClueNumberForCell(this.selectedRow, this.selectedCol, this.direction);
+        },
+
+        get activeClue() {
+            const num = this.activeClueNumber;
+            if (num < 0) return null;
+            const list = this.direction === 'across' ? this.computedCluesAcross : this.computedCluesDown;
+            return list.find(c => c.number === num) ?? null;
         },
 
         // Cached active-word membership. Alpine evaluates getters lazily and
@@ -337,18 +369,34 @@ export function crosswordSolver({
             this.$refs.gridContainer?.focus();
         },
 
-        selectClue(dir, number) {
+        selectClue(dir, number, options = {}) {
             this.direction = dir;
             for (let row = 0; row < this.height; row++) {
                 for (let col = 0; col < this.width; col++) {
                     if (this.grid[row][col] === number) {
                         this.selectedRow = row;
                         this.selectedCol = col;
-                        this.$refs.gridContainer?.focus();
+                        this.scrollActiveClueIntoView();
+                        this.$refs.gridContainer?.focus(options.preventGridScroll ? { preventScroll: true } : undefined);
                         return;
                     }
                 }
             }
+        },
+
+        focusMobileClue(dir, number, el) {
+            this.selectClue(dir, number, { preventGridScroll: true });
+            this.$nextTick(() => {
+                this.$nextTick(() => {
+                    if (!el || typeof window === 'undefined') return;
+                    const kbRect = this._getVirtualKeyboardRect();
+                    if (!kbRect) return;
+                    const elRect = el.getBoundingClientRect();
+                    if (elRect.bottom > kbRect.top - 4) {
+                        window.scrollBy(0, elRect.bottom - kbRect.top + 8);
+                    }
+                });
+            });
         },
 
         focusNextClue(currentEl, dir, reverse) {
@@ -380,10 +428,50 @@ export function crosswordSolver({
                 const dir = this.direction;
                 if (this.activeClueNumber !== num || dir !== this.mobileClueTab) return;
 
+                this._syncVirtualKeyboardMetrics();
+
                 const desktopPanel = dir === 'across' ? this.$refs.acrossPanel : this.$refs.downPanel;
                 this._scrollClueWithinPanel(desktopPanel, document.getElementById('clue-' + dir + '-' + num));
                 this._scrollClueWithinPanel(this.$refs.mobileCluePanel, document.getElementById('mobile-clue-' + dir + '-' + num));
             });
+        },
+
+        _getVirtualKeyboardRect() {
+            const kb = this.$refs?.virtualKeyboard;
+            if (!kb || typeof kb.getBoundingClientRect !== 'function') return null;
+            const rect = kb.getBoundingClientRect();
+            if (!rect || rect.height <= 0) return null;
+            return rect;
+        },
+
+        /**
+         * Measure the fixed virtual keyboard and give the mobile clue list
+         * enough bottom padding so the last clues can scroll clear above it.
+         */
+        _syncVirtualKeyboardMetrics() {
+            const kbRect = this._getVirtualKeyboardRect();
+            this.virtualKeyboardHeight = kbRect ? Math.ceil(kbRect.height) : 0;
+
+            const panel = this.$refs?.mobileCluePanel;
+            if (!kbRect || !panel || panel.offsetParent === null) {
+                this.mobileClueBottomPadding = 0;
+                if (panel?.style) panel.style.paddingBottom = '';
+                return;
+            }
+
+            const panelRect = panel.getBoundingClientRect();
+            const scrollY = typeof window !== 'undefined' ? (window.scrollY || 0) : 0;
+            const panelBottomAtTop = panelRect.bottom + scrollY;
+            const overlapAtRest = Math.max(0, panelBottomAtTop - kbRect.top);
+            const maxUsefulBuffer = Math.max(0, panelRect.height - 40);
+            const buffer = overlapAtRest > 0
+                ? Math.min(maxUsefulBuffer, Math.ceil(overlapAtRest) + 8)
+                : 0;
+
+            this.mobileClueBottomPadding = buffer;
+            if (panel.style) {
+                panel.style.paddingBottom = buffer > 8 ? `${buffer}px` : '';
+            }
         },
 
         /**
@@ -399,10 +487,20 @@ export function crosswordSolver({
             const elRect = el.getBoundingClientRect();
             const margin = 4;
 
+            let visibleBottom = panelRect.bottom;
+            const kbRect = this._getVirtualKeyboardRect();
+            if (kbRect && kbRect.top < visibleBottom) {
+                visibleBottom = kbRect.top;
+            }
+
+            const effectiveBottom = visibleBottom - panelRect.top >= elRect.height + margin * 2
+                ? visibleBottom
+                : panelRect.bottom;
+
             if (elRect.top < panelRect.top + margin) {
                 panel.scrollTop -= (panelRect.top + margin) - elRect.top;
-            } else if (elRect.bottom > panelRect.bottom - margin) {
-                panel.scrollTop += elRect.bottom - (panelRect.bottom - margin);
+            } else if (elRect.bottom > effectiveBottom - margin) {
+                panel.scrollTop += elRect.bottom - (effectiveBottom - margin);
             }
         },
 

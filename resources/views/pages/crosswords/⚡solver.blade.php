@@ -606,6 +606,7 @@ new #[Title('Solve Crossword')] class extends Component {
     })"
     x-on:progress-saved.window="onSaved()"
     x-on:achievements-earned.window="showAchievements($event.detail.achievements)"
+    :style="virtualKeyboardHeight > 0 ? '--vk-height: ' + virtualKeyboardHeight + 'px' : ''"
     class="relative flex h-full flex-col"
 >
     {{-- Skip to content link --}}
@@ -907,7 +908,7 @@ new #[Title('Solve Crossword')] class extends Component {
     <div
         @class([
             'flex flex-1 gap-4 overflow-hidden max-lg:flex-col',
-            'lg:max-h-[calc(100dvh-8rem)]' => ! $hasMetaAnswer,
+            'lg:max-h-[calc(100dvh-8rem-var(--vk-height,0px))]' => ! $hasMetaAnswer,
             'lg:grid' => $isCornerLayout,
             'lg:grid-cols-[minmax(0,1fr)_16rem]' => $isCornerLayout && ! $cornerGridOnRight,
             'lg:grid-cols-[16rem_minmax(0,1fr)]' => $isCornerLayout && $cornerGridOnRight,
@@ -918,7 +919,7 @@ new #[Title('Solve Crossword')] class extends Component {
     >
         {{-- Across clues panel (desktop) --}}
         <div @class([
-            'hidden flex-col overflow-hidden lg:flex lg:max-h-[calc(100dvh-8rem)]',
+            'hidden flex-col overflow-hidden lg:flex lg:max-h-[calc(100dvh-8rem-var(--vk-height,0px))]',
             'w-64' => ! $isCornerLayout,
             'min-h-0' => $isCornerLayout,
             'lg:col-start-1' => $isCornerLayout && ! $cornerGridOnRight,
@@ -1064,7 +1065,7 @@ new #[Title('Solve Crossword')] class extends Component {
 
         {{-- Down clues panel (desktop) --}}
         <div @class([
-            'hidden flex-col overflow-hidden lg:flex lg:max-h-[calc(100dvh-8rem)]',
+            'hidden flex-col overflow-hidden lg:flex lg:max-h-[calc(100dvh-8rem-var(--vk-height,0px))]',
             'w-64' => ! $isCornerLayout,
             'min-h-0 lg:row-span-2 lg:row-start-1' => $isCornerLayout,
             'lg:col-start-2' => $isCornerLayout && ! $cornerGridOnRight,
@@ -1109,14 +1110,18 @@ new #[Title('Solve Crossword')] class extends Component {
                     class="border-b-2 px-4 py-2 text-sm font-medium"
                 >{{ __('Down') }}</button>
             </div>
-            <div class="max-h-48 space-y-0.5 overflow-y-auto py-2" x-ref="mobileCluePanel">
+            <div
+                class="max-h-48 space-y-0.5 overflow-y-auto py-2"
+                :style="mobileClueBottomPadding > 8 ? 'padding-bottom: ' + mobileClueBottomPadding + 'px' : ''"
+                x-ref="mobileCluePanel"
+            >
                 <template x-if="mobileClueTab === 'across'">
                     <div>
                         <template x-for="clue in computedCluesAcross" :key="'m-across-' + clue.number">
                             <div
                                 :id="'mobile-clue-across-' + clue.number"
                                 x-on:click="selectClue('across', clue.number)"
-                                x-on:focus="selectClue('across', clue.number)"
+                                x-on:focus="focusMobileClue('across', clue.number, $el)"
                                 x-on:keydown.tab.prevent="focusNextClue($el, 'across', false)"
                                 x-on:keydown.shift.tab.prevent="focusNextClue($el, 'across', true)"
                                 :class="activeClueNumber === clue.number && direction === 'across' ? 'bg-blue-100 dark:bg-blue-900/40' : ''"
@@ -1140,7 +1145,7 @@ new #[Title('Solve Crossword')] class extends Component {
                             <div
                                 :id="'mobile-clue-down-' + clue.number"
                                 x-on:click="selectClue('down', clue.number)"
-                                x-on:focus="selectClue('down', clue.number)"
+                                x-on:focus="focusMobileClue('down', clue.number, $el)"
                                 x-on:keydown.tab.prevent="focusNextClue($el, 'down', false)"
                                 x-on:keydown.shift.tab.prevent="focusNextClue($el, 'down', true)"
                                 :class="activeClueNumber === clue.number && direction === 'down' ? 'bg-blue-100 dark:bg-blue-900/40' : ''"

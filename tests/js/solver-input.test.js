@@ -405,3 +405,76 @@ describe('handleKeydown character entry', () => {
         expect(s.solved).toBe(true);
     });
 });
+
+describe('activeClue and virtual keyboard clearance', () => {
+    it('returns the active clue metadata for the selected cell and direction', () => {
+        const s = makeSolver();
+        expect(s.activeClue).toBeNull();
+
+        s.selectClue('across', 4);
+        expect(s.activeClue).toMatchObject({
+            number: 4,
+            displayNumber: 4,
+            clue: 'Canine',
+            length: 3,
+        });
+
+        s.toggleDirection();
+        expect(s.activeClue).toMatchObject({
+            number: 1,
+            displayNumber: 1,
+            clue: 'Down 1',
+            length: 3,
+        });
+    });
+
+    it('scrolls the active clue above the virtual keyboard top edge', () => {
+        const s = makeSolver();
+        const el = {
+            getBoundingClientRect: () => ({ top: 680, bottom: 712, height: 32 }),
+        };
+        const panel = {
+            offsetParent: {},
+            scrollTop: 100,
+            style: {},
+            contains: (node) => node === el,
+            getBoundingClientRect: () => ({ top: 540, bottom: 732, height: 192 }),
+        };
+        s.$refs = {
+            mobileCluePanel: panel,
+            virtualKeyboard: {
+                getBoundingClientRect: () => ({ top: 620, bottom: 812, height: 192 }),
+            },
+        };
+
+        s._syncVirtualKeyboardMetrics();
+        expect(s.virtualKeyboardHeight).toBe(192);
+        expect(s.mobileClueBottomPadding).toBe(120);
+        expect(panel.style.paddingBottom).toBe('120px');
+
+        s._scrollClueWithinPanel(panel, el);
+        // Should scroll past kbTop (620) - margin (4) = 616: 100 + (712 - 616) = 196
+        expect(panel.scrollTop).toBe(196);
+    });
+
+    it('adds no bottom buffer when the virtual keyboard does not overlap the clue panel', () => {
+        const s = makeSolver();
+        const panel = {
+            offsetParent: {},
+            scrollTop: 0,
+            style: { paddingBottom: '40px' },
+            contains: () => true,
+            getBoundingClientRect: () => ({ top: 200, bottom: 392, height: 192 }),
+        };
+        s.$refs = {
+            mobileCluePanel: panel,
+            virtualKeyboard: {
+                getBoundingClientRect: () => ({ top: 620, bottom: 812, height: 192 }),
+            },
+        };
+
+        s._syncVirtualKeyboardMetrics();
+        expect(s.mobileClueBottomPadding).toBe(0);
+        expect(panel.style.paddingBottom).toBe('');
+    });
+});

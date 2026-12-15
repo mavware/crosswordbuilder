@@ -52,6 +52,16 @@ class UsersTable
                     ->badge()
                     ->state(fn ($record): string => $record->isPro() ? 'Pro' : 'Free')
                     ->color(fn (string $state): string => $state === 'Pro' ? 'success' : 'gray'),
+                TextColumn::make('crosswords_count')
+                    ->counts('crosswords')
+                    ->label('Puzzles built')
+                    ->numeric()
+                    ->sortable(),
+                TextColumn::make('puzzle_attempts_count')
+                    ->counts('puzzleAttempts')
+                    ->label('Puzzle attempts')
+                    ->numeric()
+                    ->sortable(),
                 TextColumn::make('grandfathered_at')
                     ->label('Grandfathered')
                     ->dateTime()

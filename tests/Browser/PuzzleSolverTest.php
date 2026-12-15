@@ -159,16 +159,109 @@ it('switches the mobile clue tab and scrolls to the active clue as the grid sele
         ->assertScript("document.querySelector('[id^=\"mobile-clue-across-\"].bg-blue-100')?.id === 'mobile-clue-across-' + {$solverData}.activeClueNumber");
 
     // Jump to the last across clue: the tab stays on Across and the list
-    // scrolls so the highlighted clue is visible inside the panel.
+    // scrolls so the highlighted clue is visible inside the panel and clear
+    // of the virtual keyboard.
     $page->script("{$solverData}.selectClue('across', {$lastNumber})");
 
     $page->assertScript("{$solverData}.mobileClueTab", 'across')
         ->assertPresent("#mobile-clue-across-{$lastNumber}.bg-blue-100")
+        ->assertPresent('[data-test="mobile-active-clue-bar"]')
+        ->assertSeeIn('[data-test="mobile-active-clue-bar"]', "Across clue {$lastNumber}")
         ->assertScript("document.querySelector('[x-ref=\"mobileCluePanel\"]').scrollTop > 0")
         ->assertScript("(() => {
             const panel = document.querySelector('[x-ref=\"mobileCluePanel\"]').getBoundingClientRect();
             const clue = document.getElementById('mobile-clue-across-{$lastNumber}').getBoundingClientRect();
             return clue.top >= panel.top && clue.bottom <= panel.bottom;
+        })()")
+        ->assertNoJavaScriptErrors();
+});
+
+it('keeps the last mobile clue uncovered by the virtual keyboard on focus and manual scroll', function () {
+    $owner = User::factory()->create();
+    $solver = User::factory()->create();
+    $crossword = Crossword::factory()
+        ->for($owner)
+        ->published()
+        ->withBlocks()
+        ->withSolution()
+        ->create(['title' => 'Mobile Solver Test']);
+
+    $numbered = app(GridNumberer::class)->number($crossword->grid, $crossword->width, $crossword->height);
+
+    $crossword->update([
+        'grid' => $numbered['grid'],
+        'clues_across' => collect($numbered['across'])->map(fn (array $slot) => ['number' => $slot['number'], 'clue' => "Across clue {$slot['number']}"])->values()->all(),
+        'clues_down' => collect($numbered['down'])->map(fn (array $slot) => ['number' => $slot['number'], 'clue' => "Down clue {$slot['number']}"])->values()->all(),
+    ]);
+
+    $lastAcrossNumber = collect($numbered['across'])->max('number');
+
+    $this->actingAs($solver);
+
+    $page = visit(route('crosswords.solver', $crossword))->on()->mobile()->assertNoJavaScriptErrors();
+
+    // Virtual keyboard is visible on touch/mobile devices.
+    $page->assertScript("document.querySelector('[x-ref=\"virtualKeyboard\"]').getBoundingClientRect().height > 0");
+
+    // Scrolling the mobile clue panel all the way down keeps the last clue above the keyboard.
+    $page->script("(() => {
+        const panel = document.querySelector('[x-ref=\"mobileCluePanel\"]');
+        panel.scrollTop = panel.scrollHeight;
+    })()");
+
+    $page->assertScript("(() => {
+        const clue = document.getElementById('mobile-clue-across-{$lastAcrossNumber}').getBoundingClientRect();
+        const kb = document.querySelector('[x-ref=\"virtualKeyboard\"]').getBoundingClientRect();
+        return clue.bottom <= kb.top;
+    })()");
+
+    // Scrolling the page to the bottom lets the entire clue panel clear the keyboard.
+    $page->script('window.scrollTo(0, document.body.scrollHeight)');
+    $page->assertScript("(() => {
+        const panel = document.querySelector('[x-ref=\"mobileCluePanel\"]').getBoundingClientRect();
+        const kb = document.querySelector('[x-ref=\"virtualKeyboard\"]').getBoundingClientRect();
+        return panel.bottom <= kb.top;
+    })()");
+
+    // Focusing the last clue keeps it visible above the keyboard and in the active-clue bar.
+    $page->script('window.scrollTo(0, 0)');
+    $page->script("document.getElementById('mobile-clue-across-{$lastAcrossNumber}').focus()");
+    $page->assertSeeIn('[data-test="mobile-active-clue-bar"]', "Across clue {$lastAcrossNumber}")
+        ->assertScript("(() => {
+            const clue = document.getElementById('mobile-clue-across-{$lastAcrossNumber}').getBoundingClientRect();
+            const kb = document.querySelector('[x-ref=\"virtualKeyboard\"]').getBoundingClientRect();
+            return clue.bottom <= kb.top;
+        })()")
+        ->assertNoJavaScriptErrors();
+});
+
+it('keeps the guest solver mobile clues clear of the virtual keyboard', function () {
+    $owner = User::factory()->create();
+    $crossword = Crossword::factory()
+        ->for($owner)
+        ->published()
+        ->withBlocks()
+        ->withSolution()
+        ->create(['title' => 'Guest Mobile Test']);
+
+    $numbered = app(GridNumberer::class)->number($crossword->grid, $crossword->width, $crossword->height);
+
+    $crossword->update([
+        'grid' => $numbered['grid'],
+        'clues_across' => collect($numbered['across'])->map(fn (array $slot) => ['number' => $slot['number'], 'clue' => "Across clue {$slot['number']}"])->values()->all(),
+        'clues_down' => collect($numbered['down'])->map(fn (array $slot) => ['number' => $slot['number'], 'clue' => "Down clue {$slot['number']}"])->values()->all(),
+    ]);
+
+    $lastAcrossNumber = collect($numbered['across'])->max('number');
+
+    $page = visit(route('puzzles.solve', $crossword))->on()->mobile()->assertNoJavaScriptErrors();
+
+    $page->script("document.getElementById('mobile-clue-across-{$lastAcrossNumber}').focus()");
+    $page->assertSeeIn('[data-test="mobile-active-clue-bar"]', "Across clue {$lastAcrossNumber}")
+        ->assertScript("(() => {
+            const clue = document.getElementById('mobile-clue-across-{$lastAcrossNumber}').getBoundingClientRect();
+            const kb = document.querySelector('[x-ref=\"virtualKeyboard\"]').getBoundingClientRect();
+            return clue.bottom <= kb.top;
         })()")
         ->assertNoJavaScriptErrors();
 });
