@@ -123,3 +123,23 @@ test('admin can unpublish a puzzle from the table', function () {
     expect($puzzle->refresh()->is_published)->toBeFalse()
         ->and(ClueEntry::where('crossword_id', $puzzle->id)->count())->toBe(0);
 });
+
+test('published and admin-owned puzzles link to the solve page in a new tab while other drafts are not clickable', function () {
+    $otherUser = User::factory()->create();
+    $published = completePuzzle($otherUser, ['is_published' => true]);
+    $ownDraft = completePuzzle($this->admin, ['is_published' => false]);
+    $otherDraft = completePuzzle($otherUser, ['is_published' => false]);
+
+    $list = Livewire::test(ListCrosswords::class)
+        ->assertSeeHtml('href="'.route('crosswords.solver', $published).'"')
+        ->assertSeeHtml('href="'.route('crosswords.solver', $ownDraft).'"')
+        ->assertDontSeeHtml(route('crosswords.solver', $otherDraft));
+
+    $table = $list->instance()->getTable();
+
+    expect($table->getRecordUrl($published))->toBe(route('crosswords.solver', $published))
+        ->and($table->shouldOpenRecordUrlInNewTab($published))->toBeTrue()
+        ->and($table->getRecordUrl($ownDraft))->toBe(route('crosswords.solver', $ownDraft))
+        ->and($table->shouldOpenRecordUrlInNewTab($ownDraft))->toBeTrue()
+        ->and($table->getRecordUrl($otherDraft))->toBeNull();
+});

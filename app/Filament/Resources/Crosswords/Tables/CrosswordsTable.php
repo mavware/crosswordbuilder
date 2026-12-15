@@ -15,6 +15,7 @@ use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\Gate;
 
 class CrosswordsTable
 {
@@ -23,6 +24,12 @@ class CrosswordsTable
         return $table
             ->modifyQueryUsing(fn (Builder $query): Builder => $query->with(['user.roles', 'user.subscriptions']))
             ->defaultSort('updated_at', 'desc')
+            ->recordUrl(
+                fn (Crossword $record): ?string => Gate::allows('solve', $record)
+                    ? route('crosswords.solver', $record)
+                    : null,
+                shouldOpenInNewTab: true,
+            )
             ->columns([
                 TextColumn::make('title')
                     ->state(fn (Crossword $record): string => $record->displayTitle())
