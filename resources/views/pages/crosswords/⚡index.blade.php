@@ -708,4 +708,9 @@ new #[Title('Build')] class extends Component {
             </div>
         </div>
     </flux:modal>
+
+    <!-- Event snippet for Page view (1) conversion page -->
+    <script>
+      gtag('event', 'conversion', {'send_to': 'AW-18331227740/gZk4CPG4lM0dENysgaVE'});
+    </script>
 </div>

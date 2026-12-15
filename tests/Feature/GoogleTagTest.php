@@ -28,3 +28,27 @@ test('the google tag is not injected into embedded puzzles or error pages', func
         ->assertNotFound()
         ->assertDontSee('googletagmanager.com/gtag', false);
 });
+
+test('the crossword build page conversion snippet renders once after gtag initialization', function () {
+    $this->actingAs(User::factory()->create());
+
+    $html = $this->get(route('crosswords.index'))->assertOk()->getContent();
+    $conversionCall = "gtag('event', 'conversion', {'send_to': 'AW-18331227740/gZk4CPG4lM0dENysgaVE'});";
+
+    expect(substr_count($html, $conversionCall))->toBe(1)
+        ->and(strpos($html, $conversionCall))->toBeGreaterThan(strpos($html, "gtag('config', 'AW-18331227740')"));
+});
+
+test('the crossword build page conversion snippet is not rendered on other pages', function (string $route, bool $authenticated) {
+    if ($authenticated) {
+        $this->actingAs(User::factory()->create());
+    }
+
+    $this->get(route($route))
+        ->assertOk()
+        ->assertDontSee('AW-18331227740/gZk4CPG4lM0dENysgaVE', false);
+})->with([
+    'welcome page' => ['home', false],
+    'solve page' => ['crosswords.solving', true],
+    'public maker page' => ['tools.maker', false],
+]);
