@@ -5,7 +5,7 @@
     "license": "MIT",
     "keywords": ["crossword", "puzzle", "ipuz", "puz", "jpz", "pdf", "import", "export"],
     "require": {
-        "php": "^8.3",
+        "php": "^8.6",
         "ext-dom": "*",
         "ext-json": "*",
         "ext-libxml": "*",
