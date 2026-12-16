@@ -2,10 +2,11 @@
 
 namespace App\Http\Resources\Api\V1;
 
+use App\Models\PuzzleComment;
 use Illuminate\Http\Request;
 
-/*
- * @mixin \App\Models\PuzzleComment
+/**
+ * @mixin PuzzleComment
  */
 class PuzzleCommentResource extends JsonApiResource
 {

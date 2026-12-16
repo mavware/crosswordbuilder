@@ -38,7 +38,8 @@ class HandleStripeWebhook implements ShouldQueue
         $object = $data['object'] ?? [];
         $previous = $data['previous_attributes'] ?? [];
         $customerId = $this->extractCustomerId($object);
-        $user = $customerId !== null ? Cashier::findBillable($customerId) : null;
+        $billable = $customerId !== null ? Cashier::findBillable($customerId) : null;
+        $user = $billable instanceof User ? $billable : null;
 
         try {
             $log = StripeWebhookLog::create([

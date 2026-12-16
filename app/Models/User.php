@@ -86,6 +86,8 @@ use Spatie\Permission\Traits\HasRoles;
  * @property-read int|null $support_tickets_count
  * @property-read Collection<int, SupportTicket> $assignedTickets
  * @property-read int|null $assigned_tickets_count
+ * @property-read Collection<int, Subscription> $subscriptions
+ * @property-read int|null $subscriptions_count
  * @property-read Collection<int, Passkey> $passkeys
  * @property-read int|null $passkeys_count
  * @property-read Collection<int, Tag> $blockedTags

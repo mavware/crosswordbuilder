@@ -2,8 +2,12 @@
 
 namespace App\Http\Resources\Api\V1;
 
+use App\Models\Contest;
 use Illuminate\Http\Request;
 
+/**
+ * @mixin Contest
+ */
 class ContestResource extends JsonApiResource
 {
     protected function resourceType(): string

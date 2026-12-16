@@ -27,8 +27,11 @@ class EditContentReport extends EditRecord
      */
     protected function mutateFormDataBeforeSave(array $data): array
     {
+        /** @var ContentReport $record */
+        $record = $this->getRecord();
+
         $movingOutOfPending = ($data['status'] ?? null) !== ContentReport::STATUS_PENDING
-            && $this->record->status === ContentReport::STATUS_PENDING;
+            && $record->status === ContentReport::STATUS_PENDING;
 
         if ($movingOutOfPending) {
             $data['reviewed_by'] = Auth::id();

@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\Cache;
 
 /**
  * @property int $id
- * @property string $date
+ * @property CarbonImmutable $date
  * @property int $crossword_id
  * @property int|null $selected_by
  * @property CarbonImmutable|null $created_at

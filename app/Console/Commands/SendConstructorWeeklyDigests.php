@@ -97,7 +97,7 @@ class SendConstructorWeeklyDigests extends Command
                 $crossword = $constructor->crosswords()->find($top->crossword_id);
                 $topPuzzle = [
                     'title' => $crossword?->displayTitle() ?? __('Untitled'),
-                    'solves' => $top->solve_count,
+                    'solves' => (int) $top->getAttribute('solve_count'),
                 ];
             }
         }

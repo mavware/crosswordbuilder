@@ -89,6 +89,37 @@ test('creating a template with short words succeeds (warning surfaced via modal,
     ]);
 });
 
+test('create and save form actions confirm and persist templates with short words', function () {
+    $grid = TemplateFactory::openGrid(5, 5);
+    $grid[0][1] = '#';
+    $grid[4][3] = '#';
+
+    Livewire::test(CreateTemplate::class)
+        ->fillForm([
+            'name' => 'Confirmed short create',
+            'width' => 5,
+            'height' => 5,
+            'grid' => $grid,
+            'min_word_length' => 3,
+            'sort_order' => 0,
+            'is_active' => true,
+        ])
+        ->callAction(TestAction::make('create')->schemaComponent('form-actions', 'content'))
+        ->assertNotified()
+        ->assertHasNoFormErrors();
+
+    $template = Template::firstWhere('name', 'Confirmed short create');
+    expect($template)->not->toBeNull();
+
+    Livewire::test(EditTemplate::class, ['record' => $template->id])
+        ->fillForm(['name' => 'Confirmed short edit'])
+        ->callAction(TestAction::make('save')->schemaComponent('form-actions', 'content'))
+        ->assertNotified()
+        ->assertHasNoFormErrors();
+
+    expect($template->fresh()->name)->toBe('Confirmed short edit');
+});
+
 test('lowering min_word_length allows grids previously rejected', function () {
     $grid = TemplateFactory::openGrid(5, 5);
     $grid[0][1] = '#';

@@ -3,6 +3,8 @@
 namespace App\Actions;
 
 use App\Models\User;
+use Illuminate\Database\Eloquent\Collection;
+use Laravel\Cashier\Subscription;
 
 class ExportAccount
 {
@@ -28,6 +30,9 @@ class ExportAccount
             'blockedTags',
         ]);
 
+        /** @var Collection<int, Subscription> $subscriptions */
+        $subscriptions = $user->subscriptions()->get();
+
         return [
             'exported_at' => now()->toIso8601String(),
             'format_version' => 1,
@@ -45,7 +50,7 @@ class ExportAccount
                 'notification_preferences' => $user->notification_preferences,
                 'created_at' => optional($user->created_at)->toIso8601String(),
             ],
-            'subscription' => $user->subscriptions()->get()->map(fn ($s) => [
+            'subscription' => $subscriptions->map(fn (Subscription $s) => [
                 'type' => $s->type,
                 'stripe_status' => $s->stripe_status,
                 'stripe_price' => $s->stripe_price,

@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\SupportTickets\Pages;
 
 use App\Filament\Resources\SupportTickets\SupportTicketResource;
+use App\Models\SupportTicket;
 use Filament\Actions\DeleteAction;
 use Filament\Resources\Pages\EditRecord;
 use Livewire\Attributes\On;
@@ -30,7 +31,8 @@ class EditSupportTicket extends EditRecord
 
     protected function afterSave(): void
     {
-        $ticket = $this->record;
+        /** @var SupportTicket $ticket */
+        $ticket = $this->getRecord();
 
         if ($ticket->status === 'closed' && $ticket->closed_at === null) {
             $ticket->update(['closed_at' => now()]);

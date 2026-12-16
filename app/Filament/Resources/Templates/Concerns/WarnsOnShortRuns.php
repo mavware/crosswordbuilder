@@ -2,11 +2,12 @@
 
 namespace App\Filament\Resources\Templates\Concerns;
 
+use Closure;
 use Filament\Actions\Action;
 use Illuminate\Support\HtmlString;
 
 /**
- * Wraps the Save button on Template edit/create pages with a confirmation
+ * Wraps the Save/Create button on Template edit/create pages with a confirmation
  * modal that fires only when the grid contains runs of open cells shorter
  * than the configured `min_word_length`. The user can either go back and
  * fix the grid, or save anyway.
@@ -17,11 +18,11 @@ use Illuminate\Support\HtmlString;
  */
 trait WarnsOnShortRuns
 {
-    protected function getSaveFormAction(): Action
+    protected function withShortRunsWarning(Action $action, Closure $submit): Action
     {
-        return parent::getSaveFormAction()
+        return $action
             ->submit(null)
-            ->action(fn () => $this->save())
+            ->action($submit)
             ->requiresConfirmation()
             ->modalHidden(fn (): bool => count($this->shortRuns()) === 0)
             ->modalIcon('heroicon-o-exclamation-triangle')

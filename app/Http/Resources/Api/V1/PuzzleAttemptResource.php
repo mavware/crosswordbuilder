@@ -2,8 +2,12 @@
 
 namespace App\Http\Resources\Api\V1;
 
+use App\Models\PuzzleAttempt;
 use Illuminate\Http\Request;
 
+/**
+ * @mixin PuzzleAttempt
+ */
 class PuzzleAttemptResource extends JsonApiResource
 {
     protected function resourceType(): string
