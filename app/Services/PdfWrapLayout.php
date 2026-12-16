@@ -157,12 +157,13 @@ class PdfWrapLayout
         }
 
         $pages = [];
+        $showsHeaderOnFirstGridPage = ! $headerHasOwnPage;
         if ($headerHasOwnPage) {
             $pages[] = ['showsHeader' => true, 'grid' => null, 'metaAnswer' => null, 'regions' => []];
         }
         foreach ($pagesOfRegions as $index => $regions) {
             $pages[] = [
-                'showsHeader' => $index === 0 && ! $headerHasOwnPage,
+                'showsHeader' => $index === 0 && $showsHeaderOnFirstGridPage,
                 'grid' => $index === 0 ? ['left' => round($gridLeft, 2), 'top' => round($gridTop, 2)] : null,
                 'metaAnswer' => $index === 0 ? $placedMetaAnswer : null,
                 'regions' => $regions,

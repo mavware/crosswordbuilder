@@ -30,8 +30,8 @@ class CrosswordPublisher
         ]);
 
         $constructor = $crossword->user;
-        $followers = $constructor?->followers;
-        if ($followers?->isNotEmpty()) {
+        $followers = $constructor->followers;
+        if ($followers->isNotEmpty()) {
             Notification::send($followers, new NewPuzzlePublished($crossword, $constructor));
         }
     }

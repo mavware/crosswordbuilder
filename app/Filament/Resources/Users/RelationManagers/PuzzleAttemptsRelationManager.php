@@ -47,14 +47,14 @@ class PuzzleAttemptsRelationManager extends RelationManager
             ->columns([
                 TextColumn::make('crossword.title')
                     ->label('Puzzle')
-                    ->state(fn (PuzzleAttempt $record): string => $record->crossword?->displayTitle() ?? '—')
-                    ->description(fn (PuzzleAttempt $record): ?string => filled($record->crossword?->author) ? "by {$record->crossword->author}" : null)
+                    ->state(fn (PuzzleAttempt $record): string => $record->crossword->displayTitle())
+                    ->description(fn (PuzzleAttempt $record): ?string => filled($record->crossword->author) ? "by {$record->crossword->author}" : null)
                     ->searchable()
                     ->sortable()
                     ->limit(50),
                 TextColumn::make('solve_progress')
                     ->label('Progress')
-                    ->state(fn (PuzzleAttempt $record): int => $record->crossword !== null ? $record->solveProgress() : 0)
+                    ->state(fn (PuzzleAttempt $record): int => $record->solveProgress())
                     ->suffix('%')
                     ->badge()
                     ->color(fn (int $state): string => $state === 100 ? 'success' : 'gray')

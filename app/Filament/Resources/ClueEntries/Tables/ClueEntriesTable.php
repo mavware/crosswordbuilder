@@ -55,7 +55,7 @@ class ClueEntriesTable
                     ->toggleable(),
                 TextColumn::make('crossword.title')
                     ->label('Source')
-                    ->state(fn (ClueEntry $record): ?string => $record->crossword?->title ?? $record->sourceLabel())
+                    ->state(fn (ClueEntry $record): ?string => $record->crossword->title ?? $record->sourceLabel())
                     ->placeholder('Standalone')
                     ->limit(30)
                     ->toggleable(),

@@ -371,6 +371,8 @@ class GridFiller
     /**
      * Whether the current fill has exceeded its deadline. Latches once tripped so
      * every pending loop unwinds without re-checking the clock.
+     *
+     * @phpstan-impure
      */
     private function hasTimedOut(): bool
     {
@@ -466,7 +468,7 @@ class GridFiller
             $r = $direction === 'across' ? $slot['row'] : $slot['row'] + $i;
             $c = $direction === 'across' ? $slot['col'] + $i : $slot['col'];
             $letter = $solution[$r][$c] ?? '';
-            $pattern .= ($letter !== '' && $letter !== '#' && $letter !== null) ? strtoupper($letter) : '_';
+            $pattern .= ($letter !== '' && $letter !== '#') ? strtoupper($letter) : '_';
         }
 
         return $pattern;

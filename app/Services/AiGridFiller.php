@@ -197,7 +197,7 @@ PROMPT;
         foreach ($slots as $slot) {
             $candidates = array_values(array_unique(array_map(
                 'strtoupper',
-                array_filter($slot['candidates'] ?? [], fn ($w) => is_string($w) && $w !== ''),
+                array_filter($slot['candidates'] ?? [], fn (string $w): bool => $w !== ''),
             )));
 
             $key = $this->slotKey($slot['direction'], $slot['number']);
@@ -306,9 +306,7 @@ PROMPT;
 
         $seen = [];
         foreach ($filledWords as $fw) {
-            if (isset($fw['word'])) {
-                $seen[strtoupper((string) $fw['word'])] = true;
-            }
+            $seen[strtoupper($fw['word'])] = true;
         }
 
         $candidates = [];

@@ -165,7 +165,7 @@ class OgImageGenerator
         $title = $crossword->displayTitle();
         $title = $this->truncate($title, 48);
 
-        $author = $crossword->user?->copyright_name ?: $crossword->user?->name ?? __('Anonymous');
+        $author = $crossword->user->copyright_name ?: $crossword->user->name;
         $stats = sprintf('%d × %d', $crossword->width, $crossword->height);
         if ($crossword->difficulty_label !== null && $crossword->difficulty_label !== '') {
             $stats .= ' · '.Str::title((string) $crossword->difficulty_label);

@@ -39,7 +39,7 @@ class CrosswordsTable
                     ->limit(50),
                 TextColumn::make('user.name')
                     ->label('User')
-                    ->description(fn (Crossword $record): ?string => $record->user?->email)
+                    ->description(fn (Crossword $record): string => $record->user->email)
                     ->placeholder('—')
                     ->searchable()
                     ->sortable(),

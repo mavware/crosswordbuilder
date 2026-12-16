@@ -34,7 +34,7 @@ class TemplateSlotPlanner
         $byDirection = [self::ACROSS => [], self::DOWN => []];
 
         foreach ($words as $entry) {
-            $word = strtoupper(preg_replace('/[^A-Za-z]/', '', $entry['word'] ?? '') ?? '');
+            $word = strtoupper(preg_replace('/[^A-Za-z]/', '', $entry['word']) ?? '');
             $direction = strtolower($entry['direction'] ?? self::ACROSS);
 
             if ($word === '') {

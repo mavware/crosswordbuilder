@@ -16,6 +16,8 @@ use Livewire\Attributes\Renderless;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
+// Used by Livewire single-file components in resources/views/pages/crosswords/
+// @phpstan-ignore trait.unused
 trait ExportsCrossword
 {
     public bool $showExportWarning = false;

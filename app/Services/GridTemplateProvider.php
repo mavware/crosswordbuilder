@@ -92,7 +92,7 @@ class GridTemplateProvider
             foreach ($crosswords as $crossword) {
                 $grid = $crossword->grid;
 
-                if (! is_array($grid) || count($grid) !== $height) {
+                if (count($grid) !== $height) {
                     continue;
                 }
 

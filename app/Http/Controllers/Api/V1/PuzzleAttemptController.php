@@ -98,13 +98,13 @@ class PuzzleAttemptController extends Controller
             }
 
             $constructor = $crossword->user;
-            if ($constructor && $constructor->id !== $user->id) {
+            if ($constructor->id !== $user->id) {
                 $constructor->notify(new PuzzleCompleted($crossword, $user, $data['solve_time_seconds'] ?? null));
             }
 
             $crossword->refresh();
             $milestone = PuzzleMilestone::reachedMilestone($crossword->cached_completed_count);
-            if ($milestone !== null && $constructor && $constructor->id !== $user->id) {
+            if ($milestone !== null && $constructor->id !== $user->id) {
                 $constructor->notify(new PuzzleMilestone($crossword, $milestone));
             }
 

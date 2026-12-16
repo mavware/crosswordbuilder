@@ -111,7 +111,7 @@ class StripeCheck extends Command
         }
 
         $amount = number_format($price->unit_amount / 100, 2);
-        $interval = $price->recurring?->interval ?? 'one-time';
+        $interval = $price->recurring->interval ?? 'one-time';
         $status = $price->active ? 'active' : 'INACTIVE';
         $this->line("  [OK]   {$label}: {$priceId} — {$amount} {$price->currency}/{$interval} ({$status})");
 

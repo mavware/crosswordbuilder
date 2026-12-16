@@ -58,6 +58,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property-read int|null $attempts_count
  * @property-read Collection<int, ClueEntry> $clueEntries
  * @property-read int|null $clue_entries_count
+ * @property-read int|null $comments_count
  * @property-read Collection<int, CrosswordLike> $likes
  * @property-read int|null $likes_count
  * @property-read Collection<int, Tag> $tags
@@ -339,7 +340,7 @@ class Crossword extends Model
                     continue;
                 }
                 $value = $solution[$r][$c] ?? '';
-                if ($value === '' || $value === null) {
+                if ($value === '') {
                     $grid[$r][$c] = null;
                     $solution[$r][$c] = null;
                 }

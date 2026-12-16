@@ -117,7 +117,7 @@ class ClueHarvester
 
             $letter = $solution[$r][$c] ?? '';
 
-            if ($letter === '' || $letter === '#' || $letter === null) {
+            if ($letter === '' || $letter === '#') {
                 return null;
             }
 

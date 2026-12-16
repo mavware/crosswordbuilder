@@ -38,7 +38,7 @@ class PuzzleCommentController extends Controller
 
         $crosswordOwner = $crossword->user;
 
-        if ($crosswordOwner && $crosswordOwner->id !== $request->user()->id) {
+        if ($crosswordOwner->id !== $request->user()->id) {
             $crosswordOwner->notify(new NewPuzzleComment($comment, $request->user()));
         }
 

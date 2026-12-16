@@ -52,7 +52,7 @@ class TemplateGeneratorService
 
         if (! $response['success']) {
             throw new \RuntimeException(
-                'Generation failed: '.($response['body'] ?? 'unknown error').
+                'Generation failed: '.($response['body'] !== '' ? $response['body'] : 'unknown error').
                 ' (status '.($response['status'] ?? 'unknown').')'
             );
         }
@@ -329,7 +329,7 @@ PROMPT;
         }
 
         $stats = null;
-        if ($errors === [] && is_array($grid)) {
+        if ($errors === []) {
             try {
                 $stats = $this->stats->forGrid($grid, $spec->width, $spec->height);
                 if (! $stats->isConnected) {

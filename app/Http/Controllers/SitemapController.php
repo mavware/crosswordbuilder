@@ -37,19 +37,14 @@ class SitemapController extends Controller
 
     public function section(string $section): Response
     {
-        $cacheKey = self::SECTIONS[$section] ?? null;
+        [$cacheKey, $builder] = match ($section) {
+            'pages' => [self::CACHE_KEY_PAGES, fn (): string => $this->buildPages()],
+            'puzzles' => [self::CACHE_KEY_PUZZLES, fn (): string => $this->buildPuzzles()],
+            'constructors' => [self::CACHE_KEY_CONSTRUCTORS, fn (): string => $this->buildConstructors()],
+            default => abort(404),
+        };
 
-        if ($cacheKey === null) {
-            abort(404);
-        }
-
-        $xml = Cache::remember($cacheKey, now()->addHour(), function () use ($section): string {
-            return match ($section) {
-                'pages' => $this->buildPages(),
-                'puzzles' => $this->buildPuzzles(),
-                'constructors' => $this->buildConstructors(),
-            };
-        });
+        $xml = Cache::remember($cacheKey, now()->addHour(), $builder);
 
         return $this->xmlResponse($xml);
     }

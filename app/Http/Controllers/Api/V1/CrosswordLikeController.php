@@ -25,7 +25,7 @@ class CrosswordLikeController extends Controller
         if ($wasCreated) {
             $crosswordOwner = $crossword->user;
 
-            if ($crosswordOwner && $crosswordOwner->id !== $request->user()->id) {
+            if ($crosswordOwner->id !== $request->user()->id) {
                 $crosswordOwner->notify(new CrosswordLiked($crossword, $request->user()));
             }
 

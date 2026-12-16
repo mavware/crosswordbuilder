@@ -32,6 +32,7 @@ class PdfMetaAnswerBlanks
     public function lines(string $pattern, float $width): array
     {
         $lines = [];
+        /** @var list<array{type: 'slot'|'literal'|'gap', width: float, char?: string}> $cells */
         $cells = [];
         $lineWidth = 0.0;
 

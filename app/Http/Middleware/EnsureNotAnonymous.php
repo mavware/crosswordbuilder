@@ -18,7 +18,7 @@ class EnsureNotAnonymous
     {
         $user = Auth::user();
 
-        if ($user && method_exists($user, 'isAnonymous') && $user->isAnonymous()) {
+        if ($user && $user->isAnonymous()) {
             if ($request->expectsJson()) {
                 abort(403, 'Sign up to access this feature.');
             }

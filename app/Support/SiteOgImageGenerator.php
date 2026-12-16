@@ -50,8 +50,6 @@ class SiteOgImageGenerator
 
     private const COLOR_TEXT = [0xA3, 0xA3, 0xA3];
 
-    private const COLOR_MUTED = [0x73, 0x73, 0x73];
-
     /**
      * A fixed 5x5 mini crossword. `#` = block and a letter = a filled answer
      * cell. It fully interlocks: BUILD / SOLVE run across the top and bottom
@@ -133,18 +131,16 @@ class SiteOgImageGenerator
                     );
                 }
 
-                if ($char !== ' ') {
-                    $letterWidth = $this->ttfWidth($char, $letterFontSize, $bold);
-                    $this->ttfText(
-                        $canvas,
-                        $char,
-                        $x + (int) round(($cellSize - $letterWidth) / 2),
-                        $y + $cellSize - (int) round($cellSize * 0.28),
-                        $letterFontSize,
-                        $bold,
-                        self::COLOR_LETTER,
-                    );
-                }
+                $letterWidth = $this->ttfWidth($char, $letterFontSize, $bold);
+                $this->ttfText(
+                    $canvas,
+                    $char,
+                    $x + (int) round(($cellSize - $letterWidth) / 2),
+                    $y + $cellSize - (int) round($cellSize * 0.28),
+                    $letterFontSize,
+                    $bold,
+                    self::COLOR_LETTER,
+                );
             }
         }
     }

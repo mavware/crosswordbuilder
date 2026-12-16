@@ -75,6 +75,11 @@ class PlanLimits
         return $this->isPro;
     }
 
+    public function isGrandfathered(): bool
+    {
+        return $this->isGrandfathered;
+    }
+
     public function isAnonymous(): bool
     {
         return $this->isAnonymous;

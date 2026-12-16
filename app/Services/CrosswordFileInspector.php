@@ -81,7 +81,7 @@ class CrosswordFileInspector
 
                 $totalPlayable++;
 
-                if (is_string($solCell) && trim($solCell) !== '') {
+                if (trim($solCell) !== '') {
                     $filledCells++;
                 }
             }
@@ -270,9 +270,7 @@ class CrosswordFileInspector
     {
         $map = [];
         foreach ($clues as $entry) {
-            if (isset($entry['number'])) {
-                $map[(int) $entry['number']] = (string) ($entry['clue'] ?? '');
-            }
+            $map[$entry['number']] = $entry['clue'];
         }
 
         return $map;

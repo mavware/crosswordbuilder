@@ -41,7 +41,7 @@ abstract class AnthropicAction
                 return $this->onMissingKey();
             }
 
-            return $this->onError($result['status'], (string) ($result['body'] ?? ''));
+            return $this->onError($result['status'], $result['body']);
         } catch (Throwable $e) {
             return $this->onException($e);
         }

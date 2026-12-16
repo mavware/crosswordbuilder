@@ -29,7 +29,7 @@ class AiUsageWidget extends StatsOverviewWidget
             ->limit(3)
             ->with('user:id,name')
             ->get()
-            ->map(fn (AiUsage $row) => ($row->user?->name ?? 'Unknown').' ('.((int) $row->getAttribute('usage_count')).')')
+            ->map(fn (AiUsage $row) => ($row->user->name ?? 'Unknown').' ('.((int) $row->getAttribute('usage_count')).')')
             ->join(', ');
 
         return [

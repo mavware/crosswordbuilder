@@ -25,7 +25,7 @@ class RedirectIfAuthenticated extends BaseRedirectIfAuthenticated
 
             $user = Auth::guard($guard)->user();
 
-            if ($user && method_exists($user, 'isAnonymous') && $user->isAnonymous()) {
+            if ($user && $user->isAnonymous()) {
                 continue;
             }
 
