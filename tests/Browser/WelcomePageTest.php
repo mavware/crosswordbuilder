@@ -3,17 +3,17 @@
 it('switches hero copy on mobile when toggling between Build and Solve', function () {
     $page = visit('/')->on()->mobile()->assertNoJavaScriptErrors();
 
-    $page->assertSee('Build a crossword')
-        ->assertSee('in ten minutes.')
-        ->assertDontSee('Solve a crossword')
-        ->click('Solve')
-        ->assertSee('Solve a crossword')
-        ->assertSee('right now.')
+    $page->assertSeeIn('h1.font-display', 'Build a crossword')
         ->assertDontSee('in ten minutes.')
+        ->assertDontSee('Browse tons of puzzles')
+        ->assertScript("document.querySelector('h1.font-display').innerText.trim()", 'Build a crossword')
+        ->click('Solve')
+        ->assertSeeIn('h1.font-display', 'Browse tons of puzzles')
+        ->assertScript("document.querySelector('h1.font-display').innerText.trim()", 'Browse tons of puzzles')
         ->click('Build')
-        ->assertSee('Build a crossword')
-        ->assertSee('in ten minutes.')
-        ->assertDontSee('Solve a crossword');
+        ->assertSeeIn('h1.font-display', 'Build a crossword')
+        ->assertDontSee('Browse tons of puzzles')
+        ->assertScript("document.querySelector('h1.font-display').innerText.trim()", 'Build a crossword');
 });
 
 it('keeps the build hero headline on desktop when toggling to Solve', function () {
