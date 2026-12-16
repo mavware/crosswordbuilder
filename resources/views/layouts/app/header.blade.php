@@ -49,18 +49,18 @@
 
     <div class="me-2 flex items-center gap-1 max-lg:me-1">
         @if ($navigation->showsUpgradeCallout(auth()->user()))
-            <flux:tooltip :content="__('Help keep Crossword Builder free, and unlock AI grid fills and clue suggestions.')" position="bottom">
+            <flux:tooltip :content="__('Help keep Crossword Builder free, and unlock AI grid fills and clue suggestions.')" position="bottom" class="max-lg:hidden">
                 <flux:button
                     :href="route('billing.index')"
                     variant="ghost"
                     size="sm"
                     icon="sparkles"
-                    class="btn-amber-outline me-2 max-lg:me-0"
+                    class="btn-amber-outline me-2 max-lg:hidden"
                     :aria-label="__('Support our work')"
                     data-test="header-upgrade-button"
                     wire:navigate
                 >
-                    <span class="max-lg:hidden">{{ __('Support our work') }}</span>
+                    {{ __('Support our work') }}
                 </flux:button>
             </flux:tooltip>
         @endif

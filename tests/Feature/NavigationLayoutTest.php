@@ -79,6 +79,27 @@ test('the top bar lists the main destinations inline on phones instead of a draw
     expect($footer[0])->not->toContain('max-lg:hidden');
 });
 
+test('the top bar hides the sparkle upgrade button on mobile while keeping settings in the user menu', function () {
+    config(['crosswordbuilder.navigation' => 'header']);
+
+    $html = $this->actingAs(User::factory()->create())
+        ->get(route('crosswords.index'))
+        ->assertOk()
+        ->assertSee('data-test="header-upgrade-button"', false)
+        ->assertSee('href="'.route('profile.edit').'"', false)
+        ->getContent();
+
+    preg_match('/<ui-tooltip[^>]*>\s*<a[^>]*data-test="header-upgrade-button"[^>]*>/s', $html, $upgrade);
+
+    expect($upgrade)->not->toBeEmpty();
+
+    preg_match('/<ui-tooltip[^>]*>/', $upgrade[0], $tooltip);
+    preg_match('/<a[^>]*data-test="header-upgrade-button"[^>]*>/', $upgrade[0], $button);
+
+    expect($tooltip[0])->toContain('max-lg:hidden')
+        ->and($button[0])->toContain('max-lg:hidden');
+});
+
 test('the top bar offers a registered user favorites, constructors, help, and support from the user menu', function () {
     config(['crosswordbuilder.navigation' => 'header']);
 
