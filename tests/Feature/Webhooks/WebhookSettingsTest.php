@@ -3,7 +3,6 @@
 use App\Enums\WebhookEvent;
 use App\Models\User;
 use App\Models\WebhookEndpoint;
-use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Livewire\Livewire;
 
 test('webhook settings page can be rendered', function () {
@@ -97,10 +96,10 @@ test('user cannot toggle another users endpoint', function () {
     $other = User::factory()->create();
     $endpoint = WebhookEndpoint::factory()->for($other)->create(['is_active' => true]);
 
-    expect(fn () => Livewire::actingAs($user)
+    Livewire::actingAs($user)
         ->test('pages::settings.webhooks')
         ->call('toggleEndpoint', $endpoint->id)
-    )->toThrow(ModelNotFoundException::class);
+        ->assertNotFound();
 
     expect($endpoint->fresh()->is_active)->toBeTrue();
 });
@@ -110,10 +109,10 @@ test('user cannot delete another users endpoint', function () {
     $other = User::factory()->create();
     $endpoint = WebhookEndpoint::factory()->for($other)->create();
 
-    expect(fn () => Livewire::actingAs($user)
+    Livewire::actingAs($user)
         ->test('pages::settings.webhooks')
         ->call('deleteEndpoint', $endpoint->id)
-    )->toThrow(ModelNotFoundException::class);
+        ->assertNotFound();
 
     $this->assertDatabaseHas('webhook_endpoints', ['id' => $endpoint->id]);
 });

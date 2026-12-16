@@ -4,7 +4,6 @@ use App\Http\Responses\PasskeyLoginResponse;
 use App\Models\Crossword;
 use App\Models\User;
 use App\Services\AnonymousUserManager;
-use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Http\Request;
 use Laravel\Fortify\Features;
@@ -151,10 +150,11 @@ test('users cannot remove another user\'s passkey', function () {
 
     $this->actingAs($user);
 
-    $this->expectException(ModelNotFoundException::class);
-
     Livewire::test('pages::settings.passkeys')
-        ->call('deletePasskey', $passkey->id);
+        ->call('deletePasskey', $passkey->id)
+        ->assertNotFound();
+
+    $this->assertDatabaseHas('passkeys', ['id' => $passkey->id]);
 });
 
 test('passkeys section refreshes after the browser registers a passkey', function () {

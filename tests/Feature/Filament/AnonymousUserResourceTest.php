@@ -109,7 +109,7 @@ test('an admin can impersonate an anonymous user', function () {
 test('registered and anonymous users share one sidebar item and are tabs of it', function () {
     $html = $this->get('/admin/people/users')->assertSuccessful()->getContent();
 
-    $sidebar = Str::before(Str::after($html, '<nav class="fi-sidebar-nav">'), '</nav>');
+    $sidebar = Str::before(Str::after($html, 'class="fi-sidebar-nav"'), '</nav>');
     $tabs = Str::before(Str::after($html, 'fi-page-sub-navigation-tabs'), '</nav>');
 
     expect(Str::substrCount($sidebar, 'Users'))->toBe(1)
@@ -141,7 +141,7 @@ test('the users sidebar item shows a badge counting registered users from the la
     anonymousUser(['created_at' => now()->subHour()]);
 
     $html = $this->get('/admin/people/users')->assertSuccessful()->getContent();
-    $sidebar = Str::before(Str::after($html, '<nav class="fi-sidebar-nav">'), '</nav>');
+    $sidebar = Str::before(Str::after($html, 'class="fi-sidebar-nav"'), '</nav>');
 
     // The acting admin was created moments ago, so it counts too.
     expect($sidebar)->toContain('fi-badge')
@@ -152,7 +152,7 @@ test('the users sidebar item shows no badge when nobody registered in the last 2
     $this->admin->forceFill(['created_at' => now()->subDays(3)])->save();
 
     $html = $this->get('/admin/people/users')->assertSuccessful()->getContent();
-    $sidebar = Str::before(Str::after($html, '<nav class="fi-sidebar-nav">'), '</nav>');
+    $sidebar = Str::before(Str::after($html, 'class="fi-sidebar-nav"'), '</nav>');
     $usersItem = Str::before(Str::after($sidebar, '/admin/people'), '</a>');
 
     expect($usersItem)->not->toContain('fi-badge');
