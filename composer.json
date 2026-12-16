@@ -82,14 +82,30 @@
         "lint:check": [
             "pint --parallel --test"
         ],
+        "analyse": [
+            "phpstan analyse --no-progress"
+        ],
+        "ci": [
+            "@ci:check"
+        ],
         "ci:check": [
             "Composer\\Config::disableProcessTimeout",
-            "@test"
+            "@php artisan config:clear --ansi",
+            "@lint:check",
+            "@analyse",
+            "npm test",
+            "npm run build",
+            "pest --parallel --compact --testsuite=Unit,Feature"
         ],
         "test": [
             "@php artisan config:clear --ansi",
             "@lint:check",
             "@php artisan test"
+        ],
+        "test:browser": [
+            "Composer\\Config::disableProcessTimeout",
+            "npm run build",
+            "pest --testsuite=Browser"
         ],
         "post-autoload-dump": [
             "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
