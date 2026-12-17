@@ -63,9 +63,9 @@ function requestedNewsdayDate(Request $request): string
 function guardianPuzzle(int $number, array $entries, bool $solutionAvailable = true): array
 {
     return ['crossword' => [
-        'id' => "crosswords/quick/{$number}",
+        'id' => "crosswords/quick/$number",
         'number' => $number,
-        'name' => "Quick crossword No {$number}",
+        'name' => "Quick crossword No $number",
         'date' => CarbonImmutable::parse('2026-10-12')->getTimestampMs(),
         'crosswordType' => 'quick',
         'solutionAvailable' => $solutionAvailable,
@@ -96,7 +96,7 @@ test('newsday puzzles are filed as pending clues and new words, then the feed is
 
     $entries = ClueEntry::query()->orderBy('id')->get();
 
-    expect($entries->map(fn (ClueEntry $entry): string => "{$entry->answer}: {$entry->clue}")->all())
+    expect($entries->map(fn (ClueEntry $entry): string => "$entry->answer: $entry->clue")->all())
         ->toBe(['BAT: Flying mammal', 'ORE: Mineral deposit', 'WED: Marry', 'BOW: Bend at the waist', 'ARE: Exist', 'DOG: Pooch', 'ONE: Single', 'GET: Obtain'])
         ->and($entries->pluck('status')->unique()->all())->toBe([ClueEntry::STATUS_PENDING])
         ->and($entries->pluck('user_id')->unique()->all())->toBe([$this->admin->id])
@@ -185,7 +185,7 @@ test('guardian quick clues lose their enumerations and multi-part answers are le
 
     $entries = ClueEntry::query()->orderBy('id')->get();
 
-    expect($entries->map(fn (ClueEntry $entry): string => "{$entry->answer}: {$entry->clue}")->all())
+    expect($entries->map(fn (ClueEntry $entry): string => "$entry->answer: $entry->clue")->all())
         ->toBe(['ANTICIPATE: Regard as likely', 'BLOODYMARY: Cocktail', 'REDUCTION: Cutback', 'RAPTURE: Felicity', 'RAPTURE: Second Coming event', 'LOWDOWN: Key facts'])
         ->and($entries->pluck('status')->unique()->all())->toBe([ClueEntry::STATUS_APPROVED])
         ->and($entries->pluck('reviewed_by')->unique()->all())->toBe([$this->admin->id])

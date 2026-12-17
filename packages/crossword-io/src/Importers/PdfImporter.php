@@ -176,7 +176,7 @@ class PdfImporter
 
         $bboxXml = (new Pdf($pdftotext))
             ->setPdf($pdfPath)
-            ->setOptions(['bbox', "f {$pageNum}", "l {$pageNum}"])
+            ->setOptions(['bbox', "f $pageNum", "l $pageNum"])
             ->text();
 
         // Extract single uppercase letter words with their coordinates
@@ -208,7 +208,7 @@ class PdfImporter
         $height = count($rowCenters);
 
         if ($width < 2 || $height < 2) {
-            throw new PdfImportException("Grid too small: detected {$width}x{$height}.");
+            throw new PdfImportException("Grid too small: detected {$width}x$height.");
         }
 
         // Build the solution grid

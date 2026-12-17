@@ -55,21 +55,21 @@ XML;
 
     return <<<XML
 <?xml version="1.0" encoding="UTF-8"?>
-<rectangular-puzzle xmlns="{$ns}">
-    {$metadata}
+<rectangular-puzzle xmlns="$ns">
+    $metadata
     <crossword>
-        <grid width="{$width}" height="{$height}">
+        <grid width="$width" height="$height">
             <grid-look numbering-scheme="normal" cell-size-in-pixels="21" />
-            {$cells}
+            $cells
         </grid>
-        {$words}
+        $words
         <clues>
             <title><b>Across</b></title>
-            {$acrossClues}
+            $acrossClues
         </clues>
         <clues>
             <title><b>Down</b></title>
-            {$downClues}
+            $downClues
         </clues>
     </crossword>
 </rectangular-puzzle>

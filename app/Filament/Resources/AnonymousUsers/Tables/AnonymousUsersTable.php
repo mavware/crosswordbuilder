@@ -79,7 +79,7 @@ class AnonymousUsersTable
                     ->color('warning')
                     ->visible(fn (User $record): bool => ! $record->is(Auth::user()))
                     ->requiresConfirmation()
-                    ->modalHeading(fn (User $record): string => "Impersonate {$record->name}?")
+                    ->modalHeading(fn (User $record): string => "Impersonate $record->name?")
                     ->modalDescription('You will be logged in as this guest. Use the banner at the top of the page to leave impersonation.')
                     ->action(function (User $record) {
                         app(ImpersonationController::class)->beginImpersonating(Auth::user(), $record);

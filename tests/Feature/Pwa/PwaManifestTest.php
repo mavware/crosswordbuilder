@@ -28,7 +28,7 @@ test('site.webmanifest exists in public root with all PWA fields', function () {
         ->and($svgIcon['type'])->toBe('image/svg+xml');
 
     foreach (collect($manifest['icons'])->pluck('src') as $src) {
-        expect(is_file(public_path(ltrim($src, '/'))))->toBeTrue("Manifest icon {$src} is missing from public/");
+        expect(is_file(public_path(ltrim($src, '/'))))->toBeTrue("Manifest icon $src is missing from public/");
     }
 });
 

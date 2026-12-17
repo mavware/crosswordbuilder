@@ -131,7 +131,7 @@ class ClueEntriesRelationManager extends RelationManager
                         /** @var Word $word */
                         $word = $this->getOwnerRecord();
 
-                        return "Add clue for {$word->word}";
+                        return "Add clue for $word->word";
                     })
                     ->mutateDataUsing(function (array $data): array {
                         $data['user_id'] = Auth::id();

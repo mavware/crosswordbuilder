@@ -32,12 +32,12 @@ test('the inline logo is drawn from the theme tokens rather than a fixed colour'
 
 test('the logo letters are white in every theme', function () {
     foreach (['classical', 'modern'] as $theme) {
-        expect(file_get_contents(resource_path("css/themes/{$theme}.css")))
-            ->toMatch('/--logo-ink:\s*#ffffff;/', "The {$theme} theme's --logo-ink token is not white");
+        expect(file_get_contents(resource_path("css/themes/$theme.css")))
+            ->toMatch('/--logo-ink:\s*#ffffff;/', "The $theme theme's --logo-ink token is not white");
     }
 
     foreach (['logo.svg', 'logo-modern.svg'] as $file) {
         expect(file_get_contents(public_path($file)))
-            ->toMatch('/<text[^>]*fill="#ffffff"/', "The {$file} favicon letters are not white");
+            ->toMatch('/<text[^>]*fill="#ffffff"/', "The $file favicon letters are not white");
     }
 });

@@ -31,7 +31,7 @@ it('does not include solution in index response', function () {
 it('shows a single published crossword with grid data', function () {
     $crossword = Crossword::factory()->published()->withBlocks()->create();
 
-    $this->getJson("/api/v1/crosswords/{$crossword->id}")
+    $this->getJson("/api/v1/crosswords/$crossword->id")
         ->assertSuccessful()
         ->assertJsonPath('data.type', 'crosswords')
         ->assertJsonPath('data.id', (string) $crossword->id)
@@ -50,7 +50,7 @@ it('shows a single published crossword with grid data', function () {
 it('does not include solution in show response', function () {
     $crossword = Crossword::factory()->published()->withSolution()->create();
 
-    $response = $this->getJson("/api/v1/crosswords/{$crossword->id}");
+    $response = $this->getJson("/api/v1/crosswords/$crossword->id");
 
     $response->assertSuccessful();
     expect($response->json('data.attributes'))->not->toHaveKey('solution');
@@ -59,7 +59,7 @@ it('does not include solution in show response', function () {
 it('returns 404 for unpublished crossword from guest', function () {
     $crossword = Crossword::factory()->create();
 
-    $this->getJson("/api/v1/crosswords/{$crossword->id}")
+    $this->getJson("/api/v1/crosswords/$crossword->id")
         ->assertNotFound();
 });
 
@@ -69,7 +69,7 @@ it('allows owner to view unpublished crossword', function () {
 
     Sanctum::actingAs($owner);
 
-    $this->getJson("/api/v1/crosswords/{$crossword->id}")
+    $this->getJson("/api/v1/crosswords/$crossword->id")
         ->assertSuccessful()
         ->assertJsonPath('data.id', (string) $crossword->id);
 });
@@ -115,7 +115,7 @@ it('filters by tag slug', function () {
     $tagged->tags()->attach($tag);
     Crossword::factory()->published()->create();
 
-    $response = $this->getJson("/api/v1/crosswords?filter[tag]={$tag->slug}");
+    $response = $this->getJson("/api/v1/crosswords?filter[tag]=$tag->slug");
 
     $response->assertSuccessful()
         ->assertJsonCount(1, 'data')
@@ -165,7 +165,7 @@ it('includes completed_attempts_count and avg_solve_time_seconds in show meta', 
     PuzzleAttempt::factory()->for($crossword)->completed()->create(['solve_time_seconds' => 400]);
     PuzzleAttempt::factory()->for($crossword)->create(); // incomplete
 
-    $response = $this->getJson("/api/v1/crosswords/{$crossword->id}");
+    $response = $this->getJson("/api/v1/crosswords/$crossword->id");
 
     $response->assertSuccessful();
     $meta = $response->json('data.meta');
@@ -178,7 +178,7 @@ it('omits solve stats from meta when no completed attempts exist', function () {
     $crossword = Crossword::factory()->published()->create();
     PuzzleAttempt::factory()->for($crossword)->create(); // incomplete only
 
-    $response = $this->getJson("/api/v1/crosswords/{$crossword->id}");
+    $response = $this->getJson("/api/v1/crosswords/$crossword->id");
 
     $response->assertSuccessful();
     $meta = $response->json('data.meta');

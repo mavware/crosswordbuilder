@@ -11,7 +11,7 @@ uses(RefreshDatabase::class);
 it('requires auth to like', function () {
     $crossword = Crossword::factory()->published()->create();
 
-    $this->postJson("/api/v1/crosswords/{$crossword->id}/like")
+    $this->postJson("/api/v1/crosswords/$crossword->id/like")
         ->assertUnauthorized();
 });
 
@@ -21,7 +21,7 @@ it('likes a crossword', function () {
 
     Sanctum::actingAs($user);
 
-    $this->postJson("/api/v1/crosswords/{$crossword->id}/like")
+    $this->postJson("/api/v1/crosswords/$crossword->id/like")
         ->assertCreated();
 
     $this->assertDatabaseHas('crossword_likes', [
@@ -38,7 +38,7 @@ it('unlikes a crossword', function () {
 
     Sanctum::actingAs($user);
 
-    $this->deleteJson("/api/v1/crosswords/{$crossword->id}/like")
+    $this->deleteJson("/api/v1/crosswords/$crossword->id/like")
         ->assertNoContent();
 
     $this->assertDatabaseMissing('crossword_likes', [

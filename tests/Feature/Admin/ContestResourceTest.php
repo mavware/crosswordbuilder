@@ -312,7 +312,7 @@ test('non-admin cannot access edit contest page', function () {
     $contest = Contest::factory()->create();
 
     $this->actingAs($user)
-        ->get("/admin/contests/{$contest->id}/edit")
+        ->get("/admin/contests/$contest->id/edit")
         ->assertForbidden();
 });
 

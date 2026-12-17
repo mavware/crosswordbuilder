@@ -66,8 +66,8 @@ class AiFillPicker extends AnthropicAction
 
         $reasoning = is_string($input['reasoning'] ?? null) ? trim($input['reasoning']) : '';
         $message = $reasoning !== ''
-            ? "AI chose fill #{$choice} of {$count}: {$reasoning}"
-            : "AI chose fill #{$choice} of {$count}.";
+            ? "AI chose fill #$choice of $count: $reasoning"
+            : "AI chose fill #$choice of $count.";
 
         return ['success' => true, 'index' => $choice - 1, 'message' => $message];
     }
@@ -120,15 +120,15 @@ PROMPT;
         $message = '';
 
         if ($secretTheme !== '') {
-            $message .= "Secret theme (highest priority): {$secretTheme}\n";
+            $message .= "Secret theme (highest priority): $secretTheme\n";
         }
 
         if ($title !== '') {
-            $message .= "Puzzle title: {$title}\n";
+            $message .= "Puzzle title: $title\n";
         }
 
         if ($notes !== '') {
-            $message .= "Puzzle notes: {$notes}\n";
+            $message .= "Puzzle notes: $notes\n";
         }
 
         if (! empty($pinnedWords)) {
@@ -140,7 +140,7 @@ PROMPT;
 
         foreach ($candidateFills as $i => $fills) {
             $num = $i + 1;
-            $message .= "\nCandidate #{$num}:\n";
+            $message .= "\nCandidate #$num:\n";
             foreach ($fills as $f) {
                 $message .= "- {$f['number']} ".ucfirst($f['direction']).": {$f['word']}\n";
             }
@@ -166,7 +166,7 @@ PROMPT;
                         'type' => 'integer',
                         'minimum' => 1,
                         'maximum' => $count,
-                        'description' => "The 1-based number of the chosen candidate fill (1 through {$count}).",
+                        'description' => "The 1-based number of the chosen candidate fill (1 through $count).",
                     ],
                     'reasoning' => [
                         'type' => 'string',

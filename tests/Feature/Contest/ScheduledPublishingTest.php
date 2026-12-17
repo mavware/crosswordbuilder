@@ -83,7 +83,7 @@ test('publish-scheduled command transitions draft contests past their publish_at
 
     $this->artisan('contests:publish-scheduled')
         ->assertSuccessful()
-        ->expectsOutputToContain("Published contest: {$shouldPublish->title}");
+        ->expectsOutputToContain("Published contest: $shouldPublish->title");
 
     expect($shouldPublish->fresh()->status)->toBe('upcoming')
         ->and($notYet->fresh()->status)->toBe('draft')

@@ -74,7 +74,7 @@ class GenerateTemplates extends Command
 
         foreach ($candidates as $candidate) {
             $this->newLine();
-            $this->line("<info>{$candidate->name}</info>");
+            $this->line("<info>$candidate->name</info>");
             $this->line($candidate->philosophy);
 
             foreach ($candidate->grid as $row) {
@@ -82,13 +82,13 @@ class GenerateTemplates extends Command
             }
 
             foreach ($candidate->strengths as $strength) {
-                $this->line("  + {$strength}");
+                $this->line("  + $strength");
             }
             foreach ($candidate->compromises as $compromise) {
-                $this->line("  - {$compromise}");
+                $this->line("  - $compromise");
             }
             if ($seedWords !== []) {
-                $this->line("  {$candidate->bestFor}");
+                $this->line("  $candidate->bestFor");
             }
 
             if ($this->option('fill-check')) {

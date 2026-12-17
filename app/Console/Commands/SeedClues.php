@@ -26,12 +26,12 @@ class SeedClues extends Command
             $this->error('No Admin role user found.');
             $this->line('Users in database: '.User::count());
             $first = User::first();
-            $this->line('First user: '.($first ? "{$first->name} <{$first->email}>" : 'none'));
+            $this->line('First user: '.($first ? "$first->name <$first->email>" : 'none'));
 
             return self::FAILURE;
         }
 
-        $this->info("Using admin: {$admin->name} <{$admin->email}>");
+        $this->info("Using admin: $admin->name <$admin->email>");
 
         $zipPath = storage_path('app/private/xd-clues.zip');
         $tsvPath = storage_path('app/private/xd-clues.tsv');
@@ -41,7 +41,7 @@ class SeedClues extends Command
         }
 
         $fileSize = filesize($tsvPath);
-        $this->info("TSV file size: {$fileSize} bytes");
+        $this->info("TSV file size: $fileSize bytes");
 
         if ($fileSize < 100) {
             $this->error('TSV file appears empty or corrupt. Deleting cached file — run again to re-download.');
@@ -56,7 +56,7 @@ class SeedClues extends Command
         }
 
         $existing = ClueEntry::whereNull('crossword_id')->count();
-        $this->info("Existing standalone clue entries: {$existing}");
+        $this->info("Existing standalone clue entries: $existing");
 
         $this->info('Importing clues from xd corpus...');
         ini_set('memory_limit', '2G');
@@ -65,7 +65,7 @@ class SeedClues extends Command
         $handle = fopen($tsvPath, 'r');
 
         if ($handle === false) {
-            $this->error("Failed to open {$tsvPath}.");
+            $this->error("Failed to open $tsvPath.");
 
             return self::FAILURE;
         }
@@ -142,7 +142,7 @@ class SeedClues extends Command
                 $batch = [];
 
                 if ($inserted % 100_000 === 0) {
-                    $this->info("  Processed {$inserted} clues...");
+                    $this->info("  Processed $inserted clues...");
                 }
             }
         }
@@ -158,12 +158,12 @@ class SeedClues extends Command
         $total = ClueEntry::whereNull('crossword_id')->count();
 
         if ($total === 0) {
-            $this->error("No clues imported ({$skipped} skipped). TSV may be corrupt — delete {$tsvPath} and retry.");
+            $this->error("No clues imported ($skipped skipped). TSV may be corrupt — delete $tsvPath and retry.");
 
             return self::FAILURE;
         }
 
-        $this->info("Processed {$inserted} clue entries ({$skipped} skipped). Total in database: {$total}");
+        $this->info("Processed $inserted clue entries ($skipped skipped). Total in database: $total");
 
         return self::SUCCESS;
     }
@@ -231,7 +231,7 @@ class SeedClues extends Command
         if ($out === false) {
             fclose($stream);
             $zip->close();
-            $this->error("Failed to open {$tsvPath} for writing.");
+            $this->error("Failed to open $tsvPath for writing.");
 
             return false;
         }

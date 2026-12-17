@@ -53,7 +53,7 @@ class CheckFillAction extends Action
                 );
 
                 Notification::make()
-                    ->title($result['filled'] ? "{$record->name} filled" : "{$record->name} did not fill")
+                    ->title($result['filled'] ? "$record->name filled" : "$record->name did not fill")
                     ->body($result['message'])
                     ->status($result['filled'] ? 'success' : 'warning')
                     ->persistent()

@@ -66,7 +66,7 @@ test('it stores at most the limit and drops duplicates and clues that contain th
     makeBackfillAdmin();
     Word::factory()->word('CAT')->create();
 
-    $twentyFive = array_map(fn (int $i): string => "Clue number {$i}", range(1, 25));
+    $twentyFive = array_map(fn (int $i): string => "Clue number $i", range(1, 25));
     fakeClueWriter([...$twentyFive, 'clue number 1', 'A cat, plainly', '', 'x']);
 
     $this->artisan('clues:backfill')->assertSuccessful();

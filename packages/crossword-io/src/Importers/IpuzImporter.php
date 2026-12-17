@@ -102,7 +102,7 @@ class IpuzImporter
 
         foreach ($data['puzzle'] as $i => $row) {
             if (count($row) !== $width) {
-                throw new IpuzImportException("Puzzle row {$i} has ".count($row)." columns, expected {$width}");
+                throw new IpuzImportException("Puzzle row $i has ".count($row)." columns, expected $width");
             }
         }
     }
@@ -155,7 +155,7 @@ class IpuzImporter
                 $cell = $puzzle[$row][$col];
 
                 if (is_array($cell) && isset($cell['style'])) {
-                    $styles["{$row},{$col}"] = $cell['style'];
+                    $styles["$row,$col"] = $cell['style'];
                 }
             }
         }
@@ -313,7 +313,7 @@ class IpuzImporter
                 }
 
                 if (is_int($original) && $original > 0) {
-                    $key = "{$row},{$col}";
+                    $key = "$row,$col";
                     $styles[$key] = array_merge($styles[$key] ?? [], ['number' => $original]);
                 }
             }

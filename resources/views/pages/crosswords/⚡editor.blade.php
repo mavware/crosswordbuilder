@@ -324,7 +324,7 @@ class extends Component {
         $query = Tag::query()->orderBy('name');
 
         if ($this->tagSearch !== '') {
-            $query->whereLike('name', "%{$this->tagSearch}%");
+            $query->whereLike('name', "%$this->tagSearch%");
         }
 
         return $query->limit(30)->get(['id', 'name'])->toArray();
@@ -488,7 +488,7 @@ class extends Component {
                 }
 
                 $clueText = $clueMap->get($slot['number'])['clue'] ?? '';
-                if (in_array("clues_{$direction}", $failedChecks, true) && trim((string) $clueText) === '') {
+                if (in_array("clues_$direction", $failedChecks, true) && trim((string) $clueText) === '') {
                     $clues[] = $entry;
                 }
             }

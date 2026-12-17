@@ -181,13 +181,13 @@ class JpzExporter
                 if ($direction === 'across') {
                     $startCol = $slot['col'] + 1;
                     $endCol = $slot['col'] + $slot['length'];
-                    $cellsEl->setAttribute('x', $startCol === $endCol ? (string) $startCol : "{$startCol}-{$endCol}");
+                    $cellsEl->setAttribute('x', $startCol === $endCol ? (string) $startCol : "$startCol-$endCol");
                     $cellsEl->setAttribute('y', (string) ($slot['row'] + 1));
                 } else {
                     $startRow = $slot['row'] + 1;
                     $endRow = $slot['row'] + $slot['length'];
                     $cellsEl->setAttribute('x', (string) ($slot['col'] + 1));
-                    $cellsEl->setAttribute('y', $startRow === $endRow ? (string) $startRow : "{$startRow}-{$endRow}");
+                    $cellsEl->setAttribute('y', $startRow === $endRow ? (string) $startRow : "$startRow-$endRow");
                 }
 
                 $wordEl->appendChild($cellsEl);

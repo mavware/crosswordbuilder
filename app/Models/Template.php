@@ -61,8 +61,8 @@ class Template extends Model
 
     protected static function booted(): void
     {
-        static::saved(fn (self $template) => Cache::forget("grid_templates_{$template->width}x{$template->height}"));
-        static::deleted(fn (self $template) => Cache::forget("grid_templates_{$template->width}x{$template->height}"));
+        static::saved(fn (self $template) => Cache::forget("grid_templates_{$template->width}x$template->height"));
+        static::deleted(fn (self $template) => Cache::forget("grid_templates_{$template->width}x$template->height"));
     }
 
     /**

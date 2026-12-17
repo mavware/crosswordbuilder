@@ -52,8 +52,8 @@ new #[Title('Build')] class extends Component {
         if ($this->search !== '') {
             $term = $this->search;
             $query->where(function ($q) use ($term) {
-                $q->whereLike('title', "%{$term}%")
-                    ->orWhereLike('author', "%{$term}%");
+                $q->whereLike('title', "%$term%")
+                    ->orWhereLike('author', "%$term%");
             });
         }
 

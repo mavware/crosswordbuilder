@@ -52,7 +52,7 @@ class ScrapePublishedClues extends Command
             }
 
             $status = $approve ? 'approved' : 'pending review';
-            $this->info("{$publication->label()}: read {$result['fetched']} puzzle(s), added {$result['inserted']} clue(s) {$status}, skipped {$result['skipped']}.");
+            $this->info("{$publication->label()}: read {$result['fetched']} puzzle(s), added {$result['inserted']} clue(s) $status, skipped {$result['skipped']}.");
 
             if ($result['caught_up']) {
                 $this->line("{$publication->label()}: caught up; the next puzzle isn't out yet.");

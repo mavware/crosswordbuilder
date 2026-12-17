@@ -49,7 +49,7 @@ class GuardianQuickFeed implements PuzzleFeed
         $crossword = $response->throw()->json('crossword');
 
         if (! is_array($crossword)) {
-            throw new UnreadablePuzzleException("Guardian quick crossword {$cursor} has no puzzle data.");
+            throw new UnreadablePuzzleException("Guardian quick crossword $cursor has no puzzle data.");
         }
 
         if (! ($crossword['solutionAvailable'] ?? false)) {
@@ -65,7 +65,7 @@ class GuardianQuickFeed implements PuzzleFeed
         return new PublishedPuzzle(
             PuzzlePublication::GuardianQuick,
             $publishedOn,
-            is_string($crossword['name'] ?? null) ? $crossword['name'] : "Quick crossword No {$cursor}",
+            is_string($crossword['name'] ?? null) ? $crossword['name'] : "Quick crossword No $cursor",
             self::entries(is_array($rawEntries) ? array_values($rawEntries) : []),
         );
     }

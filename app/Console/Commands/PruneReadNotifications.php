@@ -22,7 +22,7 @@ class PruneReadNotifications extends Command
             ->delete();
         $deleted = is_int($rawDeleted) ? $rawDeleted : 0;
 
-        $this->info("Pruned {$deleted} read notification(s) older than {$days} day(s).");
+        $this->info("Pruned $deleted read notification(s) older than $days day(s).");
 
         return self::SUCCESS;
     }

@@ -27,7 +27,7 @@ class PublishScheduledContests extends Command
         foreach ($contests as $contest) {
             $contest->update(['status' => 'upcoming']);
 
-            $this->info("Published contest: {$contest->title}");
+            $this->info("Published contest: $contest->title");
         }
 
         $this->info("Published {$contests->count()} contest(s).");

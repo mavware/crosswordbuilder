@@ -245,7 +245,7 @@ class Crossword extends Model
 
         $type = $this->puzzleTypeLabel();
 
-        return "{$this->width}×{$this->height} {$type} Crossword";
+        return "{$this->width}×$this->height $type Crossword";
     }
 
     /**

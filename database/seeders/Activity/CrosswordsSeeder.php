@@ -81,6 +81,6 @@ class CrosswordsSeeder extends BaseActivitySeeder
             $created++;
         }
 
-        $this->log("Created {$created} crossword(s), skipped {$skipped} that already existed.");
+        $this->log("Created $created crossword(s), skipped $skipped that already existed.");
     }
 }

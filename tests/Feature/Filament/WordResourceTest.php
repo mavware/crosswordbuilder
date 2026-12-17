@@ -35,7 +35,7 @@ test('non-admin cannot access words admin pages', function () {
         ->assertForbidden();
 
     $this->actingAs($user)
-        ->get("/admin/words/{$word->id}/edit")
+        ->get("/admin/words/$word->id/edit")
         ->assertForbidden();
 });
 

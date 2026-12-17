@@ -30,7 +30,7 @@ class RecalculateDifficultyRatings extends Command
             $count++;
         }
 
-        $this->info("Rated {$count} puzzles.");
+        $this->info("Rated $count puzzles.");
 
         return self::SUCCESS;
     }

@@ -206,7 +206,7 @@ class Commands extends Page
                     ->label('Sizes without accepted templates')
                     ->state(function (TextEntry $component): HtmlString {
                         $containerPath = $component->getContainer()->getStatePath();
-                        $prefix = filled($containerPath) ? "{$containerPath}." : '';
+                        $prefix = filled($containerPath) ? "$containerPath." : '';
 
                         return new HtmlString(
                             view('filament.components.missing-template-sizes', [
@@ -258,7 +258,7 @@ class Commands extends Page
                 set_time_limit(360);
 
                 $this->runCommand('templates:generate', array_filter([
-                    'size' => $width === $height ? (string) $width : "{$width}x{$height}",
+                    'size' => $width === $height ? (string) $width : "{$width}x$height",
                     '--style' => is_string($data['style'] ?? null) ? $data['style'] : TemplateGeneratorStyle::Standard->value,
                     '--count' => is_numeric($data['count'] ?? null) ? (int) $data['count'] : 1,
                     '--seed' => filled($data['seed'] ?? null) && is_numeric($data['seed']) ? (int) $data['seed'] : null,
@@ -282,13 +282,13 @@ class Commands extends Page
             ->select(['width', 'height'])
             ->distinct()
             ->get()
-            ->mapWithKeys(fn (Template $template): array => ["{$template->width}×{$template->height}" => true]);
+            ->mapWithKeys(fn (Template $template): array => ["{$template->width}×$template->height" => true]);
 
         $missing = [];
 
         for ($width = TemplateTargets::MIN_SIZE; $width <= self::MAX_GENERATE_SIZE; $width++) {
             for ($height = TemplateTargets::MIN_SIZE; $height <= self::MAX_GENERATE_SIZE; $height++) {
-                $label = "{$width}×{$height}";
+                $label = "{$width}×$height";
 
                 if (! isset($accepted[$label])) {
                     $missing[] = [
@@ -313,7 +313,7 @@ class Commands extends Page
         $this->lastCommand = $command;
         $this->output = trim(Artisan::output());
 
-        $notification = Notification::make()->title($exitCode === 0 ? "{$command} finished" : "{$command} failed");
+        $notification = Notification::make()->title($exitCode === 0 ? "$command finished" : "$command failed");
 
         ($exitCode === 0 ? $notification->success() : $notification->danger())->send();
     }

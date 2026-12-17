@@ -91,8 +91,8 @@ class UsersTable
                     ->icon(fn (User $record): Heroicon => $record->hasActiveManualPro() ? Heroicon::OutlinedXCircle : Heroicon::OutlinedSparkles)
                     ->color(fn (User $record): string => $record->hasActiveManualPro() ? 'danger' : 'success')
                     ->modalHeading(fn (User $record): string => $record->hasActiveManualPro()
-                        ? "End Pro for {$record->name}?"
-                        : "Grant Pro to {$record->name}")
+                        ? "End Pro for $record->name?"
+                        : "Grant Pro to $record->name")
                     ->modalDescription(fn (User $record): ?string => $record->hasActiveManualPro()
                         ? 'This ends the manual Pro grant immediately. They may still have Pro through an active subscription or the Admin role.'
                         : null)
@@ -107,7 +107,7 @@ class UsersTable
                             $record->update(['manual_pro_ended_at' => now()]);
 
                             Notification::make()
-                                ->title("Ended Pro for {$record->name}")
+                                ->title("Ended Pro for $record->name")
                                 ->success()
                                 ->send();
 
@@ -120,7 +120,7 @@ class UsersTable
                         ]);
 
                         Notification::make()
-                            ->title("Granted Pro to {$record->name}")
+                            ->title("Granted Pro to $record->name")
                             ->success()
                             ->send();
                     }),
@@ -130,7 +130,7 @@ class UsersTable
                     ->color('warning')
                     ->visible(fn (User $record): bool => ! $record->is(Auth::user()) && ! $record->hasRole('Admin'))
                     ->requiresConfirmation()
-                    ->modalHeading(fn (User $record): string => "Impersonate {$record->name}?")
+                    ->modalHeading(fn (User $record): string => "Impersonate $record->name?")
                     ->modalDescription('You will be logged in as this user. Use the banner at the top of the page to leave impersonation.')
                     ->action(function (User $record) {
                         app(ImpersonationController::class)->beginImpersonating(Auth::user(), $record);

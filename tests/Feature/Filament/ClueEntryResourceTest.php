@@ -148,6 +148,6 @@ test('clicking a word in the clues table links to the word edit page', function 
 
     Livewire::test(ListClueEntries::class)
         ->assertTableColumnExists('answer')
-        ->assertSeeHtml("href=\"{$editUrl}\"")
+        ->assertSeeHtml("href=\"$editUrl\"")
         ->assertCanSeeTableRecords([$linkedEntry, $unlinkedEntry]);
 });

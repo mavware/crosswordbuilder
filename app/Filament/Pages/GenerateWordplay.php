@@ -214,8 +214,8 @@ class GenerateWordplay extends Page
         $this->selected = [];
 
         Notification::make()
-            ->title("Saved {$created} new entries"
-                .($existing > 0 ? " ({$existing} already existed)" : ''))
+            ->title("Saved $created new entries"
+                .($existing > 0 ? " ($existing already existed)" : ''))
             ->success()
             ->send();
     }

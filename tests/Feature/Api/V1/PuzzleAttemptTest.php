@@ -14,7 +14,7 @@ uses(RefreshDatabase::class);
 it('requires auth to save progress', function () {
     $crossword = Crossword::factory()->published()->create();
 
-    $this->putJson("/api/v1/crosswords/{$crossword->id}/attempt", [
+    $this->putJson("/api/v1/crosswords/$crossword->id/attempt", [
         'progress' => Crossword::emptySolution(15, 15),
     ])->assertUnauthorized();
 });
@@ -25,7 +25,7 @@ it('creates a new attempt', function () {
 
     Sanctum::actingAs($user);
 
-    $this->putJson("/api/v1/crosswords/{$crossword->id}/attempt", [
+    $this->putJson("/api/v1/crosswords/$crossword->id/attempt", [
         'progress' => Crossword::emptySolution(15, 15),
     ])->assertCreated()
         ->assertJsonStructure([
@@ -45,7 +45,7 @@ it('updates existing attempt', function () {
 
     Sanctum::actingAs($user);
 
-    $this->putJson("/api/v1/crosswords/{$crossword->id}/attempt", [
+    $this->putJson("/api/v1/crosswords/$crossword->id/attempt", [
         'progress' => Crossword::emptySolution(15, 15),
     ])->assertSuccessful();
 });
@@ -73,7 +73,7 @@ it('shows attempt for specific crossword', function () {
 
     Sanctum::actingAs($user);
 
-    $this->getJson("/api/v1/crosswords/{$crossword->id}/attempt")
+    $this->getJson("/api/v1/crosswords/$crossword->id/attempt")
         ->assertSuccessful()
         ->assertJsonStructure([
             'data' => [
@@ -90,7 +90,7 @@ it('triggers achievements when completing a puzzle via API', function () {
 
     Sanctum::actingAs($user);
 
-    $this->putJson("/api/v1/crosswords/{$crossword->id}/attempt", [
+    $this->putJson("/api/v1/crosswords/$crossword->id/attempt", [
         'progress' => Crossword::emptySolution(15, 15),
         'is_completed' => true,
         'solve_time_seconds' => 300,
@@ -105,7 +105,7 @@ it('updates streak when completing a puzzle via API', function () {
 
     Sanctum::actingAs($user);
 
-    $this->putJson("/api/v1/crosswords/{$crossword->id}/attempt", [
+    $this->putJson("/api/v1/crosswords/$crossword->id/attempt", [
         'progress' => Crossword::emptySolution(15, 15),
         'is_completed' => true,
         'solve_time_seconds' => 300,
@@ -122,7 +122,7 @@ it('awards speed demon achievement for fast API solve', function () {
 
     Sanctum::actingAs($user);
 
-    $this->putJson("/api/v1/crosswords/{$crossword->id}/attempt", [
+    $this->putJson("/api/v1/crosswords/$crossword->id/attempt", [
         'progress' => Crossword::emptySolution(15, 15),
         'is_completed' => true,
         'solve_time_seconds' => 90,
@@ -137,7 +137,7 @@ it('does not trigger achievements for non-completion saves', function () {
 
     Sanctum::actingAs($user);
 
-    $this->putJson("/api/v1/crosswords/{$crossword->id}/attempt", [
+    $this->putJson("/api/v1/crosswords/$crossword->id/attempt", [
         'progress' => Crossword::emptySolution(15, 15),
         'is_completed' => false,
     ])->assertCreated();
@@ -154,7 +154,7 @@ it('does not re-trigger achievements for already completed puzzles', function ()
 
     Sanctum::actingAs($user);
 
-    $this->putJson("/api/v1/crosswords/{$crossword->id}/attempt", [
+    $this->putJson("/api/v1/crosswords/$crossword->id/attempt", [
         'progress' => Crossword::emptySolution(15, 15),
         'is_completed' => true,
         'solve_time_seconds' => 300,
@@ -172,7 +172,7 @@ it('returns 404 when viewing another users attempt via show endpoint', function 
 
     Sanctum::actingAs($user);
 
-    $this->getJson("/api/v1/crosswords/{$crossword->id}/attempt")
+    $this->getJson("/api/v1/crosswords/$crossword->id/attempt")
         ->assertNotFound();
 });
 
@@ -189,7 +189,7 @@ it('syncs contest progress when completing a contest puzzle via API', function (
 
     Sanctum::actingAs($user);
 
-    $this->putJson("/api/v1/crosswords/{$crossword->id}/attempt", [
+    $this->putJson("/api/v1/crosswords/$crossword->id/attempt", [
         'progress' => Crossword::emptySolution(15, 15),
         'is_completed' => true,
         'solve_time_seconds' => 300,

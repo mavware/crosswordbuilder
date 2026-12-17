@@ -141,11 +141,11 @@ PROMPT;
         $message = '';
 
         if ($title) {
-            $message .= "Puzzle title: {$title}\n";
+            $message .= "Puzzle title: $title\n";
         }
 
         if ($notes) {
-            $message .= "Puzzle notes: {$notes}\n";
+            $message .= "Puzzle notes: $notes\n";
         }
 
         if (! empty($filledWords)) {
@@ -158,12 +158,12 @@ PROMPT;
         $message .= "\nEmpty slots to fill:\n";
         foreach ($slots as $slot) {
             $label = "{$slot['number']} ".ucfirst($slot['direction']);
-            $message .= "- {$label} (length {$slot['length']}, pattern \"{$slot['pattern']}\")";
+            $message .= "- $label (length {$slot['length']}, pattern \"{$slot['pattern']}\")";
 
             $candidates = $slot['candidates'] ?? [];
             if (! empty($candidates)) {
                 $list = implode(', ', array_slice($candidates, 0, 40));
-                $message .= ": choose one of [{$list}]";
+                $message .= ": choose one of [$list]";
             } else {
                 $message .= ': no dictionary candidates available — use a real English word that fits the pattern';
             }
@@ -512,8 +512,8 @@ PROMPT;
             'success' => $filledCount === $totalSlots,
             'fills' => $validFills,
             'message' => $filledCount === $totalSlots
-                ? "AI filled {$filledCount} ".str('word')->plural($filledCount).'.'
-                : "AI filled {$filledCount} of {$totalSlots} slots. Some words didn't match constraints.",
+                ? "AI filled $filledCount ".str('word')->plural($filledCount).'.'
+                : "AI filled $filledCount of $totalSlots slots. Some words didn't match constraints.",
         ];
     }
 

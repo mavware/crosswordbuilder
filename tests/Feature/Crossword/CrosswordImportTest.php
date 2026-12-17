@@ -127,7 +127,7 @@ test('users can import a valid jpz file', function () {
     $ns = 'http://crossword.info/xml/rectangular-puzzle';
     $xml = <<<XML
 <?xml version="1.0" encoding="UTF-8"?>
-<rectangular-puzzle xmlns="{$ns}">
+<rectangular-puzzle xmlns="$ns">
     <metadata><title>Test JPZ</title><creator>JPZ Author</creator></metadata>
     <crossword>
         <grid width="3" height="3">

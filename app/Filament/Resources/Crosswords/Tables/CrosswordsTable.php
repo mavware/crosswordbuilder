@@ -33,7 +33,7 @@ class CrosswordsTable
             ->columns([
                 TextColumn::make('title')
                     ->state(fn (Crossword $record): string => $record->displayTitle())
-                    ->description(fn (Crossword $record): ?string => filled($record->author) ? "by {$record->author}" : null)
+                    ->description(fn (Crossword $record): ?string => filled($record->author) ? "by $record->author" : null)
                     ->searchable(['title', 'author'])
                     ->sortable()
                     ->limit(50),
@@ -65,7 +65,7 @@ class CrosswordsTable
                     ->boolean()
                     ->sortable(),
                 TextColumn::make('size')
-                    ->state(fn (Crossword $record): string => "{$record->width}×{$record->height}")
+                    ->state(fn (Crossword $record): string => "{$record->width}×$record->height")
                     ->toggleable(),
                 TextColumn::make('puzzle_type')
                     ->label('Type')
@@ -118,7 +118,7 @@ class CrosswordsTable
 
                 return $percentage === 100
                     ? 'The puzzle becomes available to solvers and its constructor\'s followers are notified.'
-                    : "This puzzle is only {$percentage}% complete. It becomes available to solvers as it is, and its constructor's followers are notified.";
+                    : "This puzzle is only $percentage% complete. It becomes available to solvers as it is, and its constructor's followers are notified.";
             })
             ->action(function (Crossword $record, CrosswordPublisher $publisher): void {
                 if ($record->is_published) {

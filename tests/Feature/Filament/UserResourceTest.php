@@ -41,7 +41,7 @@ test('non-admin cannot access edit user page', function () {
     $target = User::factory()->create();
 
     $this->actingAs($user)
-        ->get("/admin/people/users/{$target->id}/edit")
+        ->get("/admin/people/users/$target->id/edit")
         ->assertForbidden();
 });
 

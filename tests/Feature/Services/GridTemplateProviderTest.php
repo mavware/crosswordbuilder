@@ -31,7 +31,7 @@ test('returns stored templates for supported sizes and none where nothing is sto
     // Nothing is generated on the fly: a size with no stored templates has none.
     for ($size = 2; $size <= 35; $size++) {
         expect($provider->getTemplates($size, $size))
-            ->toHaveCount(0, "Expected no templates for {$size}x{$size}");
+            ->toHaveCount(0, "Expected no templates for {$size}x$size");
     }
 
     Template::factory()->square(13)->count(2)->create();
@@ -62,10 +62,10 @@ test('each template has correct dimensions', function () {
         expect($templates)->toHaveCount(2);
 
         foreach ($templates as $template) {
-            expect($template['grid'])->toHaveCount($n, "Template '{$template['name']}' has wrong height for {$n}x{$n}");
+            expect($template['grid'])->toHaveCount($n, "Template '{$template['name']}' has wrong height for {$n}x$n");
 
             foreach ($template['grid'] as $row) {
-                expect($row)->toHaveCount($n, "Template '{$template['name']}' has wrong width for {$n}x{$n}");
+                expect($row)->toHaveCount($n, "Template '{$template['name']}' has wrong width for {$n}x$n");
             }
         }
     }

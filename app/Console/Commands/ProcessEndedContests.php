@@ -39,7 +39,7 @@ class ProcessEndedContests extends Command
                 $achievementService->checkContestAchievements($winner->user, $winner);
             }
 
-            $this->info("Processed contest: {$contest->title}");
+            $this->info("Processed contest: $contest->title");
         }
 
         $this->info("Processed {$contests->count()} contest(s).");

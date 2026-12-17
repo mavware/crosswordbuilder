@@ -129,7 +129,7 @@ trait DrawsOnImage
     {
         $path = base_path('vendor/dompdf/dompdf/lib/fonts/'.$file);
         if (! is_file($path)) {
-            throw new RuntimeException("OG image font missing: {$path}");
+            throw new RuntimeException("OG image font missing: $path");
         }
 
         return $path;

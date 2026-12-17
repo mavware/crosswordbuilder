@@ -471,8 +471,8 @@ class ListTemplates extends ListRecords
 
         $shares = [];
         foreach ([3, 4, 5, 6, 7, 8] as $length) {
-            if (filled($data["share_{$length}"] ?? null) && is_numeric($data["share_{$length}"])) {
-                $shares[$length] = (float) $data["share_{$length}"] / 100;
+            if (filled($data["share_$length"] ?? null) && is_numeric($data["share_$length"])) {
+                $shares[$length] = (float) $data["share_$length"] / 100;
             }
         }
 

@@ -81,13 +81,13 @@ test('the migration seeds five active templates for missing sizes only and rolls
         $grid[4][5 - $i] = '#';
 
         $entries[] = [
-            'name' => $i === 1 ? 'Standard 5×6 #1' : "Standard 5×6 #{$i}",
+            'name' => $i === 1 ? 'Standard 5×6 #1' : "Standard 5×6 #$i",
             'width' => 5,
             'height' => 6,
             'grid' => $grid,
             'min_word_length' => 3,
             'annotation' => [
-                'philosophy' => "5×6 layout {$i}.",
+                'philosophy' => "5×6 layout $i.",
                 'strengths' => ['Balanced'],
                 'compromises' => [],
                 'best_for' => 'Mini',
@@ -107,12 +107,12 @@ test('the migration seeds five active templates for missing sizes only and rolls
         }
 
         $entries[] = [
-            'name' => "Standard 5×7 #{$i}",
+            'name' => "Standard 5×7 #$i",
             'width' => 5,
             'height' => 7,
             'grid' => $grid,
             'min_word_length' => 3,
-            'annotation' => ['philosophy' => "5×7 layout {$i}."],
+            'annotation' => ['philosophy' => "5×7 layout $i."],
         ];
     }
 
@@ -172,12 +172,12 @@ test('the bundled procedural templates cover every size from 5×5 to 21×21 with
 
     for ($width = TemplateTargets::MIN_SIZE; $width <= 21; $width++) {
         for ($height = TemplateTargets::MIN_SIZE; $height <= 21; $height++) {
-            $key = "{$width}x{$height}";
+            $key = "{$width}x$height";
             $sizeEntries = $grouped[$key] ?? [];
             unset($grouped[$key]);
 
             if (count($sizeEntries) !== 5) {
-                $errors[] = "Expected 5 templates for {$key}, got ".count($sizeEntries);
+                $errors[] = "Expected 5 templates for $key, got ".count($sizeEntries);
 
                 continue;
             }
@@ -189,7 +189,7 @@ test('the bundled procedural templates cover every size from 5×5 to 21×21 with
             foreach ($sizeEntries as $index => $entry) {
                 $fingerprint = json_encode($entry['grid'], JSON_THROW_ON_ERROR);
                 if (isset($seen[$fingerprint])) {
-                    $errors[] = "Duplicate grid in {$key} (#{$index})";
+                    $errors[] = "Duplicate grid in $key (#$index)";
                 }
                 $seen[$fingerprint] = true;
 
@@ -197,19 +197,19 @@ test('the bundled procedural templates cover every size from 5×5 to 21×21 with
                 $score = $scorer->score($entry['grid'], $targets);
 
                 if (! $stats->isRotationallySymmetric) {
-                    $errors[] = "Not symmetric in {$key} (#{$index})";
+                    $errors[] = "Not symmetric in $key (#$index)";
                 }
                 if (! $stats->isConnected) {
-                    $errors[] = "Not connected in {$key} (#{$index})";
+                    $errors[] = "Not connected in $key (#$index)";
                 }
                 if (! $stats->isFullyChecked) {
-                    $errors[] = "Not fully checked in {$key} (#{$index})";
+                    $errors[] = "Not fully checked in $key (#$index)";
                 }
                 if ($stats->minWordLength < 3) {
-                    $errors[] = "Short word ({$stats->minWordLength}) in {$key} (#{$index})";
+                    $errors[] = "Short word ($stats->minWordLength) in $key (#$index)";
                 }
                 if ($score->hardViolations !== []) {
-                    $errors[] = "Hard violation in {$key} (#{$index}): ".implode(', ', $score->hardViolations);
+                    $errors[] = "Hard violation in $key (#$index): ".implode(', ', $score->hardViolations);
                 }
             }
         }
@@ -246,12 +246,12 @@ test('the 25x25 backfill migration skips unit tests, seeds uncovered sizes up to
         $grid[22][22 - $i] = '#';
 
         $entries[] = [
-            'name' => "Standard 22×23 #{$i}",
+            'name' => "Standard 22×23 #$i",
             'width' => 22,
             'height' => 23,
             'grid' => $grid,
             'min_word_length' => 3,
-            'annotation' => ['philosophy' => "22×23 layout {$i}."],
+            'annotation' => ['philosophy' => "22×23 layout $i."],
         ];
     }
 
@@ -295,12 +295,12 @@ test('the bundled 25x25 procedural templates cover all 152 remaining sizes up to
                 continue;
             }
 
-            $key = "{$width}x{$height}";
+            $key = "{$width}x$height";
             $sizeEntries = $grouped[$key] ?? [];
             unset($grouped[$key]);
 
             if (count($sizeEntries) !== 5) {
-                $errors[] = "Expected 5 templates for {$key}, got ".count($sizeEntries);
+                $errors[] = "Expected 5 templates for $key, got ".count($sizeEntries);
 
                 continue;
             }
@@ -312,7 +312,7 @@ test('the bundled 25x25 procedural templates cover all 152 remaining sizes up to
             foreach ($sizeEntries as $index => $entry) {
                 $fingerprint = json_encode($entry['grid'], JSON_THROW_ON_ERROR);
                 if (isset($seen[$fingerprint])) {
-                    $errors[] = "Duplicate grid in {$key} (#{$index})";
+                    $errors[] = "Duplicate grid in $key (#$index)";
                 }
                 $seen[$fingerprint] = true;
 
@@ -320,19 +320,19 @@ test('the bundled 25x25 procedural templates cover all 152 remaining sizes up to
                 $score = $scorer->score($entry['grid'], $targets);
 
                 if (! $stats->isRotationallySymmetric) {
-                    $errors[] = "Not symmetric in {$key} (#{$index})";
+                    $errors[] = "Not symmetric in $key (#$index)";
                 }
                 if (! $stats->isConnected) {
-                    $errors[] = "Not connected in {$key} (#{$index})";
+                    $errors[] = "Not connected in $key (#$index)";
                 }
                 if (! $stats->isFullyChecked) {
-                    $errors[] = "Not fully checked in {$key} (#{$index})";
+                    $errors[] = "Not fully checked in $key (#$index)";
                 }
                 if ($stats->minWordLength < 3) {
-                    $errors[] = "Short word ({$stats->minWordLength}) in {$key} (#{$index})";
+                    $errors[] = "Short word ($stats->minWordLength) in $key (#$index)";
                 }
                 if ($score->hardViolations !== []) {
-                    $errors[] = "Hard violation in {$key} (#{$index}): ".implode(', ', $score->hardViolations);
+                    $errors[] = "Hard violation in $key (#$index): ".implode(', ', $score->hardViolations);
                 }
             }
         }

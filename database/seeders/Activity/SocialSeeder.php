@@ -60,7 +60,7 @@ class SocialSeeder extends BaseActivitySeeder
             ->whereIn('crossword_id', $completedAttempts->pluck('crossword_id'))
             ->select('user_id', 'crossword_id')
             ->get()
-            ->mapWithKeys(fn ($c) => ["{$c->user_id}-{$c->crossword_id}" => true])
+            ->mapWithKeys(fn ($c) => ["$c->user_id-$c->crossword_id" => true])
             ->all();
 
         $batch = [];
@@ -71,7 +71,7 @@ class SocialSeeder extends BaseActivitySeeder
                 break;
             }
 
-            $key = "{$attempt->user_id}-{$attempt->crossword_id}";
+            $key = "$attempt->user_id-$attempt->crossword_id";
 
             if (isset($existing[$key])) {
                 continue;
@@ -111,13 +111,13 @@ class SocialSeeder extends BaseActivitySeeder
             ->whereIn('crossword_id', $crosswordIds)
             ->select('user_id', 'crossword_id')
             ->get()
-            ->mapWithKeys(fn ($l) => ["{$l->user_id}-{$l->crossword_id}" => true])
+            ->mapWithKeys(fn ($l) => ["$l->user_id-$l->crossword_id" => true])
             ->all();
 
         for ($i = 0; $i < 50; $i++) {
             $userId = $allUserIds[array_rand($allUserIds)];
             $crosswordId = $crosswordIds[array_rand($crosswordIds)];
-            $key = "{$userId}-{$crosswordId}";
+            $key = "$userId-$crosswordId";
 
             if (isset($existing[$key]) || isset($keys[$key])) {
                 continue;
@@ -156,7 +156,7 @@ class SocialSeeder extends BaseActivitySeeder
         $existing = Follow::whereIn('follower_id', $solverIds)
             ->select('follower_id', 'following_id')
             ->get()
-            ->mapWithKeys(fn ($f) => ["{$f->follower_id}-{$f->following_id}" => true])
+            ->mapWithKeys(fn ($f) => ["$f->follower_id-$f->following_id" => true])
             ->all();
 
         $batch = [];
@@ -172,7 +172,7 @@ class SocialSeeder extends BaseActivitySeeder
                 continue;
             }
 
-            $key = "{$followerId}-{$followingId}";
+            $key = "$followerId-$followingId";
 
             if (isset($existing[$key]) || isset($keys[$key])) {
                 continue;

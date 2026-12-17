@@ -52,15 +52,15 @@ class BackfillWordClues extends Command
 
             if ($result['success']) {
                 $inserted += $result['inserted'];
-                $this->line("{$word->word}: wrote {$result['inserted']} clue(s).");
+                $this->line("$word->word: wrote {$result['inserted']} clue(s).");
             } else {
                 $failed++;
-                $this->warn("{$word->word}: {$result['message']}");
+                $this->warn("$word->word: {$result['message']}");
             }
         }
 
         $status = $approve ? 'approved' : 'pending review';
-        $this->info("Backfilled {$inserted} clue(s) for {$words->count()} word(s), {$status}. {$failed} failed.");
+        $this->info("Backfilled $inserted clue(s) for {$words->count()} word(s), $status. $failed failed.");
 
         return $failed === $words->count() ? self::FAILURE : self::SUCCESS;
     }

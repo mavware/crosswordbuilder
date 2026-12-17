@@ -49,7 +49,7 @@ it('sends milestone notification when puzzle reaches 10 solves via API', functio
     $solver = User::factory()->create();
     Sanctum::actingAs($solver);
 
-    $this->putJson("/api/v1/crosswords/{$crossword->id}/attempt", [
+    $this->putJson("/api/v1/crosswords/$crossword->id/attempt", [
         'progress' => Crossword::emptySolution($crossword->width, $crossword->height),
         'is_completed' => true,
         'solve_time_seconds' => 120,
@@ -78,7 +78,7 @@ it('does not send milestone notification when count is not a threshold via API',
     $solver = User::factory()->create();
     Sanctum::actingAs($solver);
 
-    $this->putJson("/api/v1/crosswords/{$crossword->id}/attempt", [
+    $this->putJson("/api/v1/crosswords/$crossword->id/attempt", [
         'progress' => Crossword::emptySolution($crossword->width, $crossword->height),
         'is_completed' => true,
         'solve_time_seconds' => 120,
@@ -103,7 +103,7 @@ it('does not send milestone notification when solving own puzzle via API', funct
 
     Sanctum::actingAs($constructor);
 
-    $this->putJson("/api/v1/crosswords/{$crossword->id}/attempt", [
+    $this->putJson("/api/v1/crosswords/$crossword->id/attempt", [
         'progress' => Crossword::emptySolution($crossword->width, $crossword->height),
         'is_completed' => true,
         'solve_time_seconds' => 120,
@@ -123,7 +123,7 @@ it('does not send milestone notification on non-completion save via API', functi
     $solver = User::factory()->create();
     Sanctum::actingAs($solver);
 
-    $this->putJson("/api/v1/crosswords/{$crossword->id}/attempt", [
+    $this->putJson("/api/v1/crosswords/$crossword->id/attempt", [
         'progress' => Crossword::emptySolution($crossword->width, $crossword->height),
         'is_completed' => false,
     ])->assertCreated();
@@ -152,7 +152,7 @@ it('respects notification preference opt-out for milestones', function () {
     $solver = User::factory()->create();
     Sanctum::actingAs($solver);
 
-    $this->putJson("/api/v1/crosswords/{$crossword->id}/attempt", [
+    $this->putJson("/api/v1/crosswords/$crossword->id/attempt", [
         'progress' => Crossword::emptySolution($crossword->width, $crossword->height),
         'is_completed' => true,
         'solve_time_seconds' => 120,

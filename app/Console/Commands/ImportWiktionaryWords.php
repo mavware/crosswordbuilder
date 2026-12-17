@@ -36,7 +36,7 @@ class ImportWiktionaryWords extends Command
         $this->info("Read {$result['pages']} page(s), {$result['scanned']} entries: added {$result['added']} new word(s).");
 
         if ($result['finished']) {
-            $this->line("Reached the end of \"{$category}\"; the next run starts from the beginning.");
+            $this->line("Reached the end of \"$category\"; the next run starts from the beginning.");
         }
 
         return self::SUCCESS;

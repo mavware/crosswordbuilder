@@ -106,7 +106,7 @@ it('sends notification to constructor when someone completes their puzzle via AP
 
     Sanctum::actingAs($solver);
 
-    $this->putJson("/api/v1/crosswords/{$crossword->id}/attempt", [
+    $this->putJson("/api/v1/crosswords/$crossword->id/attempt", [
         'progress' => Crossword::emptySolution(15, 15),
         'is_completed' => true,
         'solve_time_seconds' => 300,
@@ -127,7 +127,7 @@ it('does not notify constructor when solving your own puzzle via API', function 
 
     Sanctum::actingAs($constructor);
 
-    $this->putJson("/api/v1/crosswords/{$crossword->id}/attempt", [
+    $this->putJson("/api/v1/crosswords/$crossword->id/attempt", [
         'progress' => Crossword::emptySolution(15, 15),
         'is_completed' => true,
         'solve_time_seconds' => 300,
@@ -147,7 +147,7 @@ it('does not send duplicate notification when puzzle was already completed via A
 
     Sanctum::actingAs($solver);
 
-    $this->putJson("/api/v1/crosswords/{$crossword->id}/attempt", [
+    $this->putJson("/api/v1/crosswords/$crossword->id/attempt", [
         'progress' => Crossword::emptySolution(15, 15),
         'is_completed' => true,
         'solve_time_seconds' => 300,
@@ -165,7 +165,7 @@ it('does not send notification for non-completion saves via API', function () {
 
     Sanctum::actingAs($solver);
 
-    $this->putJson("/api/v1/crosswords/{$crossword->id}/attempt", [
+    $this->putJson("/api/v1/crosswords/$crossword->id/attempt", [
         'progress' => Crossword::emptySolution(15, 15),
         'is_completed' => false,
     ])->assertCreated();

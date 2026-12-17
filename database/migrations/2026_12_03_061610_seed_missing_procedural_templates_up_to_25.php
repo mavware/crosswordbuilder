@@ -87,7 +87,7 @@ return new class extends Migration
             ->select(['width', 'height'])
             ->distinct()
             ->get()
-            ->mapWithKeys(fn (Template $template): array => ["{$template->width}x{$template->height}" => true])
+            ->mapWithKeys(fn (Template $template): array => ["{$template->width}x$template->height" => true])
             ->all();
 
         $bySize = [];
@@ -102,7 +102,7 @@ return new class extends Migration
             ->each(function (Template $template) use (&$existingNames, &$existingGrids): void {
                 $existingNames[$template->name] = true;
                 if ($template->styles === null && is_array($template->grid)) {
-                    $existingGrids["{$template->width}x{$template->height}:".self::fingerprint($template->grid)] = true;
+                    $existingGrids["{$template->width}x$template->height:".self::fingerprint($template->grid)] = true;
                 }
             });
 
@@ -112,7 +112,7 @@ return new class extends Migration
         DB::transaction(function () use ($covered, $bySize, &$existingNames, &$existingGrids, $tagger, &$created): void {
             for ($width = TemplateTargets::MIN_SIZE; $width <= self::MAX_SIZE; $width++) {
                 for ($height = TemplateTargets::MIN_SIZE; $height <= self::MAX_SIZE; $height++) {
-                    $key = "{$width}x{$height}";
+                    $key = "{$width}x$height";
 
                     if (isset($covered[$key]) || empty($bySize[$key])) {
                         continue;
@@ -125,7 +125,7 @@ return new class extends Migration
                             break;
                         }
 
-                        $gridKey = "{$key}:".self::fingerprint($entry['grid']);
+                        $gridKey = "$key:".self::fingerprint($entry['grid']);
                         if (isset($existingGrids[$gridKey])) {
                             continue;
                         }
@@ -206,7 +206,7 @@ return new class extends Migration
         $i = 2;
 
         while (isset($existingNames[$candidate])) {
-            $candidate = "{$base} {$i}";
+            $candidate = "$base $i";
             $i++;
         }
 

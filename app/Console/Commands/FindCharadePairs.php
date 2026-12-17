@@ -22,7 +22,7 @@ class FindCharadePairs extends Command
             $description = collect($result['splits'])
                 ->map(fn (array $split): string => "{$split[0]}+{$split[1]}")
                 ->implode(' | ');
-            $this->line("{$result['word']}: {$description}");
+            $this->line("{$result['word']}: $description");
         }
 
         $this->info(sprintf('Done. Found %d charade pairs.', count($results)));

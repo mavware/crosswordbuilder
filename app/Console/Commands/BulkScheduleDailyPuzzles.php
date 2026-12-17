@@ -64,7 +64,7 @@ class BulkScheduleDailyPuzzles extends Command
             $dateString = $current->toDateString();
 
             if ($existingDates->has($dateString) && ! $overwrite) {
-                $this->line("  Skipped {$dateString} (already assigned)");
+                $this->line("  Skipped $dateString (already assigned)");
                 $skipped++;
                 $current->addDay();
 
@@ -97,13 +97,13 @@ class BulkScheduleDailyPuzzles extends Command
                 $scheduled++;
             }
 
-            $this->line("  Scheduled {$dateString} → puzzle #{$crosswordId}");
+            $this->line("  Scheduled $dateString → puzzle #$crosswordId");
 
             $current->addDay();
         }
 
         $this->newLine();
-        $this->info("Done. Scheduled: {$scheduled}, Replaced: {$replaced}, Skipped: {$skipped}.");
+        $this->info("Done. Scheduled: $scheduled, Replaced: $replaced, Skipped: $skipped.");
 
         return self::SUCCESS;
     }

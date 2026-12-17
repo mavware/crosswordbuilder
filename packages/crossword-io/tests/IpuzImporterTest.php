@@ -63,7 +63,7 @@ it('strips ipuz callback wrapper', function () {
         'puzzle' => [[1, 2], [0, 0]],
     ]);
 
-    $wrapped = "ipuz({$inner})";
+    $wrapped = "ipuz($inner)";
 
     $result = $this->importer->import($wrapped);
 

@@ -153,7 +153,7 @@ trait ExportsCrossword
 
     protected function onExportUpgradeRequired(string $format): void
     {
-        abort(403, "Upgrade to Pro to export .{$format} files.");
+        abort(403, "Upgrade to Pro to export .$format files.");
     }
 
     public function confirmExport(): mixed

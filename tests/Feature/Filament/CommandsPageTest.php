@@ -204,7 +204,7 @@ test('the generate templates modal lists height and width combinations without a
         ->not->toContain('5×5')
         ->not->toContain('7×9');
 
-    $component->assertMountedActionModalSee("{$expectedMissing} width×height combinations without an accepted template.");
+    $component->assertMountedActionModalSee("$expectedMissing width×height combinations without an accepted template.");
 
     expect($html)
         ->toContain("widthPath: 'mountedActions.0.data.width'")
@@ -219,7 +219,7 @@ test('the generate templates modal notes when every size has an accepted templat
     for ($width = TemplateTargets::MIN_SIZE; $width <= Commands::MAX_GENERATE_SIZE; $width++) {
         for ($height = TemplateTargets::MIN_SIZE; $height <= Commands::MAX_GENERATE_SIZE; $height++) {
             $rows[] = [
-                'name' => "T {$width}x{$height}",
+                'name' => "T {$width}x$height",
                 'width' => $width,
                 'height' => $height,
                 'grid' => json_encode([[0]]),

@@ -125,7 +125,7 @@ class OgImageGenerator
                     );
                 }
 
-                $bars = $styles["{$row},{$col}"]['bars'] ?? null;
+                $bars = $styles["$row,$col"]['bars'] ?? null;
                 if (is_array($bars)) {
                     $this->drawBars($canvas, $x, $y, $cellSize, $bars);
                 }

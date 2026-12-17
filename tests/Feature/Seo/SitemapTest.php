@@ -47,7 +47,7 @@ test('sitemap index and every child sitemap declare the exact sitemaps.org names
         ->toContain('<sitemapindex xmlns="'.$namespace.'">');
 
     foreach (array_keys(SitemapController::SECTIONS) as $section) {
-        expect($this->get("/sitemaps/{$section}.xml")->getContent())
+        expect($this->get("/sitemaps/$section.xml")->getContent())
             ->toContain('<urlset xmlns="'.$namespace.'">');
     }
 });
@@ -122,7 +122,7 @@ test('child sitemaps are well-formed xml', function () {
     Crossword::factory()->published()->count(3)->create();
 
     foreach (array_keys(SitemapController::SECTIONS) as $section) {
-        $xml = $this->get("/sitemaps/{$section}.xml")->getContent();
+        $xml = $this->get("/sitemaps/$section.xml")->getContent();
 
         libxml_use_internal_errors(true);
         $document = simplexml_load_string($xml);

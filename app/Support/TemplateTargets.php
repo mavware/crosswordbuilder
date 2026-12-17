@@ -135,7 +135,7 @@ readonly class TemplateTargets
     /** "15" for a square, "15×21" otherwise. */
     public function sizeLabel(): string
     {
-        return $this->width === $this->height ? (string) $this->width : "{$this->width}×{$this->height}";
+        return $this->width === $this->height ? (string) $this->width : "{$this->width}×$this->height";
     }
 
     /**

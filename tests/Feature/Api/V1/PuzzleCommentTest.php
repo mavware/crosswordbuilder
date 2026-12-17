@@ -12,7 +12,7 @@ it('lists comments for a crossword', function () {
     $crossword = Crossword::factory()->published()->create();
     PuzzleComment::factory()->for($crossword)->count(3)->create();
 
-    $this->getJson("/api/v1/crosswords/{$crossword->id}/comments")
+    $this->getJson("/api/v1/crosswords/$crossword->id/comments")
         ->assertSuccessful()
         ->assertJsonCount(3, 'data');
 });
@@ -20,7 +20,7 @@ it('lists comments for a crossword', function () {
 it('requires auth to post comment', function () {
     $crossword = Crossword::factory()->published()->create();
 
-    $this->postJson("/api/v1/crosswords/{$crossword->id}/comments", [
+    $this->postJson("/api/v1/crosswords/$crossword->id/comments", [
         'body' => 'Great puzzle!',
         'rating' => 5,
     ])->assertUnauthorized();
@@ -32,7 +32,7 @@ it('posts a comment', function () {
 
     Sanctum::actingAs($user);
 
-    $this->postJson("/api/v1/crosswords/{$crossword->id}/comments", [
+    $this->postJson("/api/v1/crosswords/$crossword->id/comments", [
         'body' => 'Great puzzle!',
         'rating' => 5,
     ])->assertCreated()
@@ -58,7 +58,7 @@ it('deletes own comment', function () {
 
     Sanctum::actingAs($user);
 
-    $this->deleteJson("/api/v1/comments/{$comment->id}")
+    $this->deleteJson("/api/v1/comments/$comment->id")
         ->assertNoContent();
 
     $this->assertDatabaseMissing('puzzle_comments', [
@@ -75,7 +75,7 @@ it('updates own comment', function () {
 
     Sanctum::actingAs($user);
 
-    $this->patchJson("/api/v1/comments/{$comment->id}", [
+    $this->patchJson("/api/v1/comments/$comment->id", [
         'body' => 'Updated body',
         'rating' => 5,
     ])->assertSuccessful()
@@ -96,7 +96,7 @@ it('cannot update other user comment', function () {
 
     Sanctum::actingAs($user);
 
-    $this->patchJson("/api/v1/comments/{$comment->id}", [
+    $this->patchJson("/api/v1/comments/$comment->id", [
         'body' => 'Hijacked!',
     ])->assertForbidden();
 });
@@ -104,7 +104,7 @@ it('cannot update other user comment', function () {
 it('requires auth to update comment', function () {
     $comment = PuzzleComment::factory()->create();
 
-    $this->patchJson("/api/v1/comments/{$comment->id}", [
+    $this->patchJson("/api/v1/comments/$comment->id", [
         'body' => 'Updated',
     ])->assertUnauthorized();
 });
@@ -116,6 +116,6 @@ it('cannot delete other user comment', function () {
 
     Sanctum::actingAs($user);
 
-    $this->deleteJson("/api/v1/comments/{$comment->id}")
+    $this->deleteJson("/api/v1/comments/$comment->id")
         ->assertForbidden();
 });

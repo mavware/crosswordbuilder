@@ -58,13 +58,13 @@ it('clears cell selection when clicking outside the grid and clue panels', funct
 
     $gridData = 'Alpine.$data(document.querySelector(\'[x-data^="crosswordGrid"]\'))';
 
-    $page->script("(() => { const d = {$gridData}; d.selectedRow = 0; d.selectedCol = 0; })()");
-    $page->assertScript("{$gridData}.selectedRow", 0);
+    $page->script("(() => { const d = $gridData; d.selectedRow = 0; d.selectedCol = 0; })()");
+    $page->assertScript("$gridData.selectedRow", 0);
 
     $page->click('[data-test="settings-pane"] [data-test="settings-tabs"]');
 
-    $page->assertScript("{$gridData}.selectedRow", -1);
-    $page->assertScript("{$gridData}.selectedCol", -1);
+    $page->assertScript("$gridData.selectedRow", -1);
+    $page->assertScript("$gridData.selectedCol", -1);
     $page->assertNoJavaScriptErrors();
 });
 
@@ -81,11 +81,11 @@ it('keeps cell selection when clicking inside a clue panel', function () {
 
     $gridData = 'Alpine.$data(document.querySelector(\'[x-data^="crosswordGrid"]\'))';
 
-    $page->script("(() => { const d = {$gridData}; d.selectedRow = 0; d.selectedCol = 0; })()");
+    $page->script("(() => { const d = $gridData; d.selectedRow = 0; d.selectedCol = 0; })()");
 
     $page->script("document.querySelector('[x-ref=\"acrossPanel\"]').dispatchEvent(new MouseEvent('mousedown', {bubbles: true}))");
 
-    $page->assertScript("{$gridData}.selectedRow", 0);
-    $page->assertScript("{$gridData}.selectedCol", 0);
+    $page->assertScript("$gridData.selectedRow", 0);
+    $page->assertScript("$gridData.selectedCol", 0);
     $page->assertNoJavaScriptErrors();
 });

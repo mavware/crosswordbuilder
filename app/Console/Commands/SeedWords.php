@@ -18,7 +18,7 @@ class SeedWords extends Command
         $args = ['--class' => WordListSeeder::class, '--force' => true, '--no-interaction' => true];
 
         if ($this->call($command, $args) !== self::SUCCESS) {
-            $this->error("Failed at: {$command}");
+            $this->error("Failed at: $command");
 
             return self::FAILURE;
         }

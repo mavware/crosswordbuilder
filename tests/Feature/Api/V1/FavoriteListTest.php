@@ -40,7 +40,7 @@ it('deletes a favorite list', function () {
 
     Sanctum::actingAs($user);
 
-    $this->deleteJson("/api/v1/favorites/{$list->id}")
+    $this->deleteJson("/api/v1/favorites/$list->id")
         ->assertNoContent();
 });
 
@@ -51,7 +51,7 @@ it('adds crossword to list', function () {
 
     Sanctum::actingAs($user);
 
-    $this->postJson("/api/v1/favorites/{$list->id}/crosswords", [
+    $this->postJson("/api/v1/favorites/$list->id/crosswords", [
         'crossword' => $crossword->id,
     ])->assertSuccessful();
 });
@@ -64,7 +64,7 @@ it('removes crossword from list', function () {
 
     Sanctum::actingAs($user);
 
-    $this->deleteJson("/api/v1/favorites/{$list->id}/crosswords/{$crossword->id}")
+    $this->deleteJson("/api/v1/favorites/$list->id/crosswords/$crossword->id")
         ->assertNoContent();
 });
 
@@ -75,7 +75,7 @@ it('prevents deleting other user list', function () {
 
     Sanctum::actingAs($user);
 
-    $this->deleteJson("/api/v1/favorites/{$list->id}")
+    $this->deleteJson("/api/v1/favorites/$list->id")
         ->assertForbidden();
 });
 
@@ -87,7 +87,7 @@ it('prevents adding crossword to other user list', function () {
 
     Sanctum::actingAs($user);
 
-    $this->postJson("/api/v1/favorites/{$list->id}/crosswords", [
+    $this->postJson("/api/v1/favorites/$list->id/crosswords", [
         'crossword' => $crossword->id,
     ])->assertForbidden();
 });
@@ -101,6 +101,6 @@ it('prevents removing crossword from other user list', function () {
 
     Sanctum::actingAs($user);
 
-    $this->deleteJson("/api/v1/favorites/{$list->id}/crosswords/{$crossword->id}")
+    $this->deleteJson("/api/v1/favorites/$list->id/crosswords/$crossword->id")
         ->assertForbidden();
 });

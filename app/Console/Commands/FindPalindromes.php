@@ -33,7 +33,7 @@ class FindPalindromes extends Command
             }
         }
 
-        $this->info("Done. Found {$found} palindromes.");
+        $this->info("Done. Found $found palindromes.");
 
         return self::SUCCESS;
     }

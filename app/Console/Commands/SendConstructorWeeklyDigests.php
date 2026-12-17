@@ -48,7 +48,7 @@ class SendConstructorWeeklyDigests extends Command
             $sent++;
         }
 
-        $this->info("Sent {$sent} digest(s), skipped {$skipped} constructor(s) with no activity.");
+        $this->info("Sent $sent digest(s), skipped $skipped constructor(s) with no activity.");
 
         return self::SUCCESS;
     }

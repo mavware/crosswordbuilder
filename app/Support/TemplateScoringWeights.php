@@ -38,7 +38,7 @@ readonly class TemplateScoringWeights
     ) {
         foreach (get_object_vars($this) as $name => $weight) {
             if ($weight < 0) {
-                throw new InvalidArgumentException("Scoring weight {$name} cannot be negative.");
+                throw new InvalidArgumentException("Scoring weight $name cannot be negative.");
             }
         }
     }

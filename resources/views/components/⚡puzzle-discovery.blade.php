@@ -123,17 +123,17 @@ new class extends Component {
         if ($this->search !== '') {
             $term = $this->search;
             $query->where(function ($q) use ($term) {
-                $q->whereLike('title', "%{$term}%")
-                    ->orWhereLike('author', "%{$term}%")
-                    ->orWhereHas('user', fn ($u) => $u->whereLike('name', "%{$term}%"));
+                $q->whereLike('title', "%$term%")
+                    ->orWhereLike('author', "%$term%")
+                    ->orWhereHas('user', fn ($u) => $u->whereLike('name', "%$term%"));
             });
         }
 
         if ($this->constructor !== '') {
             $term = $this->constructor;
             $query->where(function ($q) use ($term) {
-                $q->whereLike('author', "%{$term}%")
-                    ->orWhereHas('user', fn ($q) => $q->whereLike('name', "%{$term}%"));
+                $q->whereLike('author', "%$term%")
+                    ->orWhereHas('user', fn ($q) => $q->whereLike('name', "%$term%"));
             });
         }
 

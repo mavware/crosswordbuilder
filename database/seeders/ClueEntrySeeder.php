@@ -116,7 +116,7 @@ class ClueEntrySeeder extends Seeder
                 $batch = [];
 
                 if ($count % 100_000 === 0) {
-                    $this->command->info("  Imported {$count} clues...");
+                    $this->command->info("  Imported $count clues...");
                 }
             }
         }
@@ -131,7 +131,7 @@ class ClueEntrySeeder extends Seeder
         // Free memory
         $seen = [];
 
-        $this->command->info("Imported {$count} unique clue entries ({$skipped} skipped).");
+        $this->command->info("Imported $count unique clue entries ($skipped skipped).");
     }
 
     /**

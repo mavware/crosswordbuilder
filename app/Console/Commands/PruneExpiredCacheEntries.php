@@ -20,17 +20,17 @@ class PruneExpiredCacheEntries extends Command
     {
         $rawStore = config('cache.default');
         $store = is_string($rawStore) ? $rawStore : '';
-        $rawDriver = config("cache.stores.{$store}.driver");
+        $rawDriver = config("cache.stores.$store.driver");
         $driver = is_string($rawDriver) ? $rawDriver : '';
 
         if ($driver !== 'database') {
-            $this->info("Cache store [{$store}] uses the {$driver} driver; nothing to prune.");
+            $this->info("Cache store [$store] uses the $driver driver; nothing to prune.");
 
             return self::SUCCESS;
         }
 
-        $connection = config("cache.stores.{$store}.connection");
-        $table = config("cache.stores.{$store}.table", 'cache');
+        $connection = config("cache.stores.$store.connection");
+        $table = config("cache.stores.$store.table", 'cache');
         $now = now()->getTimestamp();
 
         $deleted = DB::connection(is_string($connection) ? $connection : null)
@@ -38,7 +38,7 @@ class PruneExpiredCacheEntries extends Command
             ->where('expiration', '<=', $now)
             ->delete();
 
-        $this->info("Pruned {$deleted} expired cache entr".($deleted === 1 ? 'y' : 'ies').'.');
+        $this->info("Pruned $deleted expired cache entr".($deleted === 1 ? 'y' : 'ies').'.');
 
         return self::SUCCESS;
     }

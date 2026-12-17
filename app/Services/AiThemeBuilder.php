@@ -170,7 +170,7 @@ class AiThemeBuilder extends AnthropicAction
             'success' => true,
             'entries' => $entries,
             'assumptions' => $assumptions,
-            'message' => "Generated {$count} theme ".str('entry')->plural($count).'.',
+            'message' => "Generated $count theme ".str('entry')->plural($count).'.',
         ];
     }
 

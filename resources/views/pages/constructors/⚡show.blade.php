@@ -54,7 +54,7 @@ new #[Title('Constructor Profile')] class extends Component {
             ->withCount('likes');
 
         if ($this->search !== '') {
-            $query->whereLike('title', "%{$this->search}%");
+            $query->whereLike('title', "%$this->search%");
         }
 
         if ($this->difficulty !== '') {

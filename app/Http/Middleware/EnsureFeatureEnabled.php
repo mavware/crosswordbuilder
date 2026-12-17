@@ -17,7 +17,7 @@ class EnsureFeatureEnabled
      */
     public function handle(Request $request, Closure $next, string $feature): Response
     {
-        abort_unless((bool) config("crosswordbuilder.features.{$feature}", false), 404);
+        abort_unless((bool) config("crosswordbuilder.features.$feature", false), 404);
 
         return $next($request);
     }

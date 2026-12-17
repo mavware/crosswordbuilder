@@ -27,7 +27,7 @@ it('renders the interactive grid editor on the template edit page', function () 
 
     $template = Template::factory()->square(15)->create();
 
-    visit("/admin/templates/{$template->id}/edit")
+    visit("/admin/templates/$template->id/edit")
         ->assertPresent('[data-testid="template-grid-editor"]')
         ->assertPresent('[data-testid="template-grid-editor"] button[data-row="0"][data-col="0"]')
         ->assertNoJavaScriptErrors();
@@ -44,7 +44,7 @@ it('renders the grid editor for a template with blocks', function () {
     }
     $template = Template::factory()->square(15)->create(['name' => 'Cross', 'grid' => $grid]);
 
-    visit("/admin/templates/{$template->id}/edit")
+    visit("/admin/templates/$template->id/edit")
         ->assertPresent('[data-testid="template-grid-editor"]')
         ->assertPresent('[data-testid="template-grid-editor"] button[data-row="0"][data-col="0"]')
         ->assertPresent('[data-testid="template-grid-editor"] button[data-row="14"][data-col="14"]')
@@ -61,7 +61,7 @@ it('renders the grid with visible cell dimensions (no Tailwind utility dependenc
     $grid[4][4] = '#';
     $template = Template::factory()->square(5)->create(['name' => 'Corner', 'grid' => $grid]);
 
-    $page = visit("/admin/templates/{$template->id}/edit");
+    $page = visit("/admin/templates/$template->id/edit");
 
     $width = $page->script('(() => { const grid = document.querySelector(\'[data-grid-container]\'); return Math.round(grid.getBoundingClientRect().width); })()');
     $height = $page->script('(() => { const grid = document.querySelector(\'[data-grid-container]\'); return Math.round(grid.getBoundingClientRect().height); })()');
@@ -88,7 +88,7 @@ it('toggles only the clicked cell (and its mirror) across multiple clicks', func
     // Cells the user did not click must remain open. Spot-check a handful.
     foreach ([[3, 7], [5, 1], [9, 9], [12, 4]] as [$r, $c]) {
         $page->assertAttribute(
-            "[data-testid=\"template-grid-editor\"] button[data-row=\"{$r}\"][data-col=\"{$c}\"]",
+            "[data-testid=\"template-grid-editor\"] button[data-row=\"$r\"][data-col=\"$c\"]",
             'data-block',
             'false',
         );
@@ -116,7 +116,7 @@ it('toggles only the clicked cell on an existing template via real click', funct
         'styles' => null,
     ]);
 
-    $page = visit("/admin/templates/{$template->id}/edit");
+    $page = visit("/admin/templates/$template->id/edit");
 
     $page->click('[data-testid="template-grid-editor"] button[data-row="2"][data-col="3"]');
 
@@ -125,7 +125,7 @@ it('toggles only the clicked cell on an existing template via real click', funct
 
     foreach ([[2, 4], [3, 3], [1, 3], [2, 2]] as [$r, $c]) {
         $page->assertAttribute(
-            "[data-testid=\"template-grid-editor\"] button[data-row=\"{$r}\"][data-col=\"{$c}\"]",
+            "[data-testid=\"template-grid-editor\"] button[data-row=\"$r\"][data-col=\"$c\"]",
             'data-block',
             'false',
         );
@@ -146,7 +146,7 @@ it('reflects each click in the DOM before the next click fires (no lag-by-one)',
         'styles' => null,
     ]);
 
-    $page = visit("/admin/templates/{$template->id}/edit");
+    $page = visit("/admin/templates/$template->id/edit");
 
     // Verify the DOM updates between clicks. Each assertion runs before the next click,
     // so a lag-by-one render would fail the immediate assertion.

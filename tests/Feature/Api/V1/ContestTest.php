@@ -30,7 +30,7 @@ it('published scope excludes draft and archived', function () {
 it('shows a contest', function () {
     $contest = Contest::factory()->active()->create();
 
-    $this->getJson("/api/v1/contests/{$contest->slug}")
+    $this->getJson("/api/v1/contests/$contest->slug")
         ->assertSuccessful()
         ->assertJsonPath('data.type', 'contests')
         ->assertJsonPath('data.attributes.title', $contest->title)
@@ -41,7 +41,7 @@ it('shows a contest', function () {
 it('never exposes meta_answer', function () {
     $contest = Contest::factory()->active()->create();
 
-    $response = $this->getJson("/api/v1/contests/{$contest->slug}");
+    $response = $this->getJson("/api/v1/contests/$contest->slug");
 
     $response->assertSuccessful();
     expect($response->json('data.attributes'))->not->toHaveKey('meta_answer');
@@ -50,6 +50,6 @@ it('never exposes meta_answer', function () {
 it('shows leaderboard', function () {
     $contest = Contest::factory()->active()->create();
 
-    $this->getJson("/api/v1/contests/{$contest->slug}/leaderboard")
+    $this->getJson("/api/v1/contests/$contest->slug/leaderboard")
         ->assertSuccessful();
 });

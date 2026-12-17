@@ -79,7 +79,7 @@ class SimulateActivity extends Command
             $num = $maxSolver + $i;
             $batch[] = [
                 'name' => $this->faker->name(),
-                'email' => "solver{$num}@example.com",
+                'email' => "solver$num@example.com",
                 'password' => $hashedPassword,
                 'email_verified_at' => $now,
                 'created_at' => $now,
@@ -88,7 +88,7 @@ class SimulateActivity extends Command
         }
 
         User::insert($batch);
-        $this->info("Created {$count} new solver(s).");
+        $this->info("Created $count new solver(s).");
     }
 
     private function maybePublishNewCrosswords(CarbonInterface $now): void
@@ -141,7 +141,7 @@ class SimulateActivity extends Command
             if ($authorName !== '') {
                 $slug = preg_replace('/[^a-z0-9]+/', '.', strtolower($authorName));
                 $user = User::firstOrCreate(
-                    ['email' => "{$slug}@example.com"],
+                    ['email' => "$slug@example.com"],
                     [
                         'name' => $authorName,
                         'password' => $hashedPassword,
@@ -184,7 +184,7 @@ class SimulateActivity extends Command
         }
 
         if ($created > 0) {
-            $this->info("Published {$created} new crossword(s).");
+            $this->info("Published $created new crossword(s).");
         }
     }
 
@@ -252,7 +252,7 @@ class SimulateActivity extends Command
         }
 
         if ($created > 0) {
-            $this->info("Created {$created} puzzle attempt(s).");
+            $this->info("Created $created puzzle attempt(s).");
         }
     }
 
@@ -286,7 +286,7 @@ class SimulateActivity extends Command
             }
 
             if ($created > 0) {
-                $this->info("Created {$created} like(s).");
+                $this->info("Created $created like(s).");
             }
         }
 
@@ -320,7 +320,7 @@ class SimulateActivity extends Command
             }
 
             if ($created > 0) {
-                $this->info("Created {$created} comment(s).");
+                $this->info("Created $created comment(s).");
             }
         }
 
@@ -357,7 +357,7 @@ class SimulateActivity extends Command
             }
 
             if ($created > 0) {
-                $this->info("Created {$created} follow(s).");
+                $this->info("Created $created follow(s).");
             }
         }
 
@@ -485,7 +485,7 @@ class SimulateActivity extends Command
         }
 
         if ($created > 0) {
-            $this->info("Granted {$created} achievement(s).");
+            $this->info("Granted $created achievement(s).");
         }
     }
 

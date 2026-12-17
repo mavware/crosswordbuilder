@@ -40,7 +40,7 @@ class FindWordLadder extends Command
 
         foreach ([$start, $end] as $candidate) {
             if (! isset($wordSet[$candidate])) {
-                $this->warn("'{$candidate}' is not in the dictionary; a ladder may still exist if reachable from a neighbor.");
+                $this->warn("'$candidate' is not in the dictionary; a ladder may still exist if reachable from a neighbor.");
             }
         }
 
@@ -75,7 +75,7 @@ class FindWordLadder extends Command
         }
 
         if (! array_key_exists($end, $parents)) {
-            $this->info("No ladder from {$start} to {$end} found within {$maxSteps} steps.");
+            $this->info("No ladder from $start to $end found within $maxSteps steps.");
 
             return self::SUCCESS;
         }

@@ -44,7 +44,7 @@
                 @for ($col = 0; $col < $width; $col++)
                     @php
                         $cell = $grid[$row][$col] ?? 0;
-                        $bars = $styles["{$row},{$col}"]['bars'] ?? [];
+                        $bars = $styles["$row,$col"]['bars'] ?? [];
                     @endphp
 
                     @if ($cell === '#')

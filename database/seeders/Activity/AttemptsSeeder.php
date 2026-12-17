@@ -36,7 +36,7 @@ class AttemptsSeeder extends BaseActivitySeeder
             ->whereIn('crossword_id', $crosswordIds)
             ->select('user_id', 'crossword_id')
             ->get()
-            ->mapWithKeys(fn ($a) => ["{$a->user_id}-{$a->crossword_id}" => true])
+            ->mapWithKeys(fn ($a) => ["$a->user_id-$a->crossword_id" => true])
             ->all();
 
         $attemptBatch = [];
@@ -48,7 +48,7 @@ class AttemptsSeeder extends BaseActivitySeeder
 
             for ($j = 0; $j < $numAttempts && $j < count($puzzlePool); $j++) {
                 $crosswordId = $puzzlePool[$j];
-                $key = "{$userId}-{$crosswordId}";
+                $key = "$userId-$crosswordId";
 
                 if (isset($existingAttempts[$key])) {
                     continue;

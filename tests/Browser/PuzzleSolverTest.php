@@ -142,35 +142,35 @@ it('switches the mobile clue tab and scrolls to the active clue as the grid sele
     $page = visit(route('crosswords.solver', $crossword))->on()->mobile()->assertNoJavaScriptErrors();
 
     $page->click('#crossword-cell-0-0')
-        ->assertScript("{$solverData}.mobileClueTab", 'across')
+        ->assertScript("$solverData.mobileClueTab", 'across')
         ->assertPresent('#mobile-clue-across-1.bg-blue-100')
         ->assertNotPresent('#mobile-clue-down-1');
 
     $page->keys('#crossword-grid', ['ArrowDown'])
-        ->assertScript("{$solverData}.direction", 'down')
-        ->assertScript("{$solverData}.mobileClueTab", 'down')
+        ->assertScript("$solverData.direction", 'down')
+        ->assertScript("$solverData.mobileClueTab", 'down')
         ->assertPresent('#mobile-clue-down-1.bg-blue-100')
         ->assertNotPresent('#mobile-clue-across-1');
 
     // Moving right from row 2 lands on a different across word, so the tab
     // flips back to Across and highlights whichever clue is now active.
     $page->keys('#crossword-grid', ['ArrowRight'])
-        ->assertScript("{$solverData}.mobileClueTab", 'across')
-        ->assertScript("document.querySelector('[id^=\"mobile-clue-across-\"].bg-blue-100')?.id === 'mobile-clue-across-' + {$solverData}.activeClueNumber");
+        ->assertScript("$solverData.mobileClueTab", 'across')
+        ->assertScript("document.querySelector('[id^=\"mobile-clue-across-\"].bg-blue-100')?.id === 'mobile-clue-across-' + $solverData.activeClueNumber");
 
     // Jump to the last across clue: the tab stays on Across and the list
     // scrolls so the highlighted clue is visible inside the panel and clear
     // of the virtual keyboard.
-    $page->script("{$solverData}.selectClue('across', {$lastNumber})");
+    $page->script("$solverData.selectClue('across', $lastNumber)");
 
-    $page->assertScript("{$solverData}.mobileClueTab", 'across')
-        ->assertPresent("#mobile-clue-across-{$lastNumber}.bg-blue-100")
+    $page->assertScript("$solverData.mobileClueTab", 'across')
+        ->assertPresent("#mobile-clue-across-$lastNumber.bg-blue-100")
         ->assertPresent('[data-test="mobile-active-clue-bar"]')
-        ->assertSeeIn('[data-test="mobile-active-clue-bar"]', "Across clue {$lastNumber}")
+        ->assertSeeIn('[data-test="mobile-active-clue-bar"]', "Across clue $lastNumber")
         ->assertScript("document.querySelector('[x-ref=\"mobileCluePanel\"]').scrollTop > 0")
         ->assertScript("(() => {
             const panel = document.querySelector('[x-ref=\"mobileCluePanel\"]').getBoundingClientRect();
-            const clue = document.getElementById('mobile-clue-across-{$lastNumber}').getBoundingClientRect();
+            const clue = document.getElementById('mobile-clue-across-$lastNumber').getBoundingClientRect();
             return clue.top >= panel.top && clue.bottom <= panel.bottom;
         })()")
         ->assertNoJavaScriptErrors();
@@ -210,7 +210,7 @@ it('keeps the last mobile clue uncovered by the virtual keyboard on focus and ma
     })()");
 
     $page->assertScript("(() => {
-        const clue = document.getElementById('mobile-clue-across-{$lastAcrossNumber}').getBoundingClientRect();
+        const clue = document.getElementById('mobile-clue-across-$lastAcrossNumber').getBoundingClientRect();
         const kb = document.querySelector('[x-ref=\"virtualKeyboard\"]').getBoundingClientRect();
         return clue.bottom <= kb.top;
     })()");
@@ -225,10 +225,10 @@ it('keeps the last mobile clue uncovered by the virtual keyboard on focus and ma
 
     // Focusing the last clue keeps it visible above the keyboard and in the active-clue bar.
     $page->script('window.scrollTo(0, 0)');
-    $page->script("document.getElementById('mobile-clue-across-{$lastAcrossNumber}').focus()");
-    $page->assertSeeIn('[data-test="mobile-active-clue-bar"]', "Across clue {$lastAcrossNumber}")
+    $page->script("document.getElementById('mobile-clue-across-$lastAcrossNumber').focus()");
+    $page->assertSeeIn('[data-test="mobile-active-clue-bar"]', "Across clue $lastAcrossNumber")
         ->assertScript("(() => {
-            const clue = document.getElementById('mobile-clue-across-{$lastAcrossNumber}').getBoundingClientRect();
+            const clue = document.getElementById('mobile-clue-across-$lastAcrossNumber').getBoundingClientRect();
             const kb = document.querySelector('[x-ref=\"virtualKeyboard\"]').getBoundingClientRect();
             return clue.bottom <= kb.top;
         })()")
@@ -256,10 +256,10 @@ it('keeps the guest solver mobile clues clear of the virtual keyboard', function
 
     $page = visit(route('puzzles.solve', $crossword))->on()->mobile()->assertNoJavaScriptErrors();
 
-    $page->script("document.getElementById('mobile-clue-across-{$lastAcrossNumber}').focus()");
-    $page->assertSeeIn('[data-test="mobile-active-clue-bar"]', "Across clue {$lastAcrossNumber}")
+    $page->script("document.getElementById('mobile-clue-across-$lastAcrossNumber').focus()");
+    $page->assertSeeIn('[data-test="mobile-active-clue-bar"]', "Across clue $lastAcrossNumber")
         ->assertScript("(() => {
-            const clue = document.getElementById('mobile-clue-across-{$lastAcrossNumber}').getBoundingClientRect();
+            const clue = document.getElementById('mobile-clue-across-$lastAcrossNumber').getBoundingClientRect();
             const kb = document.querySelector('[x-ref=\"virtualKeyboard\"]').getBoundingClientRect();
             return clue.bottom <= kb.top;
         })()")
@@ -299,9 +299,9 @@ it('gives every toolbar control and menu item an informative tooltip', function 
     $page->script("document.activeElement.dispatchEvent(new KeyboardEvent('keydown', {key: 'ArrowDown', bubbles: true}))");
     $page->assertScript("document.querySelector('[data-puzzle-title]').closest('.mb-4').querySelector('[data-flux-menu] [data-flux-menu-item][data-active]')?.textContent.trim()", 'Clear all letters');
 
-    $page->script("(() => { const d = {$solverData}; d.progress[0][0] = 'Q'; })()");
+    $page->script("(() => { const d = $solverData; d.progress[0][0] = 'Q'; })()");
     $page->script("document.querySelector('[data-flux-menu-item][data-active]').click()");
-    $page->assertScript("{$solverData}.progress[0][0]", '')
+    $page->assertScript("$solverData.progress[0][0]", '')
         ->assertNoJavaScriptErrors();
 });
 

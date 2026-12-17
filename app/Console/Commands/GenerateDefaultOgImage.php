@@ -19,7 +19,7 @@ class GenerateDefaultOgImage extends Command
         $bytes = $generator->render();
 
         if (@file_put_contents($destination, $bytes) === false) {
-            $this->error("Could not write to {$destination}.");
+            $this->error("Could not write to $destination.");
 
             return self::FAILURE;
         }

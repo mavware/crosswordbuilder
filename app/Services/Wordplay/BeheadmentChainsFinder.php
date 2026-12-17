@@ -19,7 +19,7 @@ class BeheadmentChainsFinder
     public function find(int $minLength = 1, string $mode = self::MODE_ANY, int $top = 10): array
     {
         if (! in_array($mode, [self::MODE_ANY, self::MODE_FRONT, self::MODE_BACK], true)) {
-            throw new InvalidArgumentException("Invalid mode '{$mode}'.");
+            throw new InvalidArgumentException("Invalid mode '$mode'.");
         }
 
         $words = Word::query()

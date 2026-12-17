@@ -47,7 +47,7 @@ class CrosswordsRelationManager extends RelationManager
             ->columns([
                 TextColumn::make('title')
                     ->state(fn (Crossword $record): string => $record->displayTitle())
-                    ->description(fn (Crossword $record): ?string => filled($record->author) ? "by {$record->author}" : null)
+                    ->description(fn (Crossword $record): ?string => filled($record->author) ? "by $record->author" : null)
                     ->searchable(['title', 'author'])
                     ->sortable()
                     ->limit(50),
@@ -63,7 +63,7 @@ class CrosswordsRelationManager extends RelationManager
                     ->boolean()
                     ->sortable(),
                 TextColumn::make('size')
-                    ->state(fn (Crossword $record): string => "{$record->width}×{$record->height}")
+                    ->state(fn (Crossword $record): string => "{$record->width}×$record->height")
                     ->toggleable(),
                 TextColumn::make('puzzle_type')
                     ->label('Type')

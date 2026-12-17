@@ -35,7 +35,7 @@ class StripeCheck extends Command
         $this->newLine();
 
         if ($failed > 0) {
-            $this->error("{$failed} check(s) failed.");
+            $this->error("$failed check(s) failed.");
 
             return self::FAILURE;
         }
@@ -50,22 +50,22 @@ class StripeCheck extends Command
         $value = config($configKey);
 
         if (! is_string($value) || $value === '') {
-            $this->line("  [FAIL] {$label}: not set ({$configKey})");
+            $this->line("  [FAIL] $label: not set ($configKey)");
 
             return 1;
         }
 
         if (! str_starts_with($value, $prefix)) {
-            $this->line("  [WARN] {$label}: value does not start with '{$prefix}'");
+            $this->line("  [WARN] $label: value does not start with '$prefix'");
 
             return 0;
         }
 
         if ($hasMode) {
             $mode = str_starts_with($value, $prefix.'test_') ? 'test' : 'live';
-            $this->line("  [OK]   {$label}: set ({$mode} mode)");
+            $this->line("  [OK]   $label: set ($mode mode)");
         } else {
-            $this->line("  [OK]   {$label}: set");
+            $this->line("  [OK]   $label: set");
         }
 
         return 0;
@@ -97,7 +97,7 @@ class StripeCheck extends Command
         $priceId = config($configKey);
 
         if (! is_string($priceId) || $priceId === '') {
-            $this->line("  [FAIL] {$label}: not set ({$configKey})");
+            $this->line("  [FAIL] $label: not set ($configKey)");
 
             return 1;
         }
@@ -107,7 +107,7 @@ class StripeCheck extends Command
             $client = new StripeClient(is_string($secret) ? $secret : '');
             $price = $client->prices->retrieve($priceId);
         } catch (ApiErrorException $e) {
-            $this->line("  [FAIL] {$label} '{$priceId}': ".$e->getMessage());
+            $this->line("  [FAIL] $label '$priceId': ".$e->getMessage());
 
             return 1;
         }
@@ -115,7 +115,7 @@ class StripeCheck extends Command
         $amount = number_format($price->unit_amount / 100, 2);
         $interval = $price->recurring->interval ?? 'one-time';
         $status = $price->active ? 'active' : 'INACTIVE';
-        $this->line("  [OK]   {$label}: {$priceId} — {$amount} {$price->currency}/{$interval} ({$status})");
+        $this->line("  [OK]   $label: $priceId — $amount $price->currency/$interval ($status)");
 
         return $price->active ? 0 : 1;
     }

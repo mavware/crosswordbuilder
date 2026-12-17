@@ -593,7 +593,7 @@ test('discovery filters by each difficulty level', function (string $label) {
     $creator = User::factory()->create();
 
     $match = Crossword::factory()->published()->for($creator)->create([
-        'title' => "{$label} Puzzle",
+        'title' => "$label Puzzle",
         'difficulty_label' => $label,
     ]);
     $other = Crossword::factory()->published()->for($creator)->create([

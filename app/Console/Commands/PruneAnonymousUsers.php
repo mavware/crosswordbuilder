@@ -45,7 +45,7 @@ class PruneAnonymousUsers extends Command
                 $this->refreshSolveStats($touchedCrosswordIds);
             });
 
-        $this->info("Pruned {$deleted} anonymous user(s) not seen for {$days} day(s).");
+        $this->info("Pruned $deleted anonymous user(s) not seen for $days day(s).");
 
         return self::SUCCESS;
     }

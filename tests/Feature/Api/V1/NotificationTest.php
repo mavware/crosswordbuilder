@@ -86,7 +86,7 @@ it('marks a single notification as read', function () {
 
     Sanctum::actingAs($user);
 
-    $this->patchJson("/api/v1/notifications/{$notification->id}/read")
+    $this->patchJson("/api/v1/notifications/$notification->id/read")
         ->assertNoContent();
 
     expect($notification->fresh()->read_at)->not->toBeNull();
@@ -119,7 +119,7 @@ it('cannot mark another user notification as read', function () {
 
     Sanctum::actingAs($user);
 
-    $this->patchJson("/api/v1/notifications/{$notification->id}/read")
+    $this->patchJson("/api/v1/notifications/$notification->id/read")
         ->assertNotFound();
 });
 
@@ -132,7 +132,7 @@ it('sends notification when a comment is posted on your puzzle', function () {
 
     Sanctum::actingAs($commenter);
 
-    $this->postJson("/api/v1/crosswords/{$crossword->id}/comments", [
+    $this->postJson("/api/v1/crosswords/$crossword->id/comments", [
         'body' => 'Great puzzle!',
         'rating' => 5,
     ])->assertCreated();
@@ -148,7 +148,7 @@ it('does not send notification when commenting on your own puzzle', function () 
 
     Sanctum::actingAs($owner);
 
-    $this->postJson("/api/v1/crosswords/{$crossword->id}/comments", [
+    $this->postJson("/api/v1/crosswords/$crossword->id/comments", [
         'body' => 'Self-comment!',
         'rating' => 4,
     ])->assertCreated();
@@ -165,7 +165,7 @@ it('sends notification when a crossword is liked', function () {
 
     Sanctum::actingAs($liker);
 
-    $this->postJson("/api/v1/crosswords/{$crossword->id}/like")
+    $this->postJson("/api/v1/crosswords/$crossword->id/like")
         ->assertCreated();
 
     Notification::assertSentTo($owner, CrosswordLiked::class);
@@ -179,7 +179,7 @@ it('does not send notification when liking your own puzzle', function () {
 
     Sanctum::actingAs($owner);
 
-    $this->postJson("/api/v1/crosswords/{$crossword->id}/like")
+    $this->postJson("/api/v1/crosswords/$crossword->id/like")
         ->assertCreated();
 
     Notification::assertNotSentTo($owner, CrosswordLiked::class);
@@ -194,9 +194,9 @@ it('does not send duplicate notification when liking again', function () {
 
     Sanctum::actingAs($liker);
 
-    $this->postJson("/api/v1/crosswords/{$crossword->id}/like")
+    $this->postJson("/api/v1/crosswords/$crossword->id/like")
         ->assertCreated();
-    $this->postJson("/api/v1/crosswords/{$crossword->id}/like")
+    $this->postJson("/api/v1/crosswords/$crossword->id/like")
         ->assertCreated();
 
     Notification::assertSentToTimes($owner, CrosswordLiked::class, 1);

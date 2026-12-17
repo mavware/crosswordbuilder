@@ -25,7 +25,7 @@ class SetupPlatform extends Command
             $this->info($message);
 
             if ($this->call($command, $args) !== self::SUCCESS) {
-                $this->error("Failed at: {$command}");
+                $this->error("Failed at: $command");
 
                 return self::FAILURE;
             }

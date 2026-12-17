@@ -104,7 +104,7 @@ abstract class BaseActivitySeeder extends Seeder
 
             if ($name !== '' && ! isset($map[$name])) {
                 $slug = preg_replace('/[^a-z0-9]+/', '.', strtolower($name));
-                $map[$name] = "{$slug}@example.com";
+                $map[$name] = "$slug@example.com";
             }
         }
 

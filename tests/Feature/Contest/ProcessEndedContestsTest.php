@@ -17,7 +17,7 @@ test('process-ended command transitions active contests past their end time to e
 
     $this->artisan('contests:process-ended')
         ->assertSuccessful()
-        ->expectsOutputToContain("Processed contest: {$contest->title}");
+        ->expectsOutputToContain("Processed contest: $contest->title");
 
     expect($contest->fresh()->status)->toBe('ended');
 });

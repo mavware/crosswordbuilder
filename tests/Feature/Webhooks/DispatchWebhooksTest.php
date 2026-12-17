@@ -108,7 +108,7 @@ test('puzzle completion dispatches webhook job', function () {
     $solver = User::factory()->create();
     Sanctum::actingAs($solver);
 
-    $this->putJson("/api/v1/crosswords/{$crossword->id}/attempt", [
+    $this->putJson("/api/v1/crosswords/$crossword->id/attempt", [
         'progress' => $crossword->solution,
         'is_completed' => true,
         'solve_time_seconds' => 120,
@@ -129,7 +129,7 @@ test('new puzzle attempt dispatches attempt started webhook', function () {
     $solver = User::factory()->create();
     Sanctum::actingAs($solver);
 
-    $this->putJson("/api/v1/crosswords/{$crossword->id}/attempt", [
+    $this->putJson("/api/v1/crosswords/$crossword->id/attempt", [
         'progress' => Crossword::emptySolution(15, 15),
         'is_completed' => false,
     ]);

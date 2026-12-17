@@ -42,7 +42,7 @@ class CheckClueQuality extends Command
             }
         });
 
-        $this->info("Checked {$checked} clues; {$flagged} have quality issues.");
+        $this->info("Checked $checked clues; $flagged have quality issues.");
 
         return self::SUCCESS;
     }

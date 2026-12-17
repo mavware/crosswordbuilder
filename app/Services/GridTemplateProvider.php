@@ -73,7 +73,7 @@ class GridTemplateProvider
      */
     private function templatesFromDatabase(int $width, int $height): array
     {
-        $cacheKey = "grid_templates_{$width}x{$height}";
+        $cacheKey = "grid_templates_{$width}x$height";
 
         return Cache::remember($cacheKey, now()->addHour(), function () use ($width, $height) {
             $crosswords = Crossword::where('is_published', true)
@@ -181,7 +181,7 @@ class GridTemplateProvider
         foreach ($grid as $r => $row) {
             foreach ($row as $c => $cell) {
                 if ($cell === '#') {
-                    $blocks[] = "{$r},{$c}";
+                    $blocks[] = "$r,$c";
                 }
             }
         }

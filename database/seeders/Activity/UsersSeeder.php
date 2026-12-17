@@ -51,7 +51,7 @@ class UsersSeeder extends BaseActivitySeeder
         $solverBatch = [];
 
         for ($i = 1; $i <= self::SOLVER_COUNT; $i++) {
-            $email = "solver{$i}@example.com";
+            $email = "solver$i@example.com";
             $solverBatch[] = [
                 'name' => fake()->name(),
                 'email' => $email,

@@ -19,7 +19,7 @@
         @for($col = 0; $col < $width; $col++)
             @php
                 $cell = $grid[$row][$col] ?? null;
-                $bars = is_array($styles) ? ($styles["{$row},{$col}"]['bars'] ?? []) : [];
+                $bars = is_array($styles) ? ($styles["$row,$col"]['bars'] ?? []) : [];
                 $shadows = [];
                 if (in_array('top', $bars, true)) {
                     $shadows[] = 'inset 0 1px 0 0 rgb(20 184 166)';

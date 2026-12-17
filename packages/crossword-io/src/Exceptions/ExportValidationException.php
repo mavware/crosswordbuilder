@@ -16,7 +16,7 @@ class ExportValidationException extends Exception
         $labels = array_map(fn (UnsupportedFeature $f) => $f->label(), $unsupportedFeatures);
 
         parent::__construct(
-            "This crossword uses features not fully supported by {$format} export: ".implode('; ', $labels)
+            "This crossword uses features not fully supported by $format export: ".implode('; ', $labels)
         );
     }
 }

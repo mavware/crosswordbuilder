@@ -37,7 +37,7 @@ new #[Title('Solving')] class extends Component {
 
         if ($this->search !== '') {
             $term = $this->search;
-            $query->whereHas('crossword', fn ($q) => $q->whereLike('title', "%{$term}%"));
+            $query->whereHas('crossword', fn ($q) => $q->whereLike('title', "%$term%"));
         }
 
         match ($this->sortBy) {
@@ -58,7 +58,7 @@ new #[Title('Solving')] class extends Component {
 
         if ($this->search !== '') {
             $term = $this->search;
-            $base->whereHas('crossword', fn ($q) => $q->whereLike('title', "%{$term}%"));
+            $base->whereHas('crossword', fn ($q) => $q->whereLike('title', "%$term%"));
         }
 
         return [

@@ -91,7 +91,7 @@ PROMPT;
 
     private function buildUserMessage(string $word, int $limit): string
     {
-        return "Answer: {$word}\n\nWrite up to {$limit} distinct clues for this answer. Respond with ONLY the JSON array.";
+        return "Answer: $word\n\nWrite up to $limit distinct clues for this answer. Respond with ONLY the JSON array.";
     }
 
     /**

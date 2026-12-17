@@ -11,7 +11,7 @@ uses(RefreshDatabase::class);
 it('requires auth to register', function () {
     $contest = Contest::factory()->active()->create();
 
-    $this->postJson("/api/v1/contests/{$contest->slug}/register")
+    $this->postJson("/api/v1/contests/$contest->slug/register")
         ->assertUnauthorized();
 });
 
@@ -21,7 +21,7 @@ it('registers for a contest', function () {
 
     Sanctum::actingAs($user);
 
-    $this->postJson("/api/v1/contests/{$contest->slug}/register")
+    $this->postJson("/api/v1/contests/$contest->slug/register")
         ->assertCreated();
 });
 
@@ -36,7 +36,7 @@ it('shows my entry', function () {
 
     Sanctum::actingAs($user);
 
-    $this->getJson("/api/v1/contests/{$contest->slug}/entry")
+    $this->getJson("/api/v1/contests/$contest->slug/entry")
         ->assertSuccessful();
 });
 
@@ -54,7 +54,7 @@ it('submits meta answer', function () {
 
     Sanctum::actingAs($user);
 
-    $response = $this->postJson("/api/v1/contests/{$contest->slug}/meta", [
+    $response = $this->postJson("/api/v1/contests/$contest->slug/meta", [
         'answer' => 'PUZZLE',
     ]);
 

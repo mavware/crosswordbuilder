@@ -47,7 +47,7 @@ new #[Title('Constructors')] class extends Component {
             ->withCount('followers');
 
         if ($this->search !== '') {
-            $query->whereLike('name', "%{$this->search}%");
+            $query->whereLike('name', "%$this->search%");
         }
 
         match ($this->sortBy) {

@@ -119,7 +119,7 @@ class ContestsTable
                     ->title("Scheduled {$drafts->count()} contest(s) for publishing");
 
                 if ($skipped > 0) {
-                    $notification->body("{$skipped} non-draft contest(s) were skipped.");
+                    $notification->body("$skipped non-draft contest(s) were skipped.");
                 }
 
                 $notification->send();
@@ -157,7 +157,7 @@ class ContestsTable
                     ->title("Cleared publish date on {$scheduled->count()} contest(s)");
 
                 if ($skipped > 0) {
-                    $notification->body("{$skipped} contest(s) without a publish date were skipped.");
+                    $notification->body("$skipped contest(s) without a publish date were skipped.");
                 }
 
                 $notification->send();

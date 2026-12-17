@@ -24,7 +24,7 @@ test('registration POST is throttled after 10 attempts per IP per minute', funct
     // but throttling is separate from validation).
     for ($i = 0; $i < 10; $i++) {
         $response = $this->post(route('register.store'), array_merge($payload, [
-            'email' => "test{$i}@example.test",
+            'email' => "test$i@example.test",
         ]));
         expect($response->status())->not->toBe(429);
     }
