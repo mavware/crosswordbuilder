@@ -11,7 +11,7 @@ use InvalidArgumentException;
  *
  * A slot flush against one edge is mirrored flush against the opposite edge
  * in the twin line, so two entries of the same length share one slot pair.
- * When there is an odd number of lines the centre line can hold one
+ * When there is an odd number of lines the center line can hold one
  * self-symmetric slot. Across slots run the width and pick from the rows;
  * down slots run the height and pick from the columns.
  */
@@ -42,7 +42,7 @@ class TemplateSlotPlanner
             }
 
             if (! isset($byDirection[$direction])) {
-                throw new InvalidArgumentException("Direction for {$word} must be across or down.");
+                throw new InvalidArgumentException("Direction for $word must be across or down.");
             }
 
             $this->assertPlaceable($width, $height, $direction, $word);
@@ -64,7 +64,7 @@ class TemplateSlotPlanner
 
     /**
      * Reserve across slots of the given lengths in the classic theme rows: row 4,
-     * row 8 on grids 19 or more rows tall, then the centre row when the row
+     * row 8 on grids 19 or more rows tall, then the center row when the row
      * count is odd. Lengths are measured against the width.
      *
      * @param  list<int>  $lengths  Slot lengths from the top row down; missing ones use defaults
@@ -86,7 +86,7 @@ class TemplateSlotPlanner
                 ));
             }
 
-            $slots[] = ['line' => $row, 'length' => $length, 'side' => $side, 'label' => "{$length}-letter slot"];
+            $slots[] = ['line' => $row, 'length' => $length, 'side' => $side, 'label' => "$length-letter slot"];
         }
 
         if ($height % 2 === 1) {
@@ -99,7 +99,7 @@ class TemplateSlotPlanner
                 ));
             }
 
-            $slots[] = ['line' => intdiv($height, 2), 'length' => $length, 'side' => 'centre', 'label' => "{$length}-letter slot"];
+            $slots[] = ['line' => intdiv($height, 2), 'length' => $length, 'side' => 'centre', 'label' => "$length-letter slot"];
         }
 
         return $this->build($width, $height, self::ACROSS, $slots);
@@ -117,7 +117,7 @@ class TemplateSlotPlanner
         $mid = intdiv($lineCount, 2);
         $slots = [];
 
-        // The longest word that can sit on the centre line takes it.
+        // The longest word that can sit on the center line takes it.
         if ($lineCount % 2 === 1) {
             foreach ($words as $i => $word) {
                 if ($this->fitsCentred($lineLength, strlen($word))) {
@@ -163,7 +163,7 @@ class TemplateSlotPlanner
 
         $lines = $this->chooseLines($lineCount, $available, count($pairs), $slots !== []);
 
-        // Longer words sit nearer the centre; alternate the side for a staggered look.
+        // Longer words sit nearer the center; alternate the side for a staggered look.
         foreach ($pairs as $i => $pair) {
             $slots[] = [
                 'line' => $lines[$i],
@@ -276,7 +276,7 @@ class TemplateSlotPlanner
 
             foreach ([$index, $last - $index] as $cell) {
                 if (isset($locked[$cell]) && $locked[$cell] !== $value) {
-                    throw new InvalidArgumentException("{$label} overlaps {$owners[$cell]}; move one of them or change its direction.");
+                    throw new InvalidArgumentException("$label overlaps $owners[$cell]; move one of them or change its direction.");
                 }
 
                 $locked[$cell] = $value;

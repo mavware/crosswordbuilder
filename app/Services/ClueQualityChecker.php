@@ -98,7 +98,7 @@ class ClueQualityChecker
         array_push($issues, ...$this->answerIssues($clue, $answer));
 
         if ($reference = $this->crossReference($clue)) {
-            $issues[] = $this->warning('cross_reference', "Depends on another clue ({$reference})");
+            $issues[] = $this->warning('cross_reference', "Depends on another clue ($reference)");
         }
 
         if ($this->hasUnbalancedPunctuation($clue)) {
@@ -169,20 +169,20 @@ class ClueQualityChecker
         $words = $this->words($clue);
 
         if ($this->containsWholeAnswer($words, $answer)) {
-            return [$this->error('answer_in_clue', 'Clue contains the answer')];
+            return [$this->error()];
         }
 
         $answerRoot = $this->root($answer);
 
         foreach ($words as $word) {
             if ($this->root($word) === $answerRoot && mb_strlen($answerRoot) >= 3) {
-                return [$this->warning('answer_root_in_clue', "Clue word \"{$word}\" shares a root with the answer")];
+                return [$this->warning('answer_root_in_clue', "Clue word \"$word\" shares a root with the answer")];
             }
         }
 
         foreach ($words as $word) {
             if ($this->isPartOfAnswer($word, $answer)) {
-                return [$this->warning('partial_answer_in_clue', "Clue word \"{$word}\" is part of the answer")];
+                return [$this->warning('partial_answer_in_clue', "Clue word \"$word\" is part of the answer")];
             }
         }
 
@@ -275,18 +275,16 @@ class ClueQualityChecker
 
     private function isPlaceholder(string $clue): bool
     {
-        return (bool) preg_match('/^(?:todo|tbd|tk|xx+|clue|\?+|\.+|-+|_+)$/i', $clue)
-            || (bool) preg_match('/\b(?:todo|tbd|lorem ipsum)\b|\?\?\?/i', $clue);
+        return preg_match('/^(?:todo|tbd|tk|xx+|clue|\?+|\.+|-+|_+)$/i', $clue)
+            || preg_match('/\b(?:todo|tbd|lorem ipsum)\b|\?\?\?/i', $clue);
     }
 
     private function hasUnbalancedPunctuation(string $clue): bool
     {
         $pairs = ['(' => ')', '[' => ']', '{' => '}', '“' => '”'];
 
-        foreach ($pairs as $open => $close) {
-            if (mb_substr_count($clue, $open) !== mb_substr_count($clue, $close)) {
-                return true;
-            }
+        if (array_any($pairs, fn ($close, $open) => mb_substr_count($clue, $open) !== mb_substr_count($clue, $close))) {
+            return true;
         }
 
         return mb_substr_count($clue, '"') % 2 !== 0;
@@ -305,9 +303,9 @@ class ClueQualityChecker
     /**
      * @return ClueIssue
      */
-    private function error(string $code, string $message): array
+    private function error(): array
     {
-        return ['code' => $code, 'severity' => self::SEVERITY_ERROR, 'message' => $message];
+        return ['code' => 'answer_in_clue', 'severity' => self::SEVERITY_ERROR, 'message' => 'Clue contains the answer'];
     }
 
     /**

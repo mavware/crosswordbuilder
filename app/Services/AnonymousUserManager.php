@@ -10,9 +10,9 @@ use Illuminate\Support\Str;
 
 class AnonymousUserManager
 {
-    public const COOKIE_NAME = 'crosswordbuilder_anon';
+    public const string COOKIE_NAME = 'crosswordbuilder_anon';
 
-    private const COOKIE_TTL_MINUTES = 60 * 24 * 365;
+    private const int COOKIE_TTL_MINUTES = 60 * 24 * 365;
 
     /**
      * Return the existing anonymous user matching the request's cookie, or create
@@ -41,7 +41,7 @@ class AnonymousUserManager
      */
     public function create(): User
     {
-        $token = (string) Str::uuid().Str::random(4);
+        $token = Str::uuid().Str::random(4);
 
         $user = User::create([
             'name' => 'Guest',

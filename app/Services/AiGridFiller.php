@@ -263,6 +263,7 @@ PROMPT;
             if (isset($toolInput['fills']) && is_array($toolInput['fills'])) {
                 foreach ($toolInput['fills'] as $fill) {
                     if (is_array($fill)) {
+                        /** @var array<string, mixed> $fill */
                         $fills[] = $fill;
                     }
                 }

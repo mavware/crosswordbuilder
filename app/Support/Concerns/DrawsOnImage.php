@@ -50,8 +50,7 @@ trait DrawsOnImage
         $cursor = $x;
         foreach (mb_str_split($text) as $char) {
             imagettftext($canvas, $size, 0, $cursor, $y, $this->color($canvas, $rgb), $font, $char);
-            $bbox = imagettfbbox($size, 0, $font, $char);
-            $cursor += ($bbox !== false ? $bbox[2] - $bbox[0] : 0) + $letterSpacing;
+            $cursor += $this->ttfWidth($char, $size, $font) + $letterSpacing;
         }
     }
 
@@ -62,7 +61,7 @@ trait DrawsOnImage
     {
         $bbox = imagettfbbox($size, 0, $font, $text);
 
-        return $bbox !== false ? $bbox[2] - $bbox[0] : 0;
+        return is_array($bbox) && is_int($bbox[2] ?? null) && is_int($bbox[0] ?? null) ? $bbox[2] - $bbox[0] : 0;
     }
 
     /**

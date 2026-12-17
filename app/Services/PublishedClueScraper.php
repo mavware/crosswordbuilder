@@ -175,7 +175,10 @@ class PublishedClueScraper
 
     private function feed(PuzzlePublication $publication): PuzzleFeed
     {
-        return app($publication->feedClass());
+        /** @var PuzzleFeed $feed */
+        $feed = app($publication->feedClass());
+
+        return $feed;
     }
 
     private function cursorKey(PuzzlePublication $publication): string

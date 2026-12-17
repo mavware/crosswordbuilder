@@ -12,6 +12,9 @@ use Symfony\Component\HttpFoundation\Response;
  */
 class EnsureFeatureEnabled
 {
+    /**
+     * @param  Closure(Request): (Response)  $next
+     */
     public function handle(Request $request, Closure $next, string $feature): Response
     {
         abort_unless((bool) config("crosswordbuilder.features.{$feature}", false), 404);

@@ -16,7 +16,7 @@ class ThemeWordPlacer
 {
     private const int SIZE = 15;
 
-    public function __construct(private GridNumberer $numberer) {}
+    public function __construct(private readonly GridNumberer $numberer) {}
 
     /**
      * Search active 15x15 templates for one that fits every supplied word.

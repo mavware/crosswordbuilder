@@ -4,9 +4,12 @@ namespace App\Services;
 
 use App\Models\ClueEntry;
 use App\Models\Word;
+use Illuminate\Contracts\Cache\LockTimeoutException;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
+use JsonException;
+use Stringable;
 
 /**
  * Builds the public word list (with scores and approved clues) as JSON, one
@@ -36,6 +39,8 @@ class WordExporter
 
     /**
      * The manifest JSON, building the export if it isn't cached.
+     *
+     * @throws LockTimeoutException
      */
     public function manifest(): string
     {
@@ -47,10 +52,12 @@ class WordExporter
 
     /**
      * The JSON shard for one word length, or null when no word has that length.
+     *
+     * @throws LockTimeoutException
      */
     public function shard(int $length): ?string
     {
-        $key = $this->cacheKey("shard:{$length}");
+        $key = $this->cacheKey("shard:$length");
         $cached = Cache::get($key);
 
         return is_string($cached) ? $cached : $this->buildThenGet($key);
@@ -64,13 +71,15 @@ class WordExporter
      * rather than the whole word list.
      *
      * @return array{shards: int, words: int, clues: int}
+     *
+     * @throws LockTimeoutException
      */
     public function build(bool $force = false): array
     {
         $fingerprint = $this->fingerprint();
 
         /** @var array{shards: int, words: int, clues: int} $result */
-        $result = Cache::lock("word-export:build:{$fingerprint}", 300)->block(120, function () use ($fingerprint, $force): array {
+        $result = Cache::lock("word-export:build:$fingerprint", 300)->block(120, function () use ($fingerprint, $force): array {
             $manifestKey = $this->cacheKey('manifest', $fingerprint);
             $cached = Cache::get($manifestKey);
 
@@ -100,7 +109,7 @@ class WordExporter
                     .',"words":['.$wordsJson.']}';
                 unset($wordsJson);
 
-                Cache::put($this->cacheKey("shard:{$length}", $fingerprint), $json, self::EXPORT_SECONDS);
+                Cache::put($this->cacheKey("shard:$length", $fingerprint), $json, self::EXPORT_SECONDS);
 
                 $shardSummaries[] = [
                     'length' => $length,
@@ -139,6 +148,9 @@ class WordExporter
         Cache::lock('word-export:build:'.$this->fingerprint())->forceRelease();
     }
 
+    /**
+     * @throws LockTimeoutException
+     */
     private function buildThenGet(string $key): ?string
     {
         $this->build();
@@ -161,9 +173,9 @@ class WordExporter
             return hash('sha256', implode('|', [
                 self::VERSION,
                 Word::query()->count(),
-                is_scalar($maxWordUpdated) || $maxWordUpdated instanceof \Stringable ? (string) $maxWordUpdated : '',
+                is_scalar($maxWordUpdated) || $maxWordUpdated instanceof Stringable ? (string) $maxWordUpdated : '',
                 ClueEntry::approved()->count(),
-                is_scalar($maxClueUpdated) || $maxClueUpdated instanceof \Stringable ? (string) $maxClueUpdated : '',
+                is_scalar($maxClueUpdated) || $maxClueUpdated instanceof Stringable ? (string) $maxClueUpdated : '',
             ]));
         });
     }
@@ -207,6 +219,8 @@ class WordExporter
      * shard take roughly ten times the memory of the JSON they produce.
      *
      * @return array{json: string, words: int, clues: int}
+     *
+     * @throws JsonException
      */
     private function wordsForLength(int $length): array
     {
@@ -217,13 +231,15 @@ class WordExporter
         $rows = Word::query()->toBase()->where('length', $length)->select(['word', 'score'])->cursor();
 
         foreach ($rows as $row) {
-            $encodedByWord[$row->word] = $this->encodeWord($row->word, round((float) $row->score, 2), $cluesByAnswer[$row->word] ?? null);
-            $clueCount += $cluesByAnswer[$row->word]['count'] ?? 0;
-            unset($cluesByAnswer[$row->word]);
+            $word = is_string($row->word) ? $row->word : '';
+            $score = is_numeric($row->score) ? round((float) $row->score, 2) : 0.0;
+            $encodedByWord[$word] = $this->encodeWord($word, $score, $cluesByAnswer[$word] ?? null);
+            $clueCount += $cluesByAnswer[$word]['count'] ?? 0;
+            unset($cluesByAnswer[$word]);
         }
 
         foreach ($cluesByAnswer as $answer => $clues) {
-            $encodedByWord[(string) $answer] = $this->encodeWord((string) $answer, null, $clues);
+            $encodedByWord[$answer] = $this->encodeWord($answer, null, $clues);
             $clueCount += $clues['count'];
         }
 
@@ -234,6 +250,8 @@ class WordExporter
 
     /**
      * @param  array{count: int, json: string}|null  $clues
+     *
+     * @throws JsonException
      */
     private function encodeWord(string $word, ?float $score, ?array $clues): string
     {
@@ -247,6 +265,8 @@ class WordExporter
      * they were written, each group already encoded as comma-joined JSON objects.
      *
      * @return array<string, array{count: int, json: string}>
+     *
+     * @throws JsonException
      */
     private function approvedCluesForLength(int $length): array
     {
@@ -260,6 +280,11 @@ class WordExporter
             ->cursor();
 
         foreach ($rows as $row) {
+            $answer = is_string($row->answer) ? $row->answer : '';
+            if ($answer === '') {
+                continue;
+            }
+
             $clue = $this->encode([
                 'text' => $row->clue,
                 'puzzle' => $row->puzzle_id === null ? null : [
@@ -268,11 +293,11 @@ class WordExporter
                 ],
             ]);
 
-            if (isset($cluesByAnswer[$row->answer])) {
-                $cluesByAnswer[$row->answer]['count']++;
-                $cluesByAnswer[$row->answer]['json'] .= ','.$clue;
+            if (isset($cluesByAnswer[$answer])) {
+                $cluesByAnswer[$answer]['count']++;
+                $cluesByAnswer[$answer]['json'] .= ','.$clue;
             } else {
-                $cluesByAnswer[$row->answer] = ['count' => 1, 'json' => $clue];
+                $cluesByAnswer[$answer] = ['count' => 1, 'json' => $clue];
             }
         }
 
@@ -284,6 +309,9 @@ class WordExporter
         return DB::table('clue_entries')->where('clue_entries.status', ClueEntry::STATUS_APPROVED);
     }
 
+    /**
+     * @throws JsonException
+     */
     private function encode(mixed $data): string
     {
         return json_encode($data, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRESERVE_ZERO_FRACTION);

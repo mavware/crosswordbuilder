@@ -10,6 +10,7 @@ use Filament\Tables\Filters\Filter;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TernaryFilter;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 
 class StripeWebhookLogsTable
 {
@@ -21,7 +22,7 @@ class StripeWebhookLogsTable
                     ->label('Received')
                     ->dateTime()
                     ->since()
-                    ->tooltip(fn ($record): string => $record->created_at->format('Y-m-d H:i:s'))
+                    ->tooltip(fn (StripeWebhookLog $record): string => $record->created_at?->format('Y-m-d H:i:s') ?? '')
                     ->sortable(),
                 TextColumn::make('type')
                     ->badge()
@@ -51,7 +52,7 @@ class StripeWebhookLogsTable
                 IconColumn::make('processed_at')
                     ->label('Processed')
                     ->boolean()
-                    ->tooltip(fn ($record): ?string => $record->error),
+                    ->tooltip(fn (StripeWebhookLog $record): ?string => $record->error),
             ])
             ->defaultSort('created_at', 'desc')
             ->filters([
@@ -69,7 +70,7 @@ class StripeWebhookLogsTable
                     ->falseLabel('Test only'),
                 Filter::make('has_error')
                     ->label('Only errors')
-                    ->query(fn ($query) => $query->whereNotNull('error')),
+                    ->query(fn (Builder $query): Builder => $query->whereNotNull('error')),
             ])
             ->recordActions([
                 ViewAction::make(),

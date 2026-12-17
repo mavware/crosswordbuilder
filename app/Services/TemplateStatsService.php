@@ -14,7 +14,7 @@ use CrosswordBuilder\CrosswordIO\GridNumberer;
  * template in the curated set has rotationally-placed bars on an all-white
  * grid.
  */
-class TemplateStatsService
+readonly class TemplateStatsService
 {
     public function __construct(private GridNumberer $numberer) {}
 
@@ -38,7 +38,7 @@ class TemplateStatsService
         $blockCount = $this->countBlocks($grid, $width, $height);
         $whiteCount = $cellCount - $blockCount;
 
-        $numbered = $this->numberer->number($grid, $width, $height, $styles, 2);
+        $numbered = $this->numberer->number($grid, $width, $height, $styles);
         $acrossWords = $numbered['across'];
         $downWords = $numbered['down'];
 

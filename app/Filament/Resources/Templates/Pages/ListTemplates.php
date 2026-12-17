@@ -178,16 +178,27 @@ class ListTemplates extends ListRecords
                 $this->searchSection(),
             ])
             ->action(function (array $data): void {
-                $size = (int) $data['size'];
-                $height = filled($data['height'] ?? null) ? (int) $data['height'] : $size;
-                $style = TemplateGeneratorStyle::from($data['style']);
-                $count = (int) $data['candidate_count'];
-                $seed = filled($data['seed'] ?? null) ? (int) $data['seed'] : null;
-                $themeLengths = array_map('intval', $this->parseSeedEntries($data['theme_lengths'] ?? ''));
-                $seedWords = array_values(array_filter(
-                    $data['seed_words'] ?? [],
-                    fn (array $entry): bool => filled($entry['word'] ?? null),
-                ));
+                /** @var array<string, mixed> $data */
+                $size = is_numeric($data['size'] ?? null) ? (int) $data['size'] : 13;
+                $height = filled($data['height'] ?? null) && is_numeric($data['height']) ? (int) $data['height'] : $size;
+                $rawStyle = $data['style'] ?? '';
+                $style = TemplateGeneratorStyle::from(is_string($rawStyle) || is_int($rawStyle) ? $rawStyle : '');
+                $count = is_numeric($data['candidate_count'] ?? null) ? (int) $data['candidate_count'] : 3;
+                $seed = filled($data['seed'] ?? null) && is_numeric($data['seed']) ? (int) $data['seed'] : null;
+                $rawThemeLengths = $data['theme_lengths'] ?? '';
+                $themeLengths = array_map('intval', $this->parseSeedEntries(is_string($rawThemeLengths) ? $rawThemeLengths : ''));
+                $rawSeedWords = is_array($data['seed_words'] ?? null) ? $data['seed_words'] : [];
+                $seedWords = [];
+                foreach ($rawSeedWords as $entry) {
+                    if (! is_array($entry) || ! is_string($entry['word'] ?? null) || ! filled($entry['word'])) {
+                        continue;
+                    }
+                    $item = ['word' => $entry['word']];
+                    if (is_string($entry['direction'] ?? null)) {
+                        $item['direction'] = $entry['direction'];
+                    }
+                    $seedWords[] = $item;
+                }
 
                 try {
                     $targetOverrides = $this->targetOverrides($data);

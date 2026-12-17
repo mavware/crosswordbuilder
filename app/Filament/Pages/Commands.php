@@ -107,10 +107,10 @@ class Commands extends Page
                     ->helperText('Off stores them as pending review.'),
             ])
             ->action(fn (array $data) => $this->runCommand('clues:backfill', [
-                '--source' => (string) $data['source'],
-                '--words' => (int) $data['words'],
-                '--limit' => (int) $data['limit'],
-                '--approve' => (bool) $data['approve'],
+                '--source' => is_string($data['source'] ?? null) ? $data['source'] : ClueSource::Ai->value,
+                '--words' => is_numeric($data['words'] ?? null) ? (int) $data['words'] : 1,
+                '--limit' => is_numeric($data['limit'] ?? null) ? (int) $data['limit'] : 20,
+                '--approve' => (bool) ($data['approve'] ?? false),
             ]));
     }
 
@@ -148,8 +148,8 @@ class Commands extends Page
                     ->label('Start from the beginning'),
             ])
             ->action(fn (array $data) => $this->runCommand('words:import-wiktionary', [
-                '--pages' => (int) $data['pages'],
-                '--restart' => (bool) $data['restart'],
+                '--pages' => is_numeric($data['pages'] ?? null) ? (int) $data['pages'] : 5,
+                '--restart' => (bool) ($data['restart'] ?? false),
             ]));
     }
 
@@ -180,9 +180,9 @@ class Commands extends Page
                     ->helperText('Off stores them as pending review.'),
             ])
             ->action(fn (array $data) => $this->runCommand('clues:scrape-published', array_filter([
-                '--publication' => $data['publication'] === 'all' ? null : (string) $data['publication'],
-                '--puzzles' => (int) $data['puzzles'],
-                '--approve' => (bool) $data['approve'],
+                '--publication' => ! is_string($data['publication'] ?? null) || $data['publication'] === 'all' ? null : $data['publication'],
+                '--puzzles' => is_numeric($data['puzzles'] ?? null) ? (int) $data['puzzles'] : 1,
+                '--approve' => (bool) ($data['approve'] ?? false),
             ], fn (mixed $value): bool => $value !== null)));
     }
 
@@ -251,18 +251,18 @@ class Commands extends Page
                     ->helperText('Off saves them as inactive drafts to review on the Templates page.'),
             ])
             ->action(function (array $data): void {
-                $width = (int) $data['width'];
-                $height = filled($data['height'] ?? null) ? (int) $data['height'] : $width;
+                $width = is_numeric($data['width'] ?? null) ? (int) $data['width'] : 15;
+                $height = filled($data['height'] ?? null) && is_numeric($data['height']) ? (int) $data['height'] : $width;
 
                 // Annealing a 21-wide grid takes around half a minute per template.
                 set_time_limit(360);
 
                 $this->runCommand('templates:generate', array_filter([
                     'size' => $width === $height ? (string) $width : "{$width}x{$height}",
-                    '--style' => (string) $data['style'],
-                    '--count' => (int) $data['count'],
-                    '--seed' => filled($data['seed'] ?? null) ? (int) $data['seed'] : null,
-                    '--activate' => (bool) $data['activate'],
+                    '--style' => is_string($data['style'] ?? null) ? $data['style'] : TemplateGeneratorStyle::Standard->value,
+                    '--count' => is_numeric($data['count'] ?? null) ? (int) $data['count'] : 1,
+                    '--seed' => filled($data['seed'] ?? null) && is_numeric($data['seed']) ? (int) $data['seed'] : null,
+                    '--activate' => (bool) ($data['activate'] ?? false),
                 ], fn (mixed $value): bool => $value !== null));
             });
     }

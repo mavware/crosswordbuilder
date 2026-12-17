@@ -81,6 +81,7 @@ class SeedActivity extends Command
     }
 
     /**
+     * @param  class-string<AchievementsSeeder|AttemptsSeeder|ContestsSeeder|CrosswordsSeeder|SocialSeeder|UsersSeeder>  $seederClass
      * @param  array<string, int>  $before
      */
     private function runStep(int $stepNumber, int $stepTotal, string $name, string $seederClass, array $before): int
@@ -93,6 +94,7 @@ class SeedActivity extends Command
         $stepStartMemory = memory_get_usage(true);
 
         try {
+            /** @var AchievementsSeeder|AttemptsSeeder|ContestsSeeder|CrosswordsSeeder|SocialSeeder|UsersSeeder $seeder */
             $seeder = app($seederClass);
             $seeder->setCommand($this);
             $seeder->run();

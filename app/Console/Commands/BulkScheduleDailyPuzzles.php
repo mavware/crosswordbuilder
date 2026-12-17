@@ -76,6 +76,7 @@ class BulkScheduleDailyPuzzles extends Command
 
             if ($available->isEmpty()) {
                 $available = $candidates;
+                /** @var Collection<int, int> $usedIds */
                 $usedIds = collect();
             }
 

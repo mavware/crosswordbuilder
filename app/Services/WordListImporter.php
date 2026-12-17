@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use Throwable;
 use App\Models\ClueEntry;
 use App\Models\Word;
 use Illuminate\Support\Facades\DB;
@@ -37,13 +38,14 @@ class WordListImporter
      * @return array{entries: int, imported: int, skipped: int, unlisted: int} `unlisted` counts words kept at the unvetted score because the list doesn't know them.
      *
      * @throws InvalidArgumentException when the file can't be read.
+     * @throws Throwable
      */
     public function import(?string $path = null): array
     {
         $path ??= self::defaultPath();
 
         if (! is_readable($path)) {
-            throw new InvalidArgumentException("Word list file not found: {$path}");
+            throw new InvalidArgumentException("Word list file not found: $path");
         }
 
         return DB::transaction(function () use ($path): array {
@@ -73,7 +75,7 @@ class WordListImporter
         $handle = fopen($path, 'r');
 
         if ($handle === false) {
-            throw new InvalidArgumentException("Word list file could not be opened: {$path}");
+            throw new InvalidArgumentException("Word list file could not be opened: $path");
         }
 
         $now = now();

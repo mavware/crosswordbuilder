@@ -443,6 +443,7 @@ class GridFiller
             return $this->candidateCache[$key];
         }
 
+        /** @var array<string, float> $candidates */
         $candidates = Word::where('length', $length)
             ->where('word', 'LIKE', strtoupper($pattern))
             ->when($this->minScore > 0, fn ($query) => $query->where('score', '>=', $this->minScore))

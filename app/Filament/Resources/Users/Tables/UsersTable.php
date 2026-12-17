@@ -13,6 +13,7 @@ use Filament\Notifications\Notification;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Auth;
 
 class UsersTable
@@ -20,7 +21,7 @@ class UsersTable
     public static function configure(Table $table): Table
     {
         return $table
-            ->modifyQueryUsing(fn ($query) => $query->with(['roles', 'subscriptions']))
+            ->modifyQueryUsing(fn (Builder $query) => $query->with(['roles', 'subscriptions']))
             ->defaultSort('created_at', 'desc')
             ->columns([
                 TextColumn::make('name')
@@ -50,7 +51,7 @@ class UsersTable
                 TextColumn::make('subscription_status')
                     ->label('Plan')
                     ->badge()
-                    ->state(fn ($record): string => $record->isPro() ? 'Pro' : 'Free')
+                    ->state(fn (User $record): string => $record->isPro() ? 'Pro' : 'Free')
                     ->color(fn (string $state): string => $state === 'Pro' ? 'success' : 'gray'),
                 TextColumn::make('crosswords_count')
                     ->counts('crosswords')

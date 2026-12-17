@@ -40,7 +40,7 @@ class CheckFillAction extends Action
                     ->required(),
             ])
             ->action(function (array $data, Template $record): void {
-                $timeout = (int) $data['timeout'];
+                $timeout = is_numeric($data['timeout'] ?? null) ? (int) $data['timeout'] : 20;
                 set_time_limit($timeout + 30);
 
                 $result = app(TemplateFillChecker::class)->check(

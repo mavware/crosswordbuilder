@@ -34,9 +34,12 @@ class HandleStripeWebhook implements ShouldQueue
             return;
         }
 
-        $data = $payload['data'] ?? [];
-        $object = $data['object'] ?? [];
-        $previous = $data['previous_attributes'] ?? [];
+        $rawData = $payload['data'] ?? null;
+        $data = is_array($rawData) ? $rawData : [];
+        /** @var array<string, mixed> $object */
+        $object = is_array($data['object'] ?? null) ? $data['object'] : [];
+        /** @var array<string, mixed> $previous */
+        $previous = is_array($data['previous_attributes'] ?? null) ? $data['previous_attributes'] : [];
         $customerId = $this->extractCustomerId($object);
         $billable = $customerId !== null ? Cashier::findBillable($customerId) : null;
         $user = $billable instanceof User ? $billable : null;

@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\DailyPuzzles\Tables;
 
+use App\Models\DailyPuzzle;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\TextColumn;
@@ -22,7 +23,7 @@ class DailyPuzzlesTable
                     ->limit(50),
                 TextColumn::make('crossword.width')
                     ->label('Size')
-                    ->state(fn ($record): string => $record->crossword->width.'x'.$record->crossword->height),
+                    ->state(fn (DailyPuzzle $record): string => $record->crossword->width.'x'.$record->crossword->height),
                 TextColumn::make('selector.name')
                     ->label('Selected By')
                     ->placeholder('Auto'),

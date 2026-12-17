@@ -62,7 +62,9 @@ class WiktionaryWordImporter
             $query = is_array($response['query'] ?? null) ? $response['query'] : [];
             $members = is_array($query['categorymembers'] ?? null) ? $query['categorymembers'] : [];
             /** @var list<string> $titles */
-            $titles = array_values(array_filter(array_column($members, 'title'), 'is_string'));
+            $titles = array_column($members, 'title')
+                    |> (fn ($x) => array_filter($x, 'is_string'))
+                    |> array_values(...);
             $scanned += count($titles);
             $added += $this->addNewWords($titles);
 

@@ -8,13 +8,14 @@ use Filament\Actions\EditAction;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 
 class SupportTicketsTable
 {
     public static function configure(Table $table): Table
     {
         return $table
-            ->modifyQueryUsing(fn ($query) => $query->with(['user', 'assignee']))
+            ->modifyQueryUsing(fn (Builder $query) => $query->with(['user', 'assignee']))
             ->columns([
                 TextColumn::make('id')
                     ->sortable()

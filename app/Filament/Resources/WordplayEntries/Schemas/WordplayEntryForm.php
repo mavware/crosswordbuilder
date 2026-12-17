@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\WordplayEntries\Schemas;
 
 use App\Enums\WordplayType;
+use App\Models\WordplayEntry;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -36,7 +37,7 @@ class WordplayEntryForm
                     ->disabled()
                     ->dehydrated(false)
                     ->rows(4)
-                    ->afterStateHydrated(function (Textarea $component, $record): void {
+                    ->afterStateHydrated(function (Textarea $component, ?WordplayEntry $record): void {
                         if ($record === null) {
                             return;
                         }

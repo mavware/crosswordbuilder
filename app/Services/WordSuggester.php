@@ -48,7 +48,7 @@ class WordSuggester
 
     private static function emptySlotCacheKey(int $length, int $limit, float $minScore): string
     {
-        return "word-suggest:empty:{$length}:{$limit}:{$minScore}";
+        return "word-suggest:empty:$length:$limit:$minScore";
     }
 
     /**

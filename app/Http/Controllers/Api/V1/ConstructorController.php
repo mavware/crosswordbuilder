@@ -7,6 +7,7 @@ use App\Http\Resources\Api\V1\CrosswordResource;
 use App\Http\Resources\Api\V1\UserResource;
 use App\Models\Crossword;
 use App\Models\User;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Spatie\QueryBuilder\QueryBuilder;
@@ -19,7 +20,7 @@ class ConstructorController extends Controller
     public function show(User $user): UserResource
     {
         $user->loadCount([
-            'crosswords' => fn ($query) => $query->where('is_published', true),
+            'crosswords' => fn (Builder $query) => $query->where('is_published', true),
             'followers',
             'following',
         ]);

@@ -69,8 +69,11 @@ class CheckClueQuality extends Command
                     ->orderByRaw('CASE WHEN status = ? THEN 0 ELSE 1 END', [ClueEntry::STATUS_APPROVED])
                     ->orderBy('id')
                     ->pluck('id')
+                    ->map(fn (mixed $id): int => is_numeric($id) ? (int) $id : 0)
+                    ->values()
                     ->all(),
                 1,
-            ));
+            ))
+            ->values();
     }
 }

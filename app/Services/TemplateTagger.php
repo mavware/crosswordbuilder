@@ -9,7 +9,7 @@ use App\Support\TemplateStats;
 /**
  * Derives a first-pass set of style tags for a template from its structure.
  */
-class TemplateTagger
+readonly class TemplateTagger
 {
     public function __construct(private TemplateStatsService $stats) {}
 

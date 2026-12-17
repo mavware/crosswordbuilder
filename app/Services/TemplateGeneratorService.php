@@ -2,6 +2,8 @@
 
 namespace App\Services;
 
+use Throwable;
+use RuntimeException;
 use App\Enums\TemplateStyle;
 use App\Models\Template;
 use App\Services\Anthropic\AnthropicClient;
@@ -10,15 +12,15 @@ use App\Support\GenerationSpec;
 
 class TemplateGeneratorService
 {
-    private const MODEL = 'claude-opus-4-7';
+    private const string MODEL = 'claude-opus-4-7';
 
-    private const MAX_EXAMPLES = 6;
+    private const int MAX_EXAMPLES = 6;
 
-    private const MAX_CONTRASTS = 2;
+    private const int MAX_CONTRASTS = 2;
 
     public function __construct(
-        private AnthropicClient $anthropic,
-        private TemplateStatsService $stats,
+        private readonly AnthropicClient $anthropic,
+        private readonly TemplateStatsService $stats,
     ) {}
 
     /**
@@ -51,7 +53,7 @@ class TemplateGeneratorService
         );
 
         if (! $response['success']) {
-            throw new \RuntimeException(
+            throw new RuntimeException(
                 'Generation failed: '.($response['body'] !== '' ? $response['body'] : 'unknown error').
                 ' (status '.($response['status'] ?? 'unknown').')'
             );
@@ -60,14 +62,14 @@ class TemplateGeneratorService
         $payload = AnthropicClient::extractToolUse($response['data'], 'generate_templates');
 
         if ($payload === null || ! is_array($payload['candidates'] ?? null)) {
-            throw new \RuntimeException('Generation succeeded but no candidates were returned.');
+            throw new RuntimeException('Generation succeeded but no candidates were returned.');
         }
 
         /** @var list<array<string, mixed>> $rawCandidates */
         $rawCandidates = array_values(array_filter($payload['candidates'], 'is_array'));
 
         return array_map(
-            fn (array $raw): GenerationCandidate => $this->buildCandidate($raw, $spec),
+            $this->buildCandidate(?, $spec),
             array_slice($rawCandidates, 0, $spec->candidateCount),
         );
     }
@@ -201,8 +203,12 @@ PROMPT;
         $tags = $template->templateTags->map(fn ($tt): string => $tt->tag->value)->sort()->values()->all();
         $annotation = $template->annotation;
 
-        $yaml = "- {$role}: \"{$template->name}\"\n";
-        $yaml .= "  size: {$template->width}x{$template->height}\n";
+        $name = $template->name;
+        $width = $template->width;
+        $height = $template->height;
+
+        $yaml = "- $role: \"$name\"\n";
+        $yaml .= "  size: {$width}x$height\n";
         $yaml .= '  tags: ['.implode(', ', $tags)."]\n";
         $yaml .= sprintf(
             "  stats: density=%.1f%%, words=%d, max_word=%d, avg_word=%.1f, symmetry=%s\n",
@@ -344,7 +350,7 @@ PROMPT;
                 if (! $stats->isFullyChecked) {
                     $errors[] = 'grid is not fully checked (some white cell is not in both an across and down word of length 2+)';
                 }
-            } catch (\Throwable $e) {
+            } catch (Throwable $e) {
                 $errors[] = 'stats computation failed: '.$e->getMessage();
             }
         }

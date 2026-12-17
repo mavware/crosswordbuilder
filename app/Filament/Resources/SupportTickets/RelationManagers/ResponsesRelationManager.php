@@ -128,7 +128,10 @@ class ResponsesRelationManager extends RelationManager
                     ->native(false),
             ])
             ->action(function (array $data): void {
-                $this->sendReply($data['body'], $data['status']);
+                $body = is_string($data['body'] ?? null) ? $data['body'] : '';
+                $status = is_string($data['status'] ?? null) ? $data['status'] : $this->defaultStatusAfterReply();
+
+                $this->sendReply($body, $status);
             });
     }
 

@@ -11,7 +11,7 @@ use App\Support\TemplateTargets;
  *
  * Grids are scored in a padded flat form: (width + 2) by (height + 2) cells
  * where 0 is a white cell, 1 a block and 2 the surrounding border, so
- * neighbour lookups never need bounds checks.
+ * neighbor lookups never need bounds checks.
  */
 class TemplateGridScorer
 {
@@ -211,7 +211,7 @@ class TemplateGridScorer
                 }
 
                 // A cheater separates no entries: in each direction at least
-                // one neighbour is already a block or the border.
+                // one neighbor is already a block or the border.
                 $splitsAcross = $cells[$index - 1] === self::WHITE && $cells[$index + 1] === self::WHITE;
                 $splitsDown = $cells[$index - $stride] === self::WHITE && $cells[$index + $stride] === self::WHITE;
                 if (! $splitsAcross && ! $splitsDown) {
