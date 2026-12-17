@@ -48,11 +48,13 @@ class PublishedClueScraper
         $admin = $this->attributionUser();
         $feed = $this->feed($publication);
         $cursorKey = $this->cursorKey($publication);
-        $cursor = Cache::get($cursorKey);
+        $cachedCursor = Cache::get($cursorKey);
 
-        if ($cursor === null) {
+        if (! is_string($cachedCursor) || $cachedCursor === '') {
             $cursor = $feed->initialCursor();
             Cache::forever($cursorKey, $cursor);
+        } else {
+            $cursor = $cachedCursor;
         }
 
         $fetched = 0;

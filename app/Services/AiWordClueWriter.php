@@ -10,6 +10,8 @@ use Throwable;
 /**
  * Writes a batch of distinct crossword clues for a single answer word. Used
  * to backfill catalog words that have no clues yet.
+ *
+ * @extends AnthropicAction<array{success: bool, clues: list<string>, message: string}>
  */
 class AiWordClueWriter extends AnthropicAction
 {

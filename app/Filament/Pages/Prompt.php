@@ -87,8 +87,9 @@ class Prompt extends Page
     public function submit(AiThemeBuilder $builder): void
     {
         $data = $this->form->getState();
+        $prompt = $data['prompt'] ?? '';
 
-        $this->result = $builder->build((string) ($data['prompt'] ?? ''));
+        $this->result = $builder->build(is_string($prompt) ? $prompt : '');
 
         if ($this->result['success']) {
             $this->wordsForm->fill([
@@ -104,7 +105,7 @@ class Prompt extends Page
         /** @var list<string> $words */
         $words = collect(is_array($rawWords) ? $rawWords : [])
             ->map(fn (mixed $item): mixed => is_array($item) ? ($item['word'] ?? '') : $item)
-            ->map(fn (mixed $word): string => strtoupper((string) preg_replace('/[^A-Za-z]/', '', (string) $word)))
+            ->map(fn (mixed $word): string => is_string($word) ? strtoupper((string) preg_replace('/[^A-Za-z]/', '', $word)) : '')
             ->filter()
             ->values()
             ->all();

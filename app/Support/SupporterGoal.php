@@ -36,7 +36,9 @@ class SupporterGoal
      */
     public function externalContributorCount(): int
     {
-        return max(0, (int) config('crosswordbuilder.external_contributors', 0));
+        $count = config('crosswordbuilder.external_contributors', 0);
+
+        return max(0, is_numeric($count) ? (int) $count : 0);
     }
 
     /**
@@ -59,7 +61,9 @@ class SupporterGoal
      */
     public function goalDollars(): int
     {
-        return max(1, (int) config('crosswordbuilder.funding_goal_dollars', 500));
+        $goal = config('crosswordbuilder.funding_goal_dollars', 500);
+
+        return max(1, is_numeric($goal) ? (int) $goal : 500);
     }
 
     /**

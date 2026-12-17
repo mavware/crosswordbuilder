@@ -12,6 +12,8 @@ use Throwable;
  *
  * Generates theme-appropriate words and phrases for crossword puzzle
  * construction based on a given theme, wordplay style, and concept.
+ *
+ * @extends AnthropicAction<array{success: bool, entries: list<array{entry: string, length: int, explanation: string}>, assumptions: string, message: string}>
  */
 class AiThemeBuilder extends AnthropicAction
 {
@@ -133,8 +135,9 @@ class AiThemeBuilder extends AnthropicAction
         $input = AnthropicClient::extractToolUse($data, self::TOOL_NAME) ?? [];
 
         $entries = [];
+        $rawEntries = $input['entries'] ?? [];
 
-        foreach ($input['entries'] ?? [] as $raw) {
+        foreach (is_array($rawEntries) ? $rawEntries : [] as $raw) {
             if (! is_array($raw)) {
                 continue;
             }

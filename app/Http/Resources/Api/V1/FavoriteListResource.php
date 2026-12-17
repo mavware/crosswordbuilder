@@ -31,7 +31,7 @@ class FavoriteListResource extends JsonApiResource
             $relationships['crosswords'] = [
                 'data' => $this->crosswords->map(fn ($crossword) => [
                     'type' => 'crosswords',
-                    'id' => (string) $crossword->getKey(),
+                    'id' => (string) $crossword->id,
                 ]),
             ];
         }

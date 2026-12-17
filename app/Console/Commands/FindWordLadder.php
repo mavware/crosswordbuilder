@@ -34,7 +34,7 @@ class FindWordLadder extends Command
         $words = array_values(Word::query()
             ->where('length', $length)
             ->pluck('word')
-            ->map(fn (string $word): string => strtoupper($word))
+            ->map(fn (mixed $word): string => strtoupper(is_string($word) ? $word : ''))
             ->all());
         $wordSet = array_flip($words);
 

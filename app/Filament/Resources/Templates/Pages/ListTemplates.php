@@ -272,6 +272,8 @@ class ListTemplates extends ListRecords
 
     /**
      * Placeholder closure that reads one value from the default targets for the selected size and style.
+     *
+     * @param  Closure(TemplateTargets): (int|float|string)  $read
      */
     private function defaultLever(Closure $read): Closure
     {
@@ -414,14 +416,17 @@ class ListTemplates extends ListRecords
 
     private function defaultTargets(Get $get): ?TemplateTargets
     {
-        $style = TemplateGeneratorStyle::tryFrom((string) $get('style'));
+        $rawStyle = $get('style');
+        $style = is_string($rawStyle) ? TemplateGeneratorStyle::tryFrom($rawStyle) : null;
 
         if ($style === null) {
             return null;
         }
 
-        $width = (int) $get('size');
-        $height = filled($get('height')) ? (int) $get('height') : $width;
+        $rawWidth = $get('size');
+        $width = is_numeric($rawWidth) ? (int) $rawWidth : 0;
+        $rawHeight = $get('height');
+        $height = filled($rawHeight) && is_numeric($rawHeight) ? (int) $rawHeight : $width;
 
         try {
             return TemplateTargets::for($width, $height, $style);
@@ -436,24 +441,26 @@ class ListTemplates extends ListRecords
      */
     private function targetOverrides(array $data): array
     {
-        $cells = ((int) $data['size']) * (filled($data['height'] ?? null) ? (int) $data['height'] : (int) $data['size']);
+        $width = is_numeric($data['size'] ?? null) ? (int) $data['size'] : 0;
+        $height = filled($data['height'] ?? null) && is_numeric($data['height']) ? (int) $data['height'] : $width;
+        $cells = $width * $height;
         $overrides = array_map('intval', $this->filledLevers($data, self::TARGET_LEVERS));
 
-        if (filled($data['min_density'] ?? null)) {
+        if (filled($data['min_density'] ?? null) && is_numeric($data['min_density'])) {
             $overrides['minBlocks'] = (int) ceil((float) $data['min_density'] / 100 * $cells);
         }
 
-        if (filled($data['max_density'] ?? null)) {
+        if (filled($data['max_density'] ?? null) && is_numeric($data['max_density'])) {
             $overrides['maxBlocks'] = (int) floor((float) $data['max_density'] / 100 * $cells);
         }
 
-        if (filled($data['max_border_share'] ?? null)) {
+        if (filled($data['max_border_share'] ?? null) && is_numeric($data['max_border_share'])) {
             $overrides['maxBorderShare'] = (float) $data['max_border_share'] / 100;
         }
 
         $shares = [];
         foreach ([3, 4, 5, 6, 7, 8] as $length) {
-            if (filled($data["share_{$length}"] ?? null)) {
+            if (filled($data["share_{$length}"] ?? null) && is_numeric($data["share_{$length}"])) {
                 $shares[$length] = (float) $data["share_{$length}"] / 100;
             }
         }
@@ -483,7 +490,7 @@ class ListTemplates extends ListRecords
         $values = [];
 
         foreach ($levers as $field => $setting) {
-            if (! filled($data[$field] ?? null)) {
+            if (! filled($data[$field] ?? null) || ! is_numeric($data[$field])) {
                 continue;
             }
 

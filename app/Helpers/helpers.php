@@ -10,6 +10,8 @@ if (! function_exists('copyright')) {
 if (! function_exists('app_version')) {
     function app_version(): string
     {
-        return config('app.version', '1.0.0');
+        $version = config('app.version', '1.0.0');
+
+        return is_string($version) ? $version : '1.0.0';
     }
 }

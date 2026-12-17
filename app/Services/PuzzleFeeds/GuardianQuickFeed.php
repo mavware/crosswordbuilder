@@ -60,11 +60,13 @@ class GuardianQuickFeed implements PuzzleFeed
             ? CarbonImmutable::createFromTimestampMs($crossword['date'])->startOfDay()
             : today();
 
+        $rawEntries = $crossword['entries'] ?? [];
+
         return new PublishedPuzzle(
             PuzzlePublication::GuardianQuick,
             $publishedOn,
-            (string) ($crossword['name'] ?? "Quick crossword No {$cursor}"),
-            self::entries($crossword['entries'] ?? []),
+            is_string($crossword['name'] ?? null) ? $crossword['name'] : "Quick crossword No {$cursor}",
+            self::entries(is_array($rawEntries) ? array_values($rawEntries) : []),
         );
     }
 
@@ -82,17 +84,19 @@ class GuardianQuickFeed implements PuzzleFeed
         $entries = [];
 
         foreach ($rawEntries as $entry) {
-            if (! is_array($entry) || count($entry['group'] ?? []) > 1) {
+            if (! is_array($entry) || (is_array($entry['group'] ?? null) && count($entry['group']) > 1)) {
                 continue;
             }
 
-            $answer = strtoupper((string) ($entry['solution'] ?? ''));
+            $rawSolution = $entry['solution'] ?? '';
+            $answer = is_string($rawSolution) ? strtoupper($rawSolution) : '';
 
             if ($answer === '') {
                 continue;
             }
 
-            foreach (self::clues((string) ($entry['clue'] ?? '')) as $clue) {
+            $rawClue = $entry['clue'] ?? '';
+            foreach (self::clues(is_string($rawClue) ? $rawClue : '') as $clue) {
                 $entries[] = ['answer' => $answer, 'clue' => $clue];
             }
         }
@@ -143,7 +147,11 @@ class GuardianQuickFeed implements PuzzleFeed
      */
     private function request(): PendingRequest
     {
-        return Http::withUserAgent(config('app.name').'/1.0 ('.config('app.url').')')
+        $rawAppName = config('app.name');
+        $rawAppUrl = config('app.url');
+        $userAgent = (is_string($rawAppName) ? $rawAppName : '').'/1.0 ('.(is_string($rawAppUrl) ? $rawAppUrl : '').')';
+
+        return Http::withUserAgent($userAgent)
             ->timeout(30)
             ->retry(3, 1000, fn (Throwable $e): bool => ! $e instanceof RequestException || $e->response->serverError(), throw: false);
     }

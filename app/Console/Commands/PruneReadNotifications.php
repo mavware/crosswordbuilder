@@ -16,10 +16,11 @@ class PruneReadNotifications extends Command
         $days = max((int) $this->option('days'), 1);
         $cutoff = now()->subDays($days);
 
-        $deleted = DatabaseNotification::query()
+        $rawDeleted = DatabaseNotification::query()
             ->whereNotNull('read_at')
             ->where('read_at', '<', $cutoff)
             ->delete();
+        $deleted = is_int($rawDeleted) ? $rawDeleted : 0;
 
         $this->info("Pruned {$deleted} read notification(s) older than {$days} day(s).");
 

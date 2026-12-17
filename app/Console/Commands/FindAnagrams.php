@@ -20,7 +20,7 @@ class FindAnagrams extends Command
         $words = Word::query()
             ->where('length', '>=', $minLength)
             ->pluck('word')
-            ->map(fn (string $word): string => strtoupper($word))
+            ->map(fn (mixed $word): string => strtoupper(is_string($word) ? $word : ''))
             ->all();
 
         $this->info(sprintf('Grouping %d words by anagram signature...', count($words)));

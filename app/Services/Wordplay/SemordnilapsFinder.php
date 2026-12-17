@@ -14,7 +14,7 @@ class SemordnilapsFinder
         $words = Word::query()
             ->where('length', '>=', $minLength)
             ->pluck('word')
-            ->map(fn (string $word): string => strtoupper($word))
+            ->map(fn (mixed $word): string => strtoupper(is_string($word) ? $word : ''))
             ->all();
         $wordSet = array_flip($words);
 

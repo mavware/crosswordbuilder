@@ -72,12 +72,14 @@ class PuzzleAttemptController extends Controller
 
         $isCreating = $existing === null;
 
+        $solveTimeSeconds = is_numeric($data['solve_time_seconds'] ?? null) ? (int) $data['solve_time_seconds'] : null;
+
         $attributes = [
             'progress' => $data['progress'],
             'pencil_cells' => $data['pencil_cells'] ?? null,
             'revealed_cells' => $data['revealed_cells'] ?? null,
             'is_completed' => $data['is_completed'] ?? false,
-            'solve_time_seconds' => $data['solve_time_seconds'] ?? null,
+            'solve_time_seconds' => $solveTimeSeconds,
         ];
 
         if (($data['is_completed'] ?? false) && (! $existing || ! $existing->is_completed)) {
@@ -98,7 +100,7 @@ class PuzzleAttemptController extends Controller
         $attempt->setRelation('crossword', $crossword);
 
         if ($isNewCompletion) {
-            app(AchievementService::class)->processSolve($user, $data['solve_time_seconds'] ?? null);
+            app(AchievementService::class)->processSolve($user, $solveTimeSeconds);
 
             if ($crossword->contests()->exists()) {
                 app(ContestService::class)->processContestSolve($user, $crossword);
@@ -106,7 +108,7 @@ class PuzzleAttemptController extends Controller
 
             $constructor = $crossword->user;
             if ($constructor->id !== $user->id) {
-                $constructor->notify(new PuzzleCompleted($crossword, $user, $data['solve_time_seconds'] ?? null));
+                $constructor->notify(new PuzzleCompleted($crossword, $user, $solveTimeSeconds));
             }
 
             $crossword->refresh();

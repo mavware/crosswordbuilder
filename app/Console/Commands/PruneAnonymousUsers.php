@@ -64,7 +64,7 @@ class PruneAnonymousUsers extends Command
             ->whereIn('user_id', $users->modelKeys())
             ->distinct()
             ->pluck('crossword_id')
-            ->map(fn (mixed $id): int => (int) $id)
+            ->map(fn (mixed $id): int => is_numeric($id) ? (int) $id : 0)
             ->all());
     }
 

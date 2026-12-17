@@ -33,8 +33,11 @@ class ResetUserPassword implements ResetsUserPasswords
         // wipe every active session for this user so any stolen session
         // cookie stops working immediately.
         if (config('session.driver') === 'database') {
-            DB::connection(config('session.connection'))
-                ->table(config('session.table', 'sessions'))
+            $connection = config('session.connection');
+            $table = config('session.table', 'sessions');
+
+            DB::connection(is_string($connection) ? $connection : null)
+                ->table(is_string($table) ? $table : 'sessions')
                 ->where('user_id', $user->getKey())
                 ->delete();
         }

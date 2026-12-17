@@ -18,7 +18,8 @@ class AccountExportController extends Controller
         abort_unless($user !== null, 403);
 
         $payload = $exportAccount($user);
-        $filename = sprintf('%s-data-export-%s.json', str(config('app.name'))->slug(), now()->format('Y-m-d'));
+        $appName = config('app.name');
+        $filename = sprintf('%s-data-export-%s.json', str(is_string($appName) ? $appName : '')->slug(), now()->format('Y-m-d'));
 
         return response()->streamDownload(
             function () use ($payload) {

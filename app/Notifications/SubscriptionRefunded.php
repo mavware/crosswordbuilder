@@ -29,9 +29,11 @@ class SubscriptionRefunded extends Notification implements ShouldQueue
     public function toMail(User $notifiable): MailMessage
     {
         $formatted = $this->formatAmount();
+        $rawAppName = config('app.name');
+        $appName = is_string($rawAppName) ? $rawAppName : '';
 
         return (new MailMessage)
-            ->subject(__('A refund was issued for your :app subscription', ['app' => config('app.name')]))
+            ->subject(__('A refund was issued for your :app subscription', ['app' => $appName]))
             ->greeting(__('Hi :name,', ['name' => $notifiable->name]))
             ->line($this->fullRefund
                 ? __('We have refunded :amount to your original payment method.', ['amount' => $formatted])

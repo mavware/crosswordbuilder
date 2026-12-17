@@ -29,17 +29,19 @@ class SubscriptionRenewed extends Notification implements ShouldQueue
     public function toMail(User $notifiable): MailMessage
     {
         $formatted = $this->formatAmount();
+        $rawAppName = config('app.name');
+        $appName = is_string($rawAppName) ? $rawAppName : '';
 
         $message = (new MailMessage)
-            ->subject(__('Your :app Pro subscription renewed', ['app' => config('app.name')]))
+            ->subject(__('Your :app Pro subscription renewed', ['app' => $appName]))
             ->greeting(__('Hi :name,', ['name' => $notifiable->name]))
-            ->line(__('Your :app Pro subscription renewed for :amount.', ['app' => config('app.name'), 'amount' => $formatted]));
+            ->line(__('Your :app Pro subscription renewed for :amount.', ['app' => $appName, 'amount' => $formatted]));
 
         if ($this->hostedInvoiceUrl !== null) {
             $message->action(__('View invoice'), $this->hostedInvoiceUrl);
         }
 
-        return $message->line(__('Thanks for sticking with :app.', ['app' => config('app.name')]));
+        return $message->line(__('Thanks for sticking with :app.', ['app' => $appName]));
     }
 
     /**

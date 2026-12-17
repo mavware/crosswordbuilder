@@ -49,7 +49,7 @@ class StripeCheck extends Command
     {
         $value = config($configKey);
 
-        if (empty($value)) {
+        if (! is_string($value) || $value === '') {
             $this->line("  [FAIL] {$label}: not set ({$configKey})");
 
             return 1;
@@ -74,7 +74,8 @@ class StripeCheck extends Command
     private function checkApi(): int
     {
         try {
-            $client = new StripeClient(config('cashier.secret'));
+            $secret = config('cashier.secret');
+            $client = new StripeClient(is_string($secret) ? $secret : '');
             $client->balance->retrieve();
         } catch (ApiErrorException $e) {
             $this->line('  [FAIL] Stripe API: '.$e->getMessage());
@@ -95,14 +96,15 @@ class StripeCheck extends Command
     {
         $priceId = config($configKey);
 
-        if (empty($priceId)) {
+        if (! is_string($priceId) || $priceId === '') {
             $this->line("  [FAIL] {$label}: not set ({$configKey})");
 
             return 1;
         }
 
         try {
-            $client = new StripeClient(config('cashier.secret'));
+            $secret = config('cashier.secret');
+            $client = new StripeClient(is_string($secret) ? $secret : '');
             $price = $client->prices->retrieve($priceId);
         } catch (ApiErrorException $e) {
             $this->line("  [FAIL] {$label} '{$priceId}': ".$e->getMessage());
@@ -131,7 +133,7 @@ class StripeCheck extends Command
         $this->line("  [OK]   Webhook route: POST /{$route->uri()} registered");
 
         $events = config('cashier.webhook.events', []);
-        $this->line('         Subscribed events: '.count($events));
+        $this->line('         Subscribed events: '.(is_array($events) ? count($events) : 0));
 
         return 0;
     }

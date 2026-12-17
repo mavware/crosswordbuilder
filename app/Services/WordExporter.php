@@ -40,8 +40,9 @@ class WordExporter
     public function manifest(): string
     {
         $key = $this->cacheKey('manifest');
+        $cached = Cache::get($key);
 
-        return Cache::get($key) ?? $this->buildThenGet($key) ?? '';
+        return is_string($cached) ? $cached : ($this->buildThenGet($key) ?? '');
     }
 
     /**
@@ -50,8 +51,9 @@ class WordExporter
     public function shard(int $length): ?string
     {
         $key = $this->cacheKey("shard:{$length}");
+        $cached = Cache::get($key);
 
-        return Cache::get($key) ?? $this->buildThenGet($key);
+        return is_string($cached) ? $cached : $this->buildThenGet($key);
     }
 
     /**
@@ -67,14 +69,22 @@ class WordExporter
     {
         $fingerprint = $this->fingerprint();
 
-        return Cache::lock("word-export:build:{$fingerprint}", 300)->block(120, function () use ($fingerprint, $force): array {
+        /** @var array{shards: int, words: int, clues: int} $result */
+        $result = Cache::lock("word-export:build:{$fingerprint}", 300)->block(120, function () use ($fingerprint, $force): array {
             $manifestKey = $this->cacheKey('manifest', $fingerprint);
+            $cached = Cache::get($manifestKey);
 
             // Another request may have finished the build while this one waited on the lock.
-            if (! $force && ($cached = Cache::get($manifestKey)) !== null) {
+            if (! $force && is_string($cached)) {
                 $manifest = json_decode($cached, true, 512, JSON_THROW_ON_ERROR);
 
-                return ['shards' => count($manifest['shards']), 'words' => $manifest['words'], 'clues' => $manifest['clues']];
+                if (is_array($manifest)) {
+                    $shards = is_array($manifest['shards'] ?? null) ? count($manifest['shards']) : 0;
+                    $words = is_int($manifest['words'] ?? null) ? $manifest['words'] : 0;
+                    $clues = is_int($manifest['clues'] ?? null) ? $manifest['clues'] : 0;
+
+                    return ['shards' => $shards, 'words' => $words, 'clues' => $clues];
+                }
             }
 
             $generatedAt = now()->toIso8601String();
@@ -116,6 +126,8 @@ class WordExporter
 
             return ['shards' => count($shardSummaries), 'words' => $totalWords, 'clues' => $totalClues];
         });
+
+        return $result;
     }
 
     /**
@@ -130,8 +142,9 @@ class WordExporter
     private function buildThenGet(string $key): ?string
     {
         $this->build();
+        $cached = Cache::get($key);
 
-        return Cache::get($key);
+        return is_string($cached) ? $cached : null;
     }
 
     /**
@@ -141,13 +154,18 @@ class WordExporter
      */
     public function fingerprint(): string
     {
-        return Cache::remember('word-export:fingerprint', self::FINGERPRINT_SECONDS, fn (): string => hash('sha256', implode('|', [
-            self::VERSION,
-            Word::query()->count(),
-            (string) Word::query()->max('updated_at'),
-            ClueEntry::approved()->count(),
-            (string) ClueEntry::approved()->max('updated_at'),
-        ])));
+        return Cache::remember('word-export:fingerprint', self::FINGERPRINT_SECONDS, function (): string {
+            $maxWordUpdated = Word::query()->max('updated_at');
+            $maxClueUpdated = ClueEntry::approved()->max('updated_at');
+
+            return hash('sha256', implode('|', [
+                self::VERSION,
+                Word::query()->count(),
+                is_scalar($maxWordUpdated) || $maxWordUpdated instanceof \Stringable ? (string) $maxWordUpdated : '',
+                ClueEntry::approved()->count(),
+                is_scalar($maxClueUpdated) || $maxClueUpdated instanceof \Stringable ? (string) $maxClueUpdated : '',
+            ]));
+        });
     }
 
     /**
@@ -172,7 +190,7 @@ class WordExporter
     {
         return array_values(Word::query()->distinct()->pluck('length')
             ->merge($this->approvedClues()->selectRaw('DISTINCT LENGTH(clue_entries.answer) AS answer_length')->pluck('answer_length'))
-            ->map(fn (int|string $length): int => (int) $length)
+            ->map(fn (mixed $length): int => is_numeric($length) ? (int) $length : 0)
             ->filter(fn (int $length): bool => $length > 0)
             ->unique()
             ->sort()

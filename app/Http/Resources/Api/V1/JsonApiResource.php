@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources\Api\V1;
 
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -50,9 +51,11 @@ abstract class JsonApiResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
+        $key = $this->resource instanceof Model ? $this->resource->getKey() : null;
+
         $data = [
             'type' => $this->resourceType(),
-            'id' => (string) $this->resource->getKey(),
+            'id' => is_int($key) || is_string($key) ? (string) $key : '',
             'attributes' => $this->resourceAttributes($request),
         ];
 

@@ -27,7 +27,8 @@ class EditWord extends EditRecord
      */
     protected function mutateFormDataBeforeSave(array $data): array
     {
-        $data['length'] = mb_strlen((string) $data['word']);
+        $word = is_string($data['word'] ?? null) ? $data['word'] : '';
+        $data['length'] = mb_strlen($word);
 
         return $data;
     }
@@ -37,7 +38,8 @@ class EditWord extends EditRecord
         /** @var Word $word */
         $word = $this->record;
 
-        $this->previousWord = $word->getOriginal('word');
+        $original = $word->getOriginal('word');
+        $this->previousWord = is_string($original) ? $original : null;
     }
 
     protected function afterSave(): void

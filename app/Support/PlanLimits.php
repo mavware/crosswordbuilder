@@ -13,7 +13,9 @@ class PlanLimits
     public function maxPuzzles(): int
     {
         if ($this->isAnonymous) {
-            return (int) config('crosswordbuilder.guest_puzzle_limit', 1);
+            $limit = config('crosswordbuilder.guest_puzzle_limit', 1);
+
+            return is_numeric($limit) ? (int) $limit : 1;
         }
 
         return PHP_INT_MAX;

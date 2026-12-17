@@ -50,7 +50,7 @@ class CharadePairsFinder
         return array_values(Word::query()
             ->where('length', '>=', $minLength)
             ->pluck('word')
-            ->map(fn (string $word): string => strtoupper($word))
+            ->map(fn (mixed $word): string => strtoupper(is_string($word) ? $word : ''))
             ->all());
     }
 

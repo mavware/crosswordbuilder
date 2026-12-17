@@ -15,7 +15,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  * @property int $id
  * @property int $user_id
  * @property int $crossword_id
- * @property array<array-key, mixed> $progress
+ * @property array<int, array<int, mixed>> $progress
  * @property bool $is_completed
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at

@@ -100,7 +100,7 @@ class GridTemplateProvider
                 $templateGrid = [];
 
                 foreach ($grid as $row) {
-                    if (! is_array($row) || count($row) !== $width) {
+                    if (count($row) !== $width) {
                         continue 2;
                     }
 

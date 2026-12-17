@@ -40,9 +40,9 @@ trait WarnsOnShortRuns
     {
         $data = $this->data ?? [];
         $grid = $data['grid'] ?? null;
-        $width = (int) ($data['width'] ?? 0);
-        $height = (int) ($data['height'] ?? 0);
-        $minLength = (int) ($data['min_word_length'] ?? 3);
+        $width = is_numeric($data['width'] ?? null) ? (int) $data['width'] : 0;
+        $height = is_numeric($data['height'] ?? null) ? (int) $data['height'] : 0;
+        $minLength = is_numeric($data['min_word_length'] ?? null) ? (int) $data['min_word_length'] : 3;
 
         if ($minLength < 2 || ! is_array($grid) || $width < 1 || $height < 1) {
             return [];
@@ -52,9 +52,10 @@ trait WarnsOnShortRuns
         $runs = [];
 
         for ($r = 0; $r < $height; $r++) {
+            $row = is_array($grid[$r] ?? null) ? $grid[$r] : [];
             $start = null;
             for ($c = 0; $c <= $width; $c++) {
-                $isOpen = $c < $width && (($grid[$r][$c] ?? '#') !== '#');
+                $isOpen = $c < $width && (($row[$c] ?? '#') !== '#');
                 if ($isOpen && $start === null) {
                     $start = $c;
                 } elseif (! $isOpen && $start !== null) {
@@ -70,7 +71,8 @@ trait WarnsOnShortRuns
         for ($c = 0; $c < $width; $c++) {
             $start = null;
             for ($r = 0; $r <= $height; $r++) {
-                $isOpen = $r < $height && (($grid[$r][$c] ?? '#') !== '#');
+                $row = $r < $height && is_array($grid[$r] ?? null) ? $grid[$r] : null;
+                $isOpen = $row !== null && (($row[$c] ?? '#') !== '#');
                 if ($isOpen && $start === null) {
                     $start = $r;
                 } elseif (! $isOpen && $start !== null) {
@@ -89,7 +91,8 @@ trait WarnsOnShortRuns
     private function shortRunsDescription(): HtmlString
     {
         $runs = $this->shortRuns();
-        $minLength = (int) ($this->data['min_word_length'] ?? 3);
+        $rawMinLength = $this->data['min_word_length'] ?? 3;
+        $minLength = is_numeric($rawMinLength) ? (int) $rawMinLength : 3;
 
         $items = array_map(
             fn (array $run) => sprintf(

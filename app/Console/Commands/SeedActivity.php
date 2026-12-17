@@ -132,7 +132,8 @@ class SeedActivity extends Command
         $this->emit('seed:activity starting');
         $this->emit('  env:     '.app()->environment());
         $this->emit('  time:    '.now()->toDateTimeString().' ('.now()->getTimezone()->getName().')');
-        $this->emit('  db:      '.config('database.default'));
+        $dbDefault = config('database.default');
+        $this->emit('  db:      '.(is_string($dbDefault) ? $dbDefault : ''));
         $this->emit('  driver:  '.DB::connection()->getDriverName());
         $this->emit('  php mem: '.$this->formatBytes(memory_get_usage(true)).' / limit '.ini_get('memory_limit'));
         $this->emit('  scope:   '.($step !== null ? "single step '{$step}'" : "all {$stepCount} steps in order"));

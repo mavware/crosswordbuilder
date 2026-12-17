@@ -20,7 +20,7 @@ class FindPalindromes extends Command
             ->orderBy('length')
             ->orderBy('word')
             ->pluck('word')
-            ->map(fn (string $word): string => strtoupper($word))
+            ->map(fn (mixed $word): string => strtoupper(is_string($word) ? $word : ''))
             ->all();
 
         $this->info(sprintf('Scanning %d words for palindromes...', count($words)));

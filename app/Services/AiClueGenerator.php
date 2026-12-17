@@ -7,6 +7,9 @@ use App\Services\Anthropic\AnthropicClient;
 use Illuminate\Support\Facades\Log;
 use Throwable;
 
+/**
+ * @extends AnthropicAction<array{success: bool, clues: array{across: array<int, string>, down: array<int, string>}, message: string}>
+ */
 class AiClueGenerator extends AnthropicAction
 {
     /**
@@ -187,7 +190,12 @@ PROMPT;
         $generatedCount = 0;
 
         foreach (['across', 'down'] as $dir) {
-            foreach ($parsed[$dir] ?? [] as $num => $clue) {
+            $dirClues = $parsed[$dir] ?? [];
+            if (! is_array($dirClues)) {
+                continue;
+            }
+
+            foreach ($dirClues as $num => $clue) {
                 if (is_string($clue) && trim($clue) !== '') {
                     $clues[$dir][(int) $num] = trim($clue);
                     $generatedCount++;

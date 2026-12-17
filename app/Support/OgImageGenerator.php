@@ -183,10 +183,13 @@ class OgImageGenerator
         $bold = $this->fontPath('DejaVuSans-Bold.ttf');
         $regular = $this->fontPath('DejaVuSans.ttf');
 
+        $rawAppName = config('app.name');
+        $appName = is_string($rawAppName) ? $rawAppName : '';
+
         // Bottom call-to-action.
         $this->ttfText(
             $canvas,
-            __('Solve at :app', ['app' => config('app.name')]),
+            __('Solve at :app', ['app' => $appName]),
             self::TEXT_X,
             self::CANVAS_H - 75,
             26,
@@ -194,10 +197,13 @@ class OgImageGenerator
             self::COLOR_AMBER,
         );
 
-        $host = parse_url((string) config('app.url'), PHP_URL_HOST) ?: config('app.url');
+        $rawAppUrl = config('app.url');
+        $appUrl = is_string($rawAppUrl) ? $rawAppUrl : '';
+        $parsedHost = parse_url($appUrl, PHP_URL_HOST);
+        $host = is_string($parsedHost) && $parsedHost !== '' ? $parsedHost : $appUrl;
         $this->ttfText(
             $canvas,
-            (string) $host,
+            $host,
             self::TEXT_X,
             self::CANVAS_H - 45,
             18,

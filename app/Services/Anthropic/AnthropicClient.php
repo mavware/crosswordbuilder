@@ -29,7 +29,7 @@ class AnthropicClient
     {
         $apiKey = config('services.anthropic.key');
 
-        if (empty($apiKey)) {
+        if (! is_string($apiKey) || $apiKey === '') {
             return ['success' => false, 'status' => null, 'body' => 'API key not configured'];
         }
 
@@ -57,7 +57,11 @@ class AnthropicClient
             return ['success' => false, 'status' => $response->status(), 'body' => $response->body()];
         }
 
-        return ['success' => true, 'data' => $response->json()];
+        $json = $response->json();
+        /** @var array<string, mixed> $data */
+        $data = is_array($json) ? $json : [];
+
+        return ['success' => true, 'data' => $data];
     }
 
     /**
@@ -67,9 +71,14 @@ class AnthropicClient
      */
     public static function extractText(array $data): string
     {
-        foreach ($data['content'] ?? [] as $block) {
-            if (($block['type'] ?? '') === 'text') {
-                return $block['text'] ?? '';
+        $content = $data['content'] ?? [];
+        if (! is_array($content)) {
+            return '';
+        }
+
+        foreach ($content as $block) {
+            if (is_array($block) && ($block['type'] ?? '') === 'text' && is_string($block['text'] ?? null)) {
+                return $block['text'];
             }
         }
 
@@ -84,9 +93,17 @@ class AnthropicClient
      */
     public static function extractToolUse(array $data, string $toolName): ?array
     {
-        foreach ($data['content'] ?? [] as $block) {
-            if (($block['type'] ?? '') === 'tool_use' && ($block['name'] ?? '') === $toolName) {
-                return $block['input'] ?? [];
+        $content = $data['content'] ?? [];
+        if (! is_array($content)) {
+            return null;
+        }
+
+        foreach ($content as $block) {
+            if (is_array($block) && ($block['type'] ?? '') === 'tool_use' && ($block['name'] ?? '') === $toolName) {
+                /** @var array<string, mixed> $input */
+                $input = is_array($block['input'] ?? null) ? $block['input'] : [];
+
+                return $input;
             }
         }
 
@@ -100,9 +117,14 @@ class AnthropicClient
      */
     public static function extractToolUseId(array $data, string $toolName): ?string
     {
-        foreach ($data['content'] ?? [] as $block) {
-            if (($block['type'] ?? '') === 'tool_use' && ($block['name'] ?? '') === $toolName) {
-                return $block['id'] ?? null;
+        $content = $data['content'] ?? [];
+        if (! is_array($content)) {
+            return null;
+        }
+
+        foreach ($content as $block) {
+            if (is_array($block) && ($block['type'] ?? '') === 'tool_use' && ($block['name'] ?? '') === $toolName) {
+                return is_string($block['id'] ?? null) ? $block['id'] : null;
             }
         }
 

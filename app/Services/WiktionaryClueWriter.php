@@ -33,8 +33,12 @@ class WiktionaryClueWriter
             return ['success' => true, 'clues' => [], 'message' => 'Nothing to write.'];
         }
 
+        $rawAppName = config('app.name');
+        $rawAppUrl = config('app.url');
+        $userAgent = (is_string($rawAppName) ? $rawAppName : '').'/1.0 ('.(is_string($rawAppUrl) ? $rawAppUrl : '').')';
+
         try {
-            $response = Http::withUserAgent(config('app.name').'/1.0 ('.config('app.url').')')
+            $response = Http::withUserAgent($userAgent)
                 ->timeout(15)
                 ->get(self::DEFINITION_URL.rawurlencode(strtolower($word)));
         } catch (ConnectionException $e) {
@@ -56,7 +60,7 @@ class WiktionaryClueWriter
         $en = $response->json('en');
 
         $definitions = collect(is_array($en) ? $en : [])
-            ->flatMap(fn (mixed $entry): array => is_array($entry) ? array_column($entry['definitions'] ?? [], 'definition') : [])
+            ->flatMap(fn (mixed $entry): array => is_array($entry) && is_array($entry['definitions'] ?? null) ? array_column($entry['definitions'], 'definition') : [])
             ->map(fn (mixed $definition): ?string => is_string($definition) ? self::toClue($definition) : null)
             ->filter()
             ->all();

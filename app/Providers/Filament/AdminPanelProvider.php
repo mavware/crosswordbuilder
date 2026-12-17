@@ -39,7 +39,11 @@ class AdminPanelProvider extends PanelProvider
             // Nightwatch can't be embedded, so link out to it beside Pulse.
             ->navigationItems([
                 NavigationItem::make('Nightwatch')
-                    ->url(fn (): string => config('services.nightwatch.dashboard_url'), shouldOpenInNewTab: true)
+                    ->url(function (): string {
+                        $url = config('services.nightwatch.dashboard_url');
+
+                        return is_string($url) ? $url : '';
+                    }, shouldOpenInNewTab: true)
                     ->icon(Heroicon::OutlinedEye)
                     ->sort(2),
                 // The manifest indexes the per-length JSON shards served by the API.

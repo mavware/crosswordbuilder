@@ -55,14 +55,19 @@ class WiktionaryWordImporter
         $finished = false;
 
         while ($fetched < $pages) {
-            $response = $this->fetchPage($category, Cache::get($cursorKey));
+            $cachedCursor = Cache::get($cursorKey);
+            $response = $this->fetchPage($category, is_string($cachedCursor) ? $cachedCursor : null);
             $fetched++;
 
-            $titles = array_column($response['query']['categorymembers'] ?? [], 'title');
+            $query = is_array($response['query'] ?? null) ? $response['query'] : [];
+            $members = is_array($query['categorymembers'] ?? null) ? $query['categorymembers'] : [];
+            /** @var list<string> $titles */
+            $titles = array_values(array_filter(array_column($members, 'title'), 'is_string'));
             $scanned += count($titles);
             $added += $this->addNewWords($titles);
 
-            $next = $response['continue']['cmcontinue'] ?? null;
+            $continueBlock = is_array($response['continue'] ?? null) ? $response['continue'] : [];
+            $next = is_string($continueBlock['cmcontinue'] ?? null) ? $continueBlock['cmcontinue'] : null;
 
             if ($next === null) {
                 Cache::forget($cursorKey);
@@ -165,7 +170,11 @@ class WiktionaryWordImporter
      */
     private function fetchPage(string $category, ?string $continue): array
     {
-        return Http::withUserAgent(config('app.name').'/1.0 ('.config('app.url').')')
+        $rawAppName = config('app.name');
+        $rawAppUrl = config('app.url');
+        $userAgent = (is_string($rawAppName) ? $rawAppName : '').'/1.0 ('.(is_string($rawAppUrl) ? $rawAppUrl : '').')';
+
+        $json = Http::withUserAgent($userAgent)
             ->timeout(30)
             ->retry(3, 1000)
             ->get(self::API_URL, array_filter([
@@ -180,6 +189,11 @@ class WiktionaryWordImporter
             ], fn (mixed $value): bool => $value !== null))
             ->throw()
             ->json();
+
+        /** @var array<string, mixed> $data */
+        $data = is_array($json) ? $json : [];
+
+        return $data;
     }
 
     private function cursorKey(string $category): string

@@ -22,7 +22,8 @@ class WelcomeEmail extends Notification implements ShouldQueue
 
     public function toMail(User $notifiable): MailMessage
     {
-        $appName = config('app.name');
+        $rawAppName = config('app.name');
+        $appName = is_string($rawAppName) ? $rawAppName : '';
 
         return (new MailMessage)
             ->subject(__('Welcome to :app', ['app' => $appName]))

@@ -62,7 +62,8 @@ class ContestService
             ->get();
 
         $entry->puzzles_completed = $completedAttempts->count();
-        $entry->total_solve_time_seconds = $completedAttempts->sum('solve_time_seconds');
+        $totalSolveTime = $completedAttempts->sum('solve_time_seconds');
+        $entry->total_solve_time_seconds = is_numeric($totalSolveTime) ? (int) $totalSolveTime : 0;
         $entry->save();
     }
 

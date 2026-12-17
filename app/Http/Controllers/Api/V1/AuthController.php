@@ -32,7 +32,7 @@ class AuthController extends Controller
         /** @var User $user */
         $user = Auth::user();
 
-        $token = $user->createToken($request->device_name);
+        $token = $user->createToken($request->string('device_name')->toString());
 
         return response()->json([
             'token' => $token->plainTextToken,

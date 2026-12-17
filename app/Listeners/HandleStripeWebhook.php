@@ -148,7 +148,7 @@ class HandleStripeWebhook implements ShouldQueue
         }
 
         $user->notify(new SubscriptionPaymentFailed(
-            hostedInvoiceUrl: $object['hosted_invoice_url'] ?? null,
+            hostedInvoiceUrl: is_string($object['hosted_invoice_url'] ?? null) ? $object['hosted_invoice_url'] : null,
         ));
     }
 
@@ -166,9 +166,9 @@ class HandleStripeWebhook implements ShouldQueue
         }
 
         $user->notify(new SubscriptionRenewed(
-            amount: (int) ($object['amount_paid'] ?? 0),
-            currency: (string) ($object['currency'] ?? 'usd'),
-            hostedInvoiceUrl: $object['hosted_invoice_url'] ?? null,
+            amount: is_numeric($object['amount_paid'] ?? null) ? (int) $object['amount_paid'] : 0,
+            currency: is_string($object['currency'] ?? null) ? $object['currency'] : 'usd',
+            hostedInvoiceUrl: is_string($object['hosted_invoice_url'] ?? null) ? $object['hosted_invoice_url'] : null,
         ));
     }
 
@@ -181,7 +181,7 @@ class HandleStripeWebhook implements ShouldQueue
             return;
         }
 
-        $amountRefunded = (int) ($object['amount_refunded'] ?? 0);
+        $amountRefunded = is_numeric($object['amount_refunded'] ?? null) ? (int) $object['amount_refunded'] : 0;
 
         if ($amountRefunded <= 0) {
             return;
@@ -189,7 +189,7 @@ class HandleStripeWebhook implements ShouldQueue
 
         $user->notify(new SubscriptionRefunded(
             amountRefunded: $amountRefunded,
-            currency: (string) ($object['currency'] ?? 'usd'),
+            currency: is_string($object['currency'] ?? null) ? $object['currency'] : 'usd',
             fullRefund: (bool) ($object['refunded'] ?? false),
         ));
     }
@@ -210,10 +210,10 @@ class HandleStripeWebhook implements ShouldQueue
         }
 
         $admins->each->notify(new SubscriptionDisputeAlert(
-            disputeId: (string) ($object['id'] ?? ''),
-            amount: (int) ($object['amount'] ?? 0),
-            currency: (string) ($object['currency'] ?? 'usd'),
-            reason: isset($object['reason']) ? (string) $object['reason'] : null,
+            disputeId: is_string($object['id'] ?? null) ? $object['id'] : '',
+            amount: is_numeric($object['amount'] ?? null) ? (int) $object['amount'] : 0,
+            currency: is_string($object['currency'] ?? null) ? $object['currency'] : 'usd',
+            reason: is_string($object['reason'] ?? null) ? $object['reason'] : null,
             customerUserId: $user?->id,
             customerEmail: $user?->email,
         ));
@@ -231,11 +231,11 @@ class HandleStripeWebhook implements ShouldQueue
         }
 
         if (is_array($candidate)) {
-            return $candidate['id'] ?? null;
+            return is_string($candidate['id'] ?? null) ? $candidate['id'] : null;
         }
 
         if (($object['object'] ?? null) === 'customer') {
-            return $object['id'] ?? null;
+            return is_string($object['id'] ?? null) ? $object['id'] : null;
         }
 
         return null;
@@ -246,22 +246,28 @@ class HandleStripeWebhook implements ShouldQueue
      */
     private function extractPriceId(array $subscriptionData): ?string
     {
-        $items = $subscriptionData['items']['data'] ?? null;
+        $itemsWrapper = $subscriptionData['items'] ?? null;
+        $items = is_array($itemsWrapper) ? ($itemsWrapper['data'] ?? null) : null;
 
         if (! is_array($items) || $items === []) {
             return null;
         }
 
-        $priceId = $items[0]['price']['id'] ?? null;
+        $firstItem = is_array($items[0] ?? null) ? $items[0] : null;
+        $price = is_array($firstItem['price'] ?? null) ? $firstItem['price'] : null;
+        $priceId = $price['id'] ?? null;
 
         return is_string($priceId) ? $priceId : null;
     }
 
     private function planLabel(string $priceId): string
     {
-        return match ($priceId) {
-            (string) config('services.stripe.pro_monthly_price') => __('Pro Monthly'),
-            (string) config('services.stripe.pro_yearly_price') => __('Pro Yearly'),
+        $monthlyPrice = config('services.stripe.pro_monthly_price');
+        $yearlyPrice = config('services.stripe.pro_yearly_price');
+
+        return match (true) {
+            is_string($monthlyPrice) && $monthlyPrice !== '' && $priceId === $monthlyPrice => __('Pro Monthly'),
+            is_string($yearlyPrice) && $yearlyPrice !== '' && $priceId === $yearlyPrice => __('Pro Yearly'),
             default => $priceId,
         };
     }

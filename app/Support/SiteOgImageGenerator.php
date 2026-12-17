@@ -150,7 +150,8 @@ class SiteOgImageGenerator
         $bold = $this->fontPath('DejaVuSans-Bold.ttf');
         $regular = $this->fontPath('DejaVuSans.ttf');
 
-        $appName = (string) config('app.name');
+        $rawAppName = config('app.name');
+        $appName = is_string($rawAppName) ? $rawAppName : '';
 
         $this->ttfText($canvas, mb_strtoupper(__('Crossword Puzzles')), self::TEXT_X, 150, 16, $bold, self::COLOR_AMBER, letterSpacing: 4);
 

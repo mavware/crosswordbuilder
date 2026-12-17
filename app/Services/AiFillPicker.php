@@ -7,6 +7,9 @@ use App\Services\Anthropic\AnthropicClient;
 use Illuminate\Support\Facades\Log;
 use Throwable;
 
+/**
+ * @extends AnthropicAction<array{success: bool, index: int, message: string}>
+ */
 class AiFillPicker extends AnthropicAction
 {
     private const string TOOL_NAME = 'submit_choice';

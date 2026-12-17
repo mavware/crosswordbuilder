@@ -39,11 +39,11 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property int $width
  * @property int $height
  * @property string $kind
- * @property array<array-key, mixed> $grid
- * @property array<array-key, mixed> $solution
- * @property array<array-key, mixed> $clues_across
- * @property array<array-key, mixed> $clues_down
- * @property array<array-key, mixed>|null $styles
+ * @property array<int, array<int, mixed>> $grid
+ * @property array<int, array<int, mixed>> $solution
+ * @property array<int, array<string, mixed>> $clues_across
+ * @property array<int, array<string, mixed>> $clues_down
+ * @property array<string, array{bars?: list<string>, shapebg?: string}>|null $styles
  * @property array<array-key, mixed>|null $metadata
  * @property bool $is_published
  * @property bool $allow_embed
@@ -145,7 +145,7 @@ class Crossword extends Model
         if ($user === null) {
             return false;
         }
-        if ((int) $this->user_id === (int) $user->getKey()) {
+        if ($this->user_id === $user->id) {
             return true;
         }
 
@@ -387,11 +387,11 @@ class Crossword extends Model
         $byLocation = ['across' => [], 'down' => []];
         foreach ($result['across'] as $slot) {
             $clue = $across->get($slot['number']);
-            $byLocation['across'][$slot['row'].','.$slot['col']] = $clue['clue'] ?? '';
+            $byLocation['across'][$slot['row'].','.$slot['col']] = is_string($clue['clue'] ?? null) ? $clue['clue'] : '';
         }
         foreach ($result['down'] as $slot) {
             $clue = $down->get($slot['number']);
-            $byLocation['down'][$slot['row'].','.$slot['col']] = $clue['clue'] ?? '';
+            $byLocation['down'][$slot['row'].','.$slot['col']] = is_string($clue['clue'] ?? null) ? $clue['clue'] : '';
         }
 
         return $byLocation;

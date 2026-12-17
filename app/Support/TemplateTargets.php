@@ -152,18 +152,57 @@ readonly class TemplateTargets
             throw new InvalidArgumentException('Unknown template setting: '.implode(', ', $unknown).'.');
         }
 
+        $normalizedShares = $this->lengthShares;
+
         if (isset($overrides['lengthShares'])) {
-            $shares = array_replace($this->lengthShares, array_intersect_key($overrides['lengthShares'], $this->lengthShares));
+            $rawShares = $overrides['lengthShares'];
+
+            if (! is_array($rawShares)) {
+                throw new InvalidArgumentException('Entry-length shares must be an array.');
+            }
+
+            /** @var array<int, float> $overrideShares */
+            $overrideShares = array_map(
+                fn (mixed $v): float => is_int($v) || is_float($v) ? (float) $v : throw new InvalidArgumentException('Entry-length shares must be numeric.'),
+                array_intersect_key($rawShares, $this->lengthShares),
+            );
+
+            $shares = array_replace($this->lengthShares, $overrideShares);
             $total = array_sum($shares);
 
             if ($shares === [] || $total <= 0 || min($shares) < 0) {
                 throw new InvalidArgumentException('Entry-length shares cannot be negative and must not all be zero.');
             }
 
-            $overrides['lengthShares'] = array_map(fn (int|float $share): float => $share / $total, $shares);
+            $normalizedShares = array_map(fn (float $share): float => $share / $total, $shares);
         }
 
-        $targets = new self(...array_replace($values, $overrides));
+        $intOverride = fn (string $key, int $default): int => array_key_exists($key, $overrides) && is_int($overrides[$key]) ? $overrides[$key] : $default;
+        $floatOverride = fn (string $key, float $default): float => array_key_exists($key, $overrides) && (is_float($overrides[$key]) || is_int($overrides[$key])) ? (float) $overrides[$key] : $default;
+        $weightsOverride = array_key_exists('weights', $overrides) && $overrides['weights'] instanceof TemplateScoringWeights
+            ? $overrides['weights']
+            : $this->weights;
+
+        $targets = new self(
+            width: $this->width,
+            height: $this->height,
+            style: $this->style,
+            minBlocks: $intOverride('minBlocks', $this->minBlocks),
+            maxBlocks: $intOverride('maxBlocks', $this->maxBlocks),
+            minWords: $intOverride('minWords', $this->minWords),
+            maxWords: $intOverride('maxWords', $this->maxWords),
+            lengthShares: $normalizedShares,
+            maxBlackRun: $intOverride('maxBlackRun', $this->maxBlackRun),
+            maxEntryLength: $intOverride('maxEntryLength', $this->maxEntryLength),
+            openWindowSize: $intOverride('openWindowSize', $this->openWindowSize),
+            maxFullWidthEntries: $intOverride('maxFullWidthEntries', $this->maxFullWidthEntries),
+            maxCheaters: $intOverride('maxCheaters', $this->maxCheaters),
+            maxBorderShare: $floatOverride('maxBorderShare', $this->maxBorderShare),
+            minEntryLength: $intOverride('minEntryLength', $this->minEntryLength),
+            maxBlackShape: $intOverride('maxBlackShape', $this->maxBlackShape),
+            minTouchingBlocks: $intOverride('minTouchingBlocks', $this->minTouchingBlocks),
+            weights: $weightsOverride,
+        );
 
         if ($targets->minBlocks < 0 || $targets->minBlocks > $targets->maxBlocks) {
             throw new InvalidArgumentException('Minimum block density cannot be negative or above the maximum.');

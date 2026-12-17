@@ -284,7 +284,14 @@ PROMPT;
 
         $decoded = json_decode($matches[0], true);
 
-        return is_array($decoded) ? array_values($decoded) : [];
+        if (! is_array($decoded)) {
+            return [];
+        }
+
+        /** @var list<array<string, mixed>> $fills */
+        $fills = array_values(array_filter($decoded, 'is_array'));
+
+        return $fills;
     }
 
     /**
@@ -314,10 +321,13 @@ PROMPT;
             if (! isset($fill['direction'], $fill['number'], $fill['word'])) {
                 continue;
             }
+            if (! is_string($fill['direction']) || ! is_numeric($fill['number']) || ! is_string($fill['word'])) {
+                continue;
+            }
             $candidates[] = [
-                'direction' => (string) $fill['direction'],
+                'direction' => $fill['direction'],
                 'number' => (int) $fill['number'],
-                'word' => strtoupper((string) $fill['word']),
+                'word' => strtoupper($fill['word']),
             ];
         }
 
@@ -378,7 +388,7 @@ PROMPT;
      * @param  list<array{direction: string, number: int, word: string, reason: string}>  $rejected
      * @param  list<array{direction: string, number: int, length: int, pattern: string, candidates?: list<string>}>  $slots
      * @param  list<array{direction: string, number: int, word: string}>  $filledWords
-     * @param  array<string, mixed>  $options
+     * @param  array{model?: string, tools?: list<array<string, mixed>>, tool_choice?: array<string, mixed>, temperature?: float, thinking?: array<string, mixed>, max_tokens?: int, timeout?: int}  $options
      * @return list<array{direction: string, number: int, word: string}>|null
      */
     private function retryWithFeedback(string $systemPrompt, array $messages, array $firstResponse, array $rejected, array $slots, array $filledWords, array $options): ?array
@@ -449,7 +459,8 @@ PROMPT;
             return [];
         }
 
-        $found = Word::whereIn('word', $words)->pluck('word')->all();
+        /** @var list<string> $found */
+        $found = Word::whereIn('word', $words)->pluck('word')->filter(fn (mixed $word): bool => is_string($word))->values()->all();
 
         return array_fill_keys(array_map('strtoupper', $found), true);
     }

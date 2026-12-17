@@ -41,7 +41,7 @@ class ImpersonationController extends Controller
     {
         $originalId = $request->session()->pull(self::SESSION_KEY);
 
-        abort_unless($originalId, 404, 'Not impersonating.');
+        abort_unless((is_int($originalId) && $originalId > 0) || (is_string($originalId) && $originalId !== ''), 404, 'Not impersonating.');
 
         Auth::loginUsingId($originalId);
         $this->forgetSessionPasswordHash();

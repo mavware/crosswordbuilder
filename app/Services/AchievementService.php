@@ -116,6 +116,7 @@ class AchievementService
     public function checkAchievements(User $user, ?int $solveTimeSeconds = null): array
     {
         $earned = [];
+        /** @var array<int, string> $existingTypes */
         $existingTypes = Achievement::where('user_id', $user->id)->pluck('type')->all();
         $completedCount = $user->puzzleAttempts()->where('is_completed', true)->count();
 
@@ -170,6 +171,7 @@ class AchievementService
     public function checkContestAchievements(User $user, ContestEntry $entry): array
     {
         $earned = [];
+        /** @var array<int, string> $existingTypes */
         $existingTypes = Achievement::where('user_id', $user->id)->pluck('type')->all();
 
         // Contest Debut: completed all puzzles in a contest

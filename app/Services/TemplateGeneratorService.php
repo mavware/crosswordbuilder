@@ -63,10 +63,13 @@ class TemplateGeneratorService
             throw new \RuntimeException('Generation succeeded but no candidates were returned.');
         }
 
-        return array_values(array_map(
-            fn (array $raw) => $this->buildCandidate($raw, $spec),
-            array_slice($payload['candidates'], 0, $spec->candidateCount),
-        ));
+        /** @var list<array<string, mixed>> $rawCandidates */
+        $rawCandidates = array_values(array_filter($payload['candidates'], 'is_array'));
+
+        return array_map(
+            fn (array $raw): GenerationCandidate => $this->buildCandidate($raw, $spec),
+            array_slice($rawCandidates, 0, $spec->candidateCount),
+        );
     }
 
     /**
@@ -92,7 +95,7 @@ class TemplateGeneratorService
         $tagValues = collect($spec->styleTags)->map(fn (TemplateStyle $t) => $t->value)->all();
 
         $scored = $sizeMatches->map(function (Template $t) use ($tagValues) {
-            $tTags = $t->templateTags->pluck('tag.value')->all();
+            $tTags = $t->templateTags->map(fn ($tt): string => $tt->tag->value)->all();
             $overlap = count(array_intersect($tagValues, $tTags));
 
             return ['template' => $t, 'score' => $overlap];
@@ -117,7 +120,7 @@ class TemplateGeneratorService
             ->whereNotIn('id', $usedIds)
             ->get()
             ->filter(function (Template $t) use ($tagValues) {
-                $tTags = $t->templateTags->pluck('tag.value')->all();
+                $tTags = $t->templateTags->map(fn ($tt): string => $tt->tag->value)->all();
 
                 return count(array_intersect($tagValues, $tTags)) === 0;
             })
@@ -195,7 +198,7 @@ PROMPT;
     private function renderTemplateForPrompt(Template $template, string $role): string
     {
         $stats = $this->stats->forTemplate($template);
-        $tags = $template->templateTags->pluck('tag.value')->sort()->values()->all();
+        $tags = $template->templateTags->map(fn ($tt): string => $tt->tag->value)->sort()->values()->all();
         $annotation = $template->annotation;
 
         $yaml = "- {$role}: \"{$template->name}\"\n";
@@ -306,6 +309,7 @@ PROMPT;
     {
         $errors = [];
         $grid = $raw['grid'] ?? null;
+        $validatedGrid = [];
 
         if (! is_array($grid)) {
             $errors[] = 'grid is missing or not an array';
@@ -318,19 +322,22 @@ PROMPT;
                     $errors[] = sprintf('grid row %d has %d cells, expected %d', $r, is_array($row) ? count($row) : 0, $spec->width);
                     break;
                 }
+                $validatedRow = [];
                 foreach ($row as $c => $cell) {
                     if ($cell !== 0 && $cell !== '#') {
                         $errors[] = sprintf('grid[%d][%d] is invalid (must be 0 or "#"): %s', $r, $c, var_export($cell, true));
                         break 2;
                     }
+                    $validatedRow[] = $cell;
                 }
+                $validatedGrid[] = $validatedRow;
             }
         }
 
         $stats = null;
         if ($errors === []) {
             try {
-                $stats = $this->stats->forGrid($grid, $spec->width, $spec->height);
+                $stats = $this->stats->forGrid($validatedGrid, $spec->width, $spec->height);
                 if (! $stats->isConnected) {
                     $errors[] = 'white squares are not all connected';
                 }
@@ -343,15 +350,15 @@ PROMPT;
         }
 
         return new GenerationCandidate(
-            name: (string) ($raw['name'] ?? 'Untitled'),
+            name: is_string($raw['name'] ?? null) ? $raw['name'] : 'Untitled',
             width: $spec->width,
             height: $spec->height,
-            grid: is_array($grid) ? $grid : [],
-            philosophy: (string) ($raw['philosophy'] ?? ''),
-            strengths: array_values(array_filter((array) ($raw['strengths'] ?? []), 'is_string')),
-            compromises: array_values(array_filter((array) ($raw['compromises'] ?? []), 'is_string')),
-            bestFor: isset($raw['best_for']) ? (string) $raw['best_for'] : null,
-            avoidWhen: isset($raw['avoid_when']) ? (string) $raw['avoid_when'] : null,
+            grid: $validatedGrid,
+            philosophy: is_string($raw['philosophy'] ?? null) ? $raw['philosophy'] : '',
+            strengths: is_array($raw['strengths'] ?? null) ? array_values(array_filter($raw['strengths'], 'is_string')) : [],
+            compromises: is_array($raw['compromises'] ?? null) ? array_values(array_filter($raw['compromises'], 'is_string')) : [],
+            bestFor: is_string($raw['best_for'] ?? null) ? $raw['best_for'] : null,
+            avoidWhen: is_string($raw['avoid_when'] ?? null) ? $raw['avoid_when'] : null,
             stats: $stats,
             validationErrors: $errors,
         );

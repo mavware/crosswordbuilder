@@ -224,8 +224,13 @@ class ProceduralTemplateGenerator
             ->where('width', $width)
             ->where('height', $height)
             ->pluck('grid')
-            ->each(function (array $grid) use (&$fingerprints): void {
-                $fingerprints[self::fingerprint($grid)] = true;
+            ->each(function (mixed $grid) use (&$fingerprints): void {
+                if (! is_array($grid)) {
+                    return;
+                }
+                /** @var array<int, array<int, int|string|null>> $typedGrid */
+                $typedGrid = $grid;
+                $fingerprints[self::fingerprint($typedGrid)] = true;
             });
 
         return $fingerprints;
@@ -263,9 +268,12 @@ class ProceduralTemplateGenerator
                 }
 
                 $changed[] = $name.'='.match (true) {
-                    is_array($value) => implode('/', array_map(fn (float $share): string => (string) round(100 * $share), $value)),
+                    is_array($value) => implode('/', array_map(fn (mixed $share): string => (string) round(100 * (is_numeric($share) ? (float) $share : 0.0)), $value)),
                     is_float($value) => (string) round($value, 3),
-                    default => (string) $value,
+                    is_int($value) || is_string($value) => (string) $value,
+                    is_bool($value) => $value ? '1' : '0',
+                    $value instanceof \BackedEnum => (string) $value->value,
+                    default => '',
                 };
             }
         }

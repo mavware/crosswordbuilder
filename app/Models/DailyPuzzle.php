@@ -88,7 +88,7 @@ class DailyPuzzle extends Model
             fn () => static::forDate(today())->value('id'),
         );
 
-        return $id
+        return is_numeric($id)
             ? static::with(['crossword.user:id,name', 'crossword.user.subscriptions'])->find((int) $id)
             : null;
     }
@@ -130,7 +130,7 @@ class DailyPuzzle extends Model
             },
         );
 
-        return $id
+        return is_numeric($id)
             ? Crossword::with(['user:id,name', 'user.subscriptions'])->withCount('likes')->find((int) $id)
             : null;
     }

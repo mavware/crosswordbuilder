@@ -43,10 +43,15 @@ class TemplateForm
                 ViewField::make('grid')
                     ->view('filament.components.template-grid-editor')
                     ->columnSpanFull()
-                    ->default(fn (Get $get) => TemplateFactory::openGrid(
-                        (int) ($get('width') ?: 15),
-                        (int) ($get('height') ?: 15),
-                    ))
+                    ->default(function (Get $get): array {
+                        $width = $get('width');
+                        $height = $get('height');
+
+                        return TemplateFactory::openGrid(
+                            is_numeric($width) && (int) $width > 0 ? (int) $width : 15,
+                            is_numeric($height) && (int) $height > 0 ? (int) $height : 15,
+                        );
+                    })
                     ->rules([self::gridRule()])
                     ->required(),
                 Hidden::make('styles')
@@ -130,8 +135,10 @@ class TemplateForm
     {
         return function (Get $get): Closure {
             return function (string $attribute, mixed $value, Closure $fail) use ($get): void {
-                $width = (int) ($get('width') ?: 0);
-                $height = (int) ($get('height') ?: 0);
+                $rawWidth = $get('width');
+                $rawHeight = $get('height');
+                $width = is_numeric($rawWidth) ? (int) $rawWidth : 0;
+                $height = is_numeric($rawHeight) ? (int) $rawHeight : 0;
 
                 if (! is_array($value) || count($value) !== $height) {
                     $fail(__('Grid dimensions do not match the specified height.'));
@@ -156,8 +163,10 @@ class TemplateForm
 
     private static function renderStats(Get $get): HtmlString|string
     {
-        $width = (int) ($get('width') ?: 0);
-        $height = (int) ($get('height') ?: 0);
+        $rawWidth = $get('width');
+        $rawHeight = $get('height');
+        $width = is_numeric($rawWidth) ? (int) $rawWidth : 0;
+        $height = is_numeric($rawHeight) ? (int) $rawHeight : 0;
         $grid = $get('grid');
         $styles = $get('styles');
 
@@ -171,8 +180,13 @@ class TemplateForm
             }
         }
 
+        /** @var array<int, array<int, int|string|null>> $typedGrid */
+        $typedGrid = $grid;
+        /** @var array<string, array{bars?: list<string>}> $typedStyles */
+        $typedStyles = is_array($styles) ? $styles : [];
+
         try {
-            $stats = app(TemplateStatsService::class)->forGrid($grid, $width, $height, is_array($styles) ? $styles : []);
+            $stats = app(TemplateStatsService::class)->forGrid($typedGrid, $width, $height, $typedStyles);
         } catch (\Throwable $e) {
             return __('Stats unavailable: :message', ['message' => $e->getMessage()]);
         }

@@ -145,20 +145,21 @@ class GenerateWordplay extends Page
         ini_set('memory_limit', '512M');
 
         $data = $this->form->getState();
-        $type = WordplayType::from($data['type']);
+        $rawType = $data['type'] ?? '';
+        $type = WordplayType::from(is_string($rawType) || is_int($rawType) ? $rawType : '');
 
         $this->results = match ($type) {
             WordplayType::CharadePair => app(CharadePairsFinder::class)->find(
-                (int) ($data['charade_size'] ?? 500),
-                (int) ($data['charade_min_length'] ?? 4),
+                is_numeric($data['charade_size'] ?? null) ? (int) $data['charade_size'] : 500,
+                is_numeric($data['charade_min_length'] ?? null) ? (int) $data['charade_min_length'] : 4,
             ),
             WordplayType::Semordnilap => app(SemordnilapsFinder::class)->find(
-                (int) ($data['semordnilap_min_length'] ?? 5),
+                is_numeric($data['semordnilap_min_length'] ?? null) ? (int) $data['semordnilap_min_length'] : 5,
             ),
             WordplayType::BeheadmentChain => app(BeheadmentChainsFinder::class)->find(
-                (int) ($data['beheadment_min_length'] ?? 3),
-                (string) ($data['beheadment_mode'] ?? BeheadmentChainsFinder::MODE_ANY),
-                (int) ($data['beheadment_top'] ?? 25),
+                is_numeric($data['beheadment_min_length'] ?? null) ? (int) $data['beheadment_min_length'] : 3,
+                is_string($data['beheadment_mode'] ?? null) ? $data['beheadment_mode'] : BeheadmentChainsFinder::MODE_ANY,
+                is_numeric($data['beheadment_top'] ?? null) ? (int) $data['beheadment_top'] : 25,
             ),
         };
 

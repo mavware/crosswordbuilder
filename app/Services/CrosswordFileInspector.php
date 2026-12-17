@@ -54,8 +54,10 @@ class CrosswordFileInspector
     public function inspect(Crossword $crossword): array
     {
         $styles = $crossword->styles ?? [];
-        $numbered = $this->numberer->number($crossword->grid, $crossword->width, $crossword->height, $styles, 2);
-        $templateStats = $this->statsService->forGrid($crossword->grid, $crossword->width, $crossword->height, $styles);
+        /** @var array<int, array<int, int|string|null>> $grid */
+        $grid = $crossword->grid;
+        $numbered = $this->numberer->number($grid, $crossword->width, $crossword->height, $styles, 2);
+        $templateStats = $this->statsService->forGrid($grid, $crossword->width, $crossword->height, $styles);
 
         $blackSquares = 0;
         $voidCells = 0;

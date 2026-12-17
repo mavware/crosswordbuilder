@@ -34,8 +34,8 @@ class ThrottleAuthRoutes
             return $next($request);
         }
 
-        $name = optional($request->route())->getName();
-        $limiter = self::ROUTE_LIMITERS[$name] ?? null;
+        $name = $request->route()?->getName();
+        $limiter = $name !== null ? (self::ROUTE_LIMITERS[$name] ?? null) : null;
 
         if ($limiter === null) {
             return $next($request);

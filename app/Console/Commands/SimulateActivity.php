@@ -19,6 +19,7 @@ use Faker\Generator;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Hash;
 
 #[Signature('simulate:activity')]
@@ -65,9 +66,10 @@ class SimulateActivity extends Command
             return;
         }
 
-        $maxSolver = User::where('email', 'like', 'solver%@example.com')
+        $rawMaxSolver = User::where('email', 'like', 'solver%@example.com')
             ->selectRaw("max(cast(replace(replace(email, 'solver', ''), '@example.com', '') as unsigned)) as max_num")
-            ->value('max_num') ?? 0;
+            ->value('max_num');
+        $maxSolver = is_numeric($rawMaxSolver) ? (int) $rawMaxSolver : 0;
 
         $count = random_int(1, 3);
         $hashedPassword = Hash::make('password');
@@ -106,14 +108,21 @@ class SimulateActivity extends Command
         $raw = file_get_contents($puzzleSource);
         $puzzles = $raw !== false ? json_decode($raw, true) : null;
 
-        if (empty($puzzles)) {
+        if (! is_array($puzzles) || $puzzles === []) {
             return;
         }
 
-        $existingTitles = Crossword::pluck('title')->flip()->all();
-        $available = array_values(array_filter($puzzles, fn ($p) => ! isset($existingTitles[$p['title'] ?? ''])));
+        /** @var list<array<string, mixed>> $validPuzzles */
+        $validPuzzles = array_values(array_filter($puzzles, 'is_array'));
 
-        if (empty($available)) {
+        $existingTitles = Crossword::pluck('title')->filter(fn (mixed $title): bool => is_string($title))->flip()->all();
+        $available = array_values(array_filter($validPuzzles, function (array $p) use ($existingTitles): bool {
+            $title = is_string($p['title'] ?? null) ? $p['title'] : '';
+
+            return ! isset($existingTitles[$title]);
+        }));
+
+        if ($available === []) {
             return;
         }
 
@@ -124,7 +133,8 @@ class SimulateActivity extends Command
 
         for ($i = 0; $i < $count && $i < count($available); $i++) {
             $puzzle = $available[array_rand($available)];
-            $authorName = $this->cleanAuthorName($puzzle['author'] ?? '');
+            $rawAuthor = $puzzle['author'] ?? '';
+            $authorName = $this->cleanAuthorName(is_string($rawAuthor) ? $rawAuthor : '');
 
             $userId = null;
 
@@ -180,15 +190,17 @@ class SimulateActivity extends Command
 
     private function createSolveActivity(CarbonInterface $now): void
     {
+        /** @var list<int> $solverIds */
         $solverIds = User::where('email', 'like', 'solver%@example.com')
             ->inRandomOrder()
             ->limit(random_int(3, 8))
             ->pluck('id')
             ->all();
 
+        /** @var list<int> $crosswordIds */
         $crosswordIds = Crossword::where('is_published', true)->pluck('id')->all();
 
-        if (empty($crosswordIds)) {
+        if ($crosswordIds === []) {
             return;
         }
 
@@ -196,7 +208,7 @@ class SimulateActivity extends Command
 
         foreach ($solverIds as $userId) {
             $attempted = PuzzleAttempt::where('user_id', $userId)->pluck('crossword_id')->flip()->all();
-            $available = array_values(array_filter($crosswordIds, fn ($id) => ! isset($attempted[$id])));
+            $available = array_values(array_filter($crosswordIds, fn (int $id): bool => ! isset($attempted[$id])));
 
             if (empty($available)) {
                 continue;
@@ -218,7 +230,7 @@ class SimulateActivity extends Command
             ]);
 
             if ($isCompleted) {
-                $user = User::find((int) $userId);
+                $user = User::find($userId);
 
                 if ($user !== null) {
                     $today = $now->toDateString();
@@ -379,6 +391,7 @@ class SimulateActivity extends Command
         $created = 0;
 
         // First solve achievement
+        /** @var Collection<int, int> $solversWithCompletions */
         $solversWithCompletions = PuzzleAttempt::where('is_completed', true)
             ->select('user_id')
             ->distinct()
@@ -401,6 +414,7 @@ class SimulateActivity extends Command
         }
 
         // Puzzle master (10+ completions)
+        /** @var Collection<int, int> $prolificSolvers */
         $prolificSolvers = PuzzleAttempt::where('is_completed', true)
             ->selectRaw('user_id, count(*) as total')
             ->groupBy('user_id')
@@ -424,6 +438,7 @@ class SimulateActivity extends Command
         }
 
         // Speed demon (solve under 300s)
+        /** @var Collection<int, int> $speedSolvers */
         $speedSolvers = PuzzleAttempt::where('is_completed', true)
             ->where('solve_time_seconds', '<', 300)
             ->select('user_id')
@@ -447,6 +462,7 @@ class SimulateActivity extends Command
         }
 
         // Constructor achievement
+        /** @var Collection<int, int> $constructors */
         $constructors = Crossword::where('is_published', true)
             ->select('user_id')
             ->distinct()

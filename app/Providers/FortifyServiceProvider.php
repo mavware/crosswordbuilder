@@ -69,7 +69,8 @@ class FortifyServiceProvider extends ServiceProvider
         });
 
         RateLimiter::for('login', function (Request $request) {
-            $throttleKey = Str::transliterate(Str::lower($request->input(Fortify::username())).'|'.$request->ip());
+            $username = $request->input(Fortify::username());
+            $throttleKey = Str::transliterate(Str::lower(is_string($username) ? $username : '').'|'.$request->ip());
 
             return Limit::perMinute(5)->by($throttleKey);
         });
@@ -79,7 +80,7 @@ class FortifyServiceProvider extends ServiceProvider
         // the option endpoints allocate session state and are worth capping.
         RateLimiter::for('passkeys', function (Request $request) {
             $user = $request->user();
-            $key = $user !== null ? 'user|'.$user->getKey() : (string) $request->ip();
+            $key = $user !== null ? 'user|'.$user->id : (string) $request->ip();
 
             return Limit::perMinute(10)->by($key);
         });
@@ -94,9 +95,10 @@ class FortifyServiceProvider extends ServiceProvider
         // Password-reset link requests + reset-submissions. Combined limiter
         // since they're the same attack surface (account-takeover precursor).
         RateLimiter::for('password-reset-requests', function (Request $request) {
-            $email = $request->input('email', '');
+            $rawEmail = $request->input('email', '');
+            $email = is_string($rawEmail) ? $rawEmail : '';
             $key = $email !== ''
-                ? Str::transliterate(Str::lower((string) $email).'|'.$request->ip())
+                ? Str::transliterate(Str::lower($email).'|'.$request->ip())
                 : (string) $request->ip();
 
             return Limit::perMinute(5)->by($key);
@@ -106,7 +108,7 @@ class FortifyServiceProvider extends ServiceProvider
         // user who didn't get the first one.
         RateLimiter::for('verification-resend', function (Request $request) {
             $user = $request->user();
-            $key = $user !== null ? 'user|'.$user->getKey() : (string) $request->ip();
+            $key = $user !== null ? 'user|'.$user->id : (string) $request->ip();
 
             return Limit::perMinute(2)->by($key);
         });

@@ -32,7 +32,7 @@ class ClueHarvester
                 }
 
                 $clue = $clueMap->get($slot['number']);
-                $clueText = $clue['clue'] ?? '';
+                $clueText = is_string($clue['clue'] ?? null) ? $clue['clue'] : '';
 
                 if ($clueText === '') {
                     continue;
@@ -71,7 +71,7 @@ class ClueHarvester
      */
     private function syncWords(array $entries): void
     {
-        $answers = collect($entries)->pluck('answer')->unique()->values();
+        $answers = collect(array_values(array_unique(array_column($entries, 'answer'))));
 
         if ($answers->isEmpty()) {
             return;
@@ -105,7 +105,7 @@ class ClueHarvester
      * Extract the answer word from the solution grid for a given slot.
      * Returns null if any cell is empty (incomplete fill).
      *
-     * @param  array<array-key, mixed>  $solution
+     * @param  array<int, array<int, mixed>>  $solution
      * @param  array{number: int, row: int, col: int, length: int}  $slot
      */
     private function extractWord(array $solution, array $slot, string $direction): ?string
@@ -120,7 +120,7 @@ class ClueHarvester
 
             $letter = $solution[$r][$c] ?? '';
 
-            if ($letter === '' || $letter === '#') {
+            if (! is_string($letter) || $letter === '' || $letter === '#') {
                 return null;
             }
 

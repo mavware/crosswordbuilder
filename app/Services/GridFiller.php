@@ -450,7 +450,7 @@ class GridFiller
             ->orderByRaw(self::TIE_BREAK_SQL)
             ->limit(self::MAX_CANDIDATES)
             ->pluck('score', 'word')
-            ->map(fn (mixed $score): float => (float) $score)
+            ->map(fn (mixed $score): float => is_numeric($score) ? (float) $score : 0.0)
             ->all();
 
         $this->candidateCache[$key] = $candidates;

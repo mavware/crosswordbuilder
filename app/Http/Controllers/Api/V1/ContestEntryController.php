@@ -56,7 +56,7 @@ class ContestEntryController extends Controller
 
         $entry->increment('meta_attempts_count');
 
-        $correct = $contest->checkMetaAnswer($request->answer);
+        $correct = $contest->checkMetaAnswer($request->string('answer')->toString());
 
         if ($correct) {
             $entry->update([

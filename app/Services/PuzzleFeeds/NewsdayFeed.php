@@ -39,7 +39,11 @@ class NewsdayFeed implements PuzzleFeed
     {
         $date = CarbonImmutable::parse($cursor)->startOfDay();
 
-        $body = Http::withUserAgent(config('app.name').'/1.0 ('.config('app.url').')')
+        $rawAppName = config('app.name');
+        $rawAppUrl = config('app.url');
+        $userAgent = (is_string($rawAppName) ? $rawAppName : '').'/1.0 ('.(is_string($rawAppUrl) ? $rawAppUrl : '').')';
+
+        $body = Http::withUserAgent($userAgent)
             ->timeout(30)
             ->retry(3, 1000)
             ->get(self::FEED_URL, ['date' => $date->format('ymd')])

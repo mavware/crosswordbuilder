@@ -167,7 +167,7 @@ class WordListImporter
             ->whereNotNull('source')
             ->distinct()
             ->pluck('answer')
-            ->map(fn (mixed $answer): string => (string) $answer)
+            ->map(fn (mixed $answer): string => is_string($answer) ? $answer : '')
             ->all());
     }
 
@@ -182,7 +182,7 @@ class WordListImporter
             ->whereNotNull('crossword_id')
             ->distinct()
             ->pluck('answer')
-            ->map(fn (mixed $answer): string => (string) $answer)
+            ->map(fn (mixed $answer): string => is_string($answer) ? $answer : '')
             ->all());
     }
 }

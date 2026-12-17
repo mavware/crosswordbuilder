@@ -24,8 +24,11 @@ class SubscriptionPlanChanged extends Notification implements ShouldQueue
 
     public function toMail(User $notifiable): MailMessage
     {
+        $rawAppName = config('app.name');
+        $appName = is_string($rawAppName) ? $rawAppName : '';
+
         return (new MailMessage)
-            ->subject(__('Your :app Pro plan has changed', ['app' => config('app.name')]))
+            ->subject(__('Your :app Pro plan has changed', ['app' => $appName]))
             ->greeting(__('Hi :name,', ['name' => $notifiable->name]))
             ->line(__('Your subscription switched from the :from plan to the :to plan.', [
                 'from' => $this->fromPlan,

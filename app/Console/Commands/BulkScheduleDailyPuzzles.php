@@ -9,6 +9,7 @@ use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Collection;
 
 #[Signature('daily-puzzles:bulk-schedule {from : Start date (Y-m-d)} {to : End date (Y-m-d)} {--tag= : Only pick puzzles with this tag slug} {--overwrite : Replace existing daily puzzle assignments in the range}')]
 #[Description('Bulk-schedule daily puzzles for a date range from the pool of eligible published puzzles')]
@@ -28,6 +29,7 @@ class BulkScheduleDailyPuzzles extends Command
         $overwrite = $this->option('overwrite');
         $tagSlug = $this->option('tag');
 
+        /** @var Collection<int, int> $candidates */
         $candidates = Crossword::query()
             ->where('is_published', true)
             ->whereNotNull('title')
@@ -48,12 +50,13 @@ class BulkScheduleDailyPuzzles extends Command
         $existingDates = DailyPuzzle::query()
             ->whereBetween('date', [$from->toDateString(), $to->toDateString()])
             ->pluck('date')
-            ->map(fn ($d) => Carbon::parse($d)->toDateString())
+            ->map(fn (mixed $d): string => Carbon::parse($d instanceof \DateTimeInterface || is_string($d) ? $d : null)->toDateString())
             ->flip();
 
         $scheduled = 0;
         $skipped = 0;
         $replaced = 0;
+        /** @var Collection<int, int> $usedIds */
         $usedIds = collect();
 
         $current = $from->copy();
@@ -77,7 +80,7 @@ class BulkScheduleDailyPuzzles extends Command
             }
 
             $index = abs($seed) % $available->count();
-            $crosswordId = $available->values()->get($index);
+            $crosswordId = $available->values()->all()[$index];
             $usedIds->push($crosswordId);
 
             if ($existingDates->has($dateString)) {

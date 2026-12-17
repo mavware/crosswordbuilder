@@ -15,7 +15,8 @@ class CreateWord extends CreateRecord
      */
     protected function mutateFormDataBeforeCreate(array $data): array
     {
-        $data['length'] = mb_strlen((string) $data['word']);
+        $word = is_string($data['word'] ?? null) ? $data['word'] : '';
+        $data['length'] = mb_strlen($word);
 
         return $data;
     }

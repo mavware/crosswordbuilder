@@ -24,10 +24,13 @@ class SubscriptionPaymentFailed extends Notification implements ShouldQueue
 
     public function toMail(User $notifiable): MailMessage
     {
+        $rawAppName = config('app.name');
+        $appName = is_string($rawAppName) ? $rawAppName : '';
+
         $message = (new MailMessage)
-            ->subject(__('Payment failed for your :app subscription', ['app' => config('app.name')]))
+            ->subject(__('Payment failed for your :app subscription', ['app' => $appName]))
             ->greeting(__('Hi :name,', ['name' => $notifiable->name]))
-            ->line(__('We were unable to charge your payment method for your :app Pro subscription. To avoid losing access, please update your payment details.', ['app' => config('app.name')]));
+            ->line(__('We were unable to charge your payment method for your :app Pro subscription. To avoid losing access, please update your payment details.', ['app' => $appName]));
 
         if ($this->hostedInvoiceUrl !== null) {
             $message->action(__('View invoice'), $this->hostedInvoiceUrl);

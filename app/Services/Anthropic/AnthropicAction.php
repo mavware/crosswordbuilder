@@ -15,6 +15,8 @@ use Throwable;
  *
  * Multi-turn flows (e.g. tool_use → tool_result → retry) and services that
  * throw on failure keep using {@see AnthropicClient} directly.
+ *
+ * @template TResult
  */
 abstract class AnthropicAction
 {
@@ -25,8 +27,9 @@ abstract class AnthropicAction
      * failure hooks below.
      *
      * @param  list<array{role: string, content: mixed}>  $messages
-     * @param  array<string, mixed>  $options
-     * @param  Closure(array<string, mixed>): mixed  $onSuccess  Builds the result from the API `data` payload.
+     * @param  array{model?: string, tools?: list<array<string, mixed>>, tool_choice?: array<string, mixed>, temperature?: float, thinking?: array<string, mixed>, max_tokens?: int, timeout?: int}  $options
+     * @param  Closure(array<string, mixed>): TResult  $onSuccess  Builds the result from the API `data` payload.
+     * @return TResult
      */
     protected function dispatch(string $systemPrompt, array $messages, array $options, Closure $onSuccess): mixed
     {
@@ -50,6 +53,8 @@ abstract class AnthropicAction
     /**
      * Result when the API key isn't configured. Defaults to the generic error
      * handler; override to surface a distinct "configure your key" message.
+     *
+     * @return TResult
      */
     protected function onMissingKey(): mixed
     {
@@ -58,12 +63,16 @@ abstract class AnthropicAction
 
     /**
      * Result when the API returns a non-success HTTP status.
+     *
+     * @return TResult
      */
     abstract protected function onError(?int $status, string $body): mixed;
 
     /**
      * Result when the transport itself throws. Defaults to the generic error
      * handler; override to log at error level or include the exception message.
+     *
+     * @return TResult
      */
     protected function onException(Throwable $e): mixed
     {
