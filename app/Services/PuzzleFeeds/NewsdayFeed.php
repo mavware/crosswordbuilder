@@ -76,7 +76,7 @@ class NewsdayFeed implements PuzzleFeed
     {
         $blocks = preg_split('/\R\s*\R/', trim(str_replace("\r", '', $body))) ?: [];
 
-        return array_values(array_map(trim(...), $blocks));
+        return array_map(trim(...), $blocks);
     }
 
     private static function title(string $titleBlock): string

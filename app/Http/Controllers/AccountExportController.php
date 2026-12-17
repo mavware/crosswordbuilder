@@ -15,7 +15,7 @@ class AccountExportController extends Controller
     public function download(Request $request, ExportAccount $exportAccount): StreamedResponse
     {
         $user = $request->user();
-        abort_unless($user, 403);
+        abort_unless($user !== null, 403);
 
         $payload = $exportAccount($user);
         $filename = sprintf('%s-data-export-%s.json', str(config('app.name'))->slug(), now()->format('Y-m-d'));

@@ -3,7 +3,6 @@
 namespace App\Filament\Resources\Templates\Tables;
 
 use App\Filament\Resources\Templates\Actions\CheckFillAction;
-use App\Models\Template;
 use Filament\Actions\BulkAction;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
@@ -69,14 +68,14 @@ class TemplatesTable
                         ->label(__('Activate'))
                         ->icon('heroicon-o-check-circle')
                         ->color('success')
-                        ->action(fn (Collection $records) => $records->each(fn (Template $template) => $template->update(['is_active' => true])))
+                        ->action(fn (Collection $records) => $records->each->update(['is_active' => true]))
                         ->deselectRecordsAfterCompletion()
                         ->successNotificationTitle(__('Templates activated')),
                     BulkAction::make('deactivate')
                         ->label(__('Deactivate'))
                         ->icon('heroicon-o-x-circle')
                         ->color('gray')
-                        ->action(fn (Collection $records) => $records->each(fn (Template $template) => $template->update(['is_active' => false])))
+                        ->action(fn (Collection $records) => $records->each->update(['is_active' => false]))
                         ->deselectRecordsAfterCompletion()
                         ->successNotificationTitle(__('Templates deactivated')),
                     DeleteBulkAction::make(),

@@ -26,36 +26,39 @@ class AppNavigation
      */
     public function main(?User $user): array
     {
-        return [
-            array_values(array_filter([
-                new NavigationItem(
-                    label: __('Build'),
-                    icon: 'wrench-screwdriver',
-                    href: route('crosswords.index'),
-                    current: $this->request->routeIs('crosswords.index', 'crosswords.editor'),
-                ),
-                new NavigationItem(
-                    label: __('Solve'),
-                    icon: 'play',
-                    href: route('crosswords.solving'),
-                    current: $this->request->routeIs('crosswords.solving', 'crosswords.discover', 'crosswords.solver', 'crosswords.stats'),
-                ),
-                // Clues and Words are tabs of one Reference
-                // section (see reference()), so the chrome offers a single entry.
-                new NavigationItem(
-                    label: __('Reference'),
-                    icon: 'book-open',
-                    href: route('clues.index'),
-                    current: $this->request->routeIs('clues.index', 'words.*'),
-                ),
-                config('crosswordbuilder.features.contests') ? new NavigationItem(
-                    label: __('Contests'),
-                    icon: 'trophy',
-                    href: route('contests.index'),
-                    current: $this->request->routeIs('contests.*'),
-                ) : null,
-            ])),
+        $items = [
+            new NavigationItem(
+                label: __('Build'),
+                icon: 'wrench-screwdriver',
+                href: route('crosswords.index'),
+                current: $this->request->routeIs('crosswords.index', 'crosswords.editor'),
+            ),
+            new NavigationItem(
+                label: __('Solve'),
+                icon: 'play',
+                href: route('crosswords.solving'),
+                current: $this->request->routeIs('crosswords.solving', 'crosswords.discover', 'crosswords.solver', 'crosswords.stats'),
+            ),
+            // Clues and Words are tabs of one Reference
+            // section (see reference()), so the chrome offers a single entry.
+            new NavigationItem(
+                label: __('Reference'),
+                icon: 'book-open',
+                href: route('clues.index'),
+                current: $this->request->routeIs('clues.index', 'words.*'),
+            ),
         ];
+
+        if (config('crosswordbuilder.features.contests')) {
+            $items[] = new NavigationItem(
+                label: __('Contests'),
+                icon: 'trophy',
+                href: route('contests.index'),
+                current: $this->request->routeIs('contests.*'),
+            );
+        }
+
+        return [$items];
     }
 
     /**
@@ -91,10 +94,10 @@ class AppNavigation
      */
     public function account(?User $user): array
     {
-        return array_values(array_filter([
+        return [
             ...$this->sidebarAccount($user),
             ...$this->secondary($user),
-        ]));
+        ];
     }
 
     /**
@@ -119,7 +122,7 @@ class AppNavigation
      */
     public function secondary(?User $user): array
     {
-        return array_values(array_filter([
+        $items = [
             new NavigationItem(
                 label: __('Help Center'),
                 icon: 'question-mark-circle',
@@ -132,13 +135,18 @@ class AppNavigation
                 href: route('support.index'),
                 current: $this->request->routeIs('support.*'),
             ),
-            $user?->hasRole('Admin') ? new NavigationItem(
+        ];
+
+        if ($user?->hasRole('Admin')) {
+            $items[] = new NavigationItem(
                 label: __('Admin'),
                 icon: 'shield-check',
                 href: route('filament.admin.home'),
                 navigate: false,
-            ) : null,
-        ]));
+            );
+        }
+
+        return $items;
     }
 
     /**

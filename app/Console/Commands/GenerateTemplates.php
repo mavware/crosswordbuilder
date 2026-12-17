@@ -47,7 +47,10 @@ class GenerateTemplates extends Command
         $width = (int) $dimensions[1];
         $height = isset($dimensions[2]) ? (int) $dimensions[2] : $width;
         $seed = $this->option('seed') !== null ? (int) $this->option('seed') : null;
-        $themeLengths = array_map('intval', array_filter(explode(',', (string) $this->option('theme-lengths')), 'strlen'));
+        $themeLengths = array_values(array_map(
+            'intval',
+            array_filter(explode(',', (string) $this->option('theme-lengths')), fn (string $length): bool => $length !== ''),
+        ));
 
         $seedWords = array_map(function (string $option): array {
             [$word, $direction] = array_pad(explode(':', $option, 2), 2, 'across');

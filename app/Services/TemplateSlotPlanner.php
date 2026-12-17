@@ -72,7 +72,6 @@ class TemplateSlotPlanner
     public function forThemeLengths(int $width, int $height, array $lengths): SlotPlan
     {
         $longest = min($width, TemplateTargets::MAX_ENTRY_LENGTH);
-        $lengths = array_values($lengths);
         $edgeRows = $height >= 19 ? [3 => 'start', 7 => 'end'] : [3 => 'start'];
         $slots = [];
         $position = 0;

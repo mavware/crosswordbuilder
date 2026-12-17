@@ -2,7 +2,6 @@
 
 namespace App\Filament\Resources\Contests\Tables;
 
-use App\Models\Contest;
 use Filament\Actions\BulkAction;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
@@ -111,7 +110,7 @@ class ContestsTable
                     return;
                 }
 
-                $drafts->each(fn (Contest $contest) => $contest->update(['publish_at' => $data['publish_at']]));
+                $drafts->each->update(['publish_at' => $data['publish_at']]);
 
                 $skipped = $records->count() - $drafts->count();
 
@@ -149,7 +148,7 @@ class ContestsTable
                     return;
                 }
 
-                $scheduled->each(fn (Contest $contest) => $contest->update(['publish_at' => null]));
+                $scheduled->each->update(['publish_at' => null]);
 
                 $skipped = $records->count() - $scheduled->count();
 
