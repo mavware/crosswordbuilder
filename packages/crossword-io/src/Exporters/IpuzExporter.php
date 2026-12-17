@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace CrosswordBuilder\CrosswordIO\Exporters;
 
 use CrosswordBuilder\CrosswordIO\Crossword;
@@ -67,7 +69,9 @@ class IpuzExporter
      */
     public function toJson(Crossword $crossword, bool $allowLossyExport = false): string
     {
-        return json_encode($this->export($crossword), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
+        $json = json_encode($this->export($crossword), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
+
+        return $json !== false ? $json : '';
     }
 
     /**

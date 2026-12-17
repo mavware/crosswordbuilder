@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Services;
 
 use App\Models\Achievement;
@@ -104,7 +106,7 @@ class AchievementService
             $user->longest_streak = $user->current_streak;
         }
 
-        $user->last_solve_date = $today;
+        $user->last_solve_date = $today->toDateString();
         $user->save();
     }
 

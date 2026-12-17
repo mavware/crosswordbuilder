@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Resources\ClueReports;
 
 use App\Filament\Resources\ClueReports\Pages\CreateClueReport;

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Resources\StripeWebhookLogs\Tables;
 
 use App\Models\StripeWebhookLog;

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use App\Models\Template;
 use App\Services\TemplateTagger;
 use App\Support\TemplateTargets;

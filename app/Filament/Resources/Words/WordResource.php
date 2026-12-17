@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Resources\Words;
 
 use App\Filament\Resources\Words\Pages\CreateWord;

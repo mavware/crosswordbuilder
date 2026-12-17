@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace CrosswordBuilder\CrosswordIO\Exporters;
 
 use CrosswordBuilder\CrosswordIO\Crossword;
@@ -48,7 +50,9 @@ class JpzExporter
             $this->validate($crossword);
         }
 
-        return gzencode($this->toXml($crossword, allowLossyExport: true));
+        $compressed = gzencode($this->toXml($crossword, allowLossyExport: true));
+
+        return $compressed !== false ? $compressed : '';
     }
 
     /**
@@ -72,7 +76,9 @@ class JpzExporter
         $this->buildMetadata($dom, $root, $crossword);
         $this->buildCrossword($dom, $root, $crossword);
 
-        return $dom->saveXML();
+        $xml = $dom->saveXML();
+
+        return $xml !== false ? $xml : '';
     }
 
     private function buildMetadata(DOMDocument $dom, DOMElement $root, Crossword $crossword): void

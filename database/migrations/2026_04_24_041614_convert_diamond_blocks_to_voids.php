@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use App\Enums\PuzzleType;
 use CrosswordBuilder\CrosswordIO\GridNumberer;
 use Illuminate\Database\Migrations\Migration;

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace CrosswordBuilder\CrosswordIO\Importers;
 
 use CrosswordBuilder\CrosswordIO\Exceptions\PdfImportException;
@@ -104,7 +106,7 @@ class PdfImporter
             ->text();
 
         // Split by form feed character (page break)
-        $pages = preg_split('/\f/', $allText);
+        $pages = preg_split('/\f/', $allText) ?: [];
 
         if (count($pages) < 2) {
             throw new PdfImportException('PDF has fewer than 2 pages. Expected at least a grid page and a solution page.');
@@ -145,11 +147,11 @@ class PdfImporter
             $upper = strtoupper($text);
 
             if ($acrossIdx === null && str_contains($upper, 'ACROSS')) {
-                $acrossIdx = $i;
+                $acrossIdx = (int) $i;
             }
 
             if (str_contains($upper, 'DOWN') && $i !== $acrossIdx) {
-                $downIdx = $i;
+                $downIdx = (int) $i;
             }
         }
 

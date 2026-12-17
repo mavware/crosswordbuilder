@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Resources\RoadmapItems;
 
 use App\Filament\Resources\RoadmapItems\Pages\CreateRoadmapItem;

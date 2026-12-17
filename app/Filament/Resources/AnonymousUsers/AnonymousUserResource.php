@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Resources\AnonymousUsers;
 
 use App\Filament\Clusters\Users\UsersCluster;

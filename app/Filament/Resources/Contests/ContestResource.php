@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Resources\Contests;
 
 use App\Filament\Resources\Contests\Pages\CreateContest;

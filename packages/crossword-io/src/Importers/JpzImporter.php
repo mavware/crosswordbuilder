@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace CrosswordBuilder\CrosswordIO\Importers;
 
 use CrosswordBuilder\CrosswordIO\Exceptions\JpzImportException;
@@ -301,7 +303,8 @@ class JpzImporter
 
         foreach ($cluesSections as $section) {
             $titleEl = $section->children(self::NS)->title ?? $section->title ?? null;
-            $titleText = $titleEl !== null ? strip_tags($titleEl->asXML()) : '';
+            $titleXml = $titleEl !== null ? $titleEl->asXML() : false;
+            $titleText = is_string($titleXml) ? strip_tags($titleXml) : '';
 
             $isAcross = str_contains(strtolower($titleText), 'across');
             $isDown = str_contains(strtolower($titleText), 'down');
@@ -321,7 +324,8 @@ class JpzImporter
 
             foreach ($clueEls as $clueEl) {
                 $number = (int) $this->attr($clueEl, 'number');
-                $clueText = strip_tags($clueEl->asXML());
+                $clueXml = $clueEl->asXML();
+                $clueText = is_string($clueXml) ? strip_tags($clueXml) : '';
                 $clueText = trim($clueText);
 
                 $entry = ['number' => $number, 'clue' => $clueText];

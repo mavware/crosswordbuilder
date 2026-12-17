@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Database\Seeders\Activity;
 
 use App\Models\User;
@@ -361,10 +363,10 @@ abstract class BaseActivitySeeder extends Seeder
             return '';
         }
 
-        $name = preg_replace('/^[Bb]y\s+/', '', $name);
-        $name = preg_replace('/\s*[,\/]\s*(edited by|ed\.|Edited by|Ed\.).*$/i', '', $name);
-        $name = preg_replace('/\s*--.*$/', '', $name);
-        $name = preg_replace('/\s*\(.*\)/', '', $name);
+        $name = preg_replace('/^[Bb]y\s+/', '', $name) ?? '';
+        $name = preg_replace('/\s*[,\/]\s*(edited by|ed\.|Edited by|Ed\.).*$/i', '', $name) ?? '';
+        $name = preg_replace('/\s*--.*$/', '', $name) ?? '';
+        $name = preg_replace('/\s*\(.*\)/', '', $name) ?? '';
 
         if (str_contains($name, ' / ')) {
             $name = trim(explode(' / ', $name)[0]);
@@ -374,8 +376,8 @@ abstract class BaseActivitySeeder extends Seeder
             $name = trim(explode(' & ', $name)[0]);
         }
 
-        $name = preg_replace('/^[Bb]y\s+/', '', $name);
-        $name = preg_replace('/^\?\?\s*\/?\s*/', '', $name);
+        $name = preg_replace('/^[Bb]y\s+/', '', $name) ?? '';
+        $name = preg_replace('/^\?\?\s*\/?\s*/', '', $name) ?? '';
         $name = trim($name);
 
         if (mb_strlen($name) < 3 || ! preg_match('/[a-zA-Z]/', $name)) {

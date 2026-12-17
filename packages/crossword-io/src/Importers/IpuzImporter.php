@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace CrosswordBuilder\CrosswordIO\Importers;
 
 use CrosswordBuilder\CrosswordIO\Exceptions\IpuzImportException;

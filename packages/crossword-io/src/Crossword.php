@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace CrosswordBuilder\CrosswordIO;
 
 readonly class Crossword
@@ -77,7 +79,7 @@ readonly class Crossword
 
         if (array_any(
             array_merge($this->clues_across, $this->clues_down),
-            fn ($clue) => preg_match($pattern, $clue['clue'] ?? '')
+            fn ($clue): bool => (bool) preg_match($pattern, $clue['clue'])
         )) {
             return true;
         }

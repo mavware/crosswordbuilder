@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Filament\Resources\Templates;
 
 use App\Filament\Resources\Templates\Pages\CreateTemplate;

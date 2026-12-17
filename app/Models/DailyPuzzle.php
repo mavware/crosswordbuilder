@@ -1,15 +1,17 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Models;
 
 use Carbon\CarbonImmutable;
+use Carbon\CarbonInterface;
 use Database\Factories\DailyPuzzleFactory;
 use Eloquent;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cache;
 
 /**
@@ -23,7 +25,7 @@ use Illuminate\Support\Facades\Cache;
  * @property-read User|null $selector
  *
  * @method static DailyPuzzleFactory factory($count = null, $state = [])
- * @method static Builder<static> forDate(Carbon|string $date)
+ * @method static Builder<static> forDate(CarbonInterface|string $date)
  *
  * @mixin Eloquent
  */
@@ -67,9 +69,9 @@ class DailyPuzzle extends Model
      * @param  Builder<static>  $query
      * @return Builder<static>
      */
-    public function scopeForDate(Builder $query, Carbon|string $date): Builder
+    public function scopeForDate(Builder $query, CarbonInterface|string $date): Builder
     {
-        $dateString = $date instanceof Carbon ? $date->toDateString() : $date;
+        $dateString = $date instanceof CarbonInterface ? $date->toDateString() : $date;
 
         return $query->where('date', $dateString);
     }
@@ -104,9 +106,9 @@ class DailyPuzzle extends Model
         return static::autoSelect(today());
     }
 
-    public static function autoSelect(Carbon|string $date): ?Crossword
+    public static function autoSelect(CarbonInterface|string $date): ?Crossword
     {
-        $dateString = $date instanceof Carbon ? $date->toDateString() : $date;
+        $dateString = $date instanceof CarbonInterface ? $date->toDateString() : $date;
 
         // See `today()` for why we cache only the scalar id.
         $id = Cache::remember(
