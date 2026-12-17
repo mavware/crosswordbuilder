@@ -53,8 +53,10 @@ class WiktionaryClueWriter
             return $this->failure('Wiktionary returned an error.');
         }
 
-        $definitions = collect($response->json('en') ?? [])
-            ->flatMap(fn (array $entry): array => array_column($entry['definitions'] ?? [], 'definition'))
+        $en = $response->json('en');
+
+        $definitions = collect(is_array($en) ? $en : [])
+            ->flatMap(fn (mixed $entry): array => is_array($entry) ? array_column($entry['definitions'] ?? [], 'definition') : [])
             ->map(fn (mixed $definition): ?string => is_string($definition) ? self::toClue($definition) : null)
             ->filter()
             ->all();

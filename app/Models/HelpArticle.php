@@ -52,6 +52,10 @@ class HelpArticle extends Model
         return 'slug';
     }
 
+    /**
+     * @param  Builder<static>  $query
+     * @return Builder<static>
+     */
     public function scopePublished(Builder $query): Builder
     {
         return $query->where('is_published', true)

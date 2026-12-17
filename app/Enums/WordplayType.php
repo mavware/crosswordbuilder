@@ -17,6 +17,9 @@ enum WordplayType: string
         };
     }
 
+    /**
+     * @param  array{splits?: list<list<string>>, reverse?: string, chain?: list<string>}  $notes
+     */
     public function describeNotes(array $notes): string
     {
         return match ($this) {

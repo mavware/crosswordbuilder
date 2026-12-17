@@ -116,6 +116,7 @@ class Crossword extends Model
      * own constructor as $user (or a logged-in admin) to bypass the filter.
      *
      * @param  Builder<Crossword>  $query
+     * @return Builder<Crossword>
      */
     public function scopeSafeFor(Builder $query, ?User $user): Builder
     {

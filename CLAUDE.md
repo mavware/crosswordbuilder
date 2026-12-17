@@ -171,3 +171,9 @@ This project has domain-specific skills available in `**/skills/**`. You MUST ac
 - Run `vendor/bin/pest` to call the test runner directly. It accepts the same file path and `--filter=testName` arguments.
 
 </laravel-boost-guidelines>
+
+## Project-Specific Quality & Coding Standards
+
+- **Strict Types on New PHP Classes**: Add `declare(strict_types=1);` at the top of all new PHP classes (after `<?php`). Do not retroactively add it to existing classes unless requested.
+- **PHPStan & Baseline**: Never add entries to `phpstan-baseline.neon` or suppress errors in `phpstan.neon.dist`. Fix all PHPStan errors directly in the code and keep `phpstan-baseline.neon` empty.
+- **Robust Testing**: Every new feature, class, or behavior change must include robust Pest tests covering expected behavior, edge cases, and important failure modes. Always run the affected tests (and `vendor/bin/phpstan analyse` + `vendor/bin/pint --dirty --format agent`) before finishing.

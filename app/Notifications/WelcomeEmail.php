@@ -12,6 +12,9 @@ class WelcomeEmail extends Notification implements ShouldQueue
 {
     use Queueable;
 
+    /**
+     * @return list<string>
+     */
     public function via(User $notifiable): array
     {
         return ['mail'];
@@ -35,6 +38,9 @@ class WelcomeEmail extends Notification implements ShouldQueue
             ->salutation(__('Happy puzzling,').'  '.$appName);
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     public function toArray(User $notifiable): array
     {
         return [];

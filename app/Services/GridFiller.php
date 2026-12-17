@@ -156,6 +156,9 @@ class GridFiller
      * Recursive backtracking solver.
      *
      * @param  list<array{direction: string, number: int, row: int, col: int, length: int, pattern: string}>  $slots
+     * @param  array<int, array<int, string>>  $solution
+     * @param  array<int, array<int, mixed>>  $grid
+     * @param  array<string, array{bars?: list<string>}>  $styles
      * @param  list<array{direction: string, number: int, word: string}>  $fills
      */
     private function backtrack(

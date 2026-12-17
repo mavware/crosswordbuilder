@@ -37,11 +37,17 @@ class ClueReport extends Model
         'notes',
     ];
 
+    /**
+     * @return BelongsTo<ClueEntry, $this>
+     */
     public function clueEntry(): BelongsTo
     {
         return $this->belongsTo(ClueEntry::class);
     }
 
+    /**
+     * @return BelongsTo<User, $this>
+     */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);

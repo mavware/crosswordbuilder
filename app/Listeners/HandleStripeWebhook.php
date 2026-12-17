@@ -84,6 +84,9 @@ class HandleStripeWebhook implements ShouldQueue
         }
     }
 
+    /**
+     * @param  array<string, mixed>  $object
+     */
     private function handleSubscriptionCreated(?User $user, array $object): void
     {
         if ($user === null) {
@@ -99,6 +102,10 @@ class HandleStripeWebhook implements ShouldQueue
         $user->notify(new ProSubscriptionStarted);
     }
 
+    /**
+     * @param  array<string, mixed>  $object
+     * @param  array<string, mixed>  $previous
+     */
     private function handleSubscriptionUpdated(?User $user, array $object, array $previous): void
     {
         if ($user === null) {
@@ -127,6 +134,9 @@ class HandleStripeWebhook implements ShouldQueue
         $user->notify(new SubscriptionEnded);
     }
 
+    /**
+     * @param  array<string, mixed>  $object
+     */
     private function handleInvoicePaymentFailed(?User $user, array $object): void
     {
         if ($user === null) {
@@ -142,6 +152,9 @@ class HandleStripeWebhook implements ShouldQueue
         ));
     }
 
+    /**
+     * @param  array<string, mixed>  $object
+     */
     private function handleInvoicePaymentSucceeded(?User $user, array $object): void
     {
         if ($user === null) {
@@ -159,6 +172,9 @@ class HandleStripeWebhook implements ShouldQueue
         ));
     }
 
+    /**
+     * @param  array<string, mixed>  $object
+     */
     private function handleChargeRefunded(?User $user, array $object): void
     {
         if ($user === null) {
@@ -178,6 +194,9 @@ class HandleStripeWebhook implements ShouldQueue
         ));
     }
 
+    /**
+     * @param  array<string, mixed>  $object
+     */
     private function handleChargeDisputeCreated(?User $user, array $object): void
     {
         try {
@@ -200,6 +219,9 @@ class HandleStripeWebhook implements ShouldQueue
         ));
     }
 
+    /**
+     * @param  array<string, mixed>  $object
+     */
     private function extractCustomerId(array $object): ?string
     {
         $candidate = $object['customer'] ?? null;
@@ -219,6 +241,9 @@ class HandleStripeWebhook implements ShouldQueue
         return null;
     }
 
+    /**
+     * @param  array<string, mixed>  $subscriptionData
+     */
     private function extractPriceId(array $subscriptionData): ?string
     {
         $items = $subscriptionData['items']['data'] ?? null;

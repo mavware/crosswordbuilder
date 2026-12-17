@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property int $id
  * @property string $word
  * @property WordplayType $type
- * @property array $notes
+ * @property array{splits?: list<list<string>>, reverse?: string, chain?: list<string>} $notes
  * @property string $status
  *
  * @mixin Eloquent

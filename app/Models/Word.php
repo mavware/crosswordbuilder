@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Database\Factories\WordFactory;
 use Eloquent;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -19,6 +20,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 #[Fillable(['word', 'length', 'score'])]
 class Word extends Model
 {
+    /** @use HasFactory<WordFactory> */
     use HasFactory;
 
     /**

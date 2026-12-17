@@ -120,11 +120,17 @@ class PuzzleAttempt extends Model
         return (int) round(($slowerCount / $totalSolvers) * 100);
     }
 
+    /**
+     * @return BelongsTo<User, $this>
+     */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
+    /**
+     * @return BelongsTo<Crossword, $this>
+     */
     public function crossword(): BelongsTo
     {
         return $this->belongsTo(Crossword::class);

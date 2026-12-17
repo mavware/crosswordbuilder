@@ -40,8 +40,8 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property-read Word|null $word
  *
  * @method static ClueEntryFactory factory($count = null, $state = [])
- * @method static Builder pending()
- * @method static Builder approved()
+ * @method static Builder<static> pending()
+ * @method static Builder<static> approved()
  *
  * @mixin Eloquent
  */
@@ -99,16 +99,25 @@ class ClueEntry extends Model
             : $publication->label().', '.$this->source_date->format('j M Y');
     }
 
+    /**
+     * @return BelongsTo<Crossword, $this>
+     */
     public function crossword(): BelongsTo
     {
         return $this->belongsTo(Crossword::class);
     }
 
+    /**
+     * @return BelongsTo<User, $this>
+     */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
+    /**
+     * @return BelongsTo<User, $this>
+     */
     public function reviewer(): BelongsTo
     {
         return $this->belongsTo(User::class, 'reviewed_by');
@@ -130,11 +139,19 @@ class ClueEntry extends Model
         return $this->hasMany(ClueReport::class);
     }
 
+    /**
+     * @param  Builder<static>  $query
+     * @return Builder<static>
+     */
     public function scopePending(Builder $query): Builder
     {
         return $query->where('status', self::STATUS_PENDING);
     }
 
+    /**
+     * @param  Builder<static>  $query
+     * @return Builder<static>
+     */
     public function scopeApproved(Builder $query): Builder
     {
         return $query->where('status', self::STATUS_APPROVED);

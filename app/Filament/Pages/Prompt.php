@@ -99,8 +99,10 @@ class Prompt extends Page
 
     public function buildPuzzle(ThemeWordPlacer $placer, GridFiller $filler): void
     {
+        $rawWords = $this->wordsData['words'] ?? [];
+
         /** @var list<string> $words */
-        $words = collect($this->wordsData['words'] ?? [])
+        $words = collect(is_array($rawWords) ? $rawWords : [])
             ->map(fn (mixed $item): mixed => is_array($item) ? ($item['word'] ?? '') : $item)
             ->map(fn (mixed $word): string => strtoupper((string) preg_replace('/[^A-Za-z]/', '', (string) $word)))
             ->filter()

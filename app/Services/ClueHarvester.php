@@ -104,6 +104,9 @@ class ClueHarvester
     /**
      * Extract the answer word from the solution grid for a given slot.
      * Returns null if any cell is empty (incomplete fill).
+     *
+     * @param  array<array-key, mixed>  $solution
+     * @param  array{number: int, row: int, col: int, length: int}  $slot
      */
     private function extractWord(array $solution, array $slot, string $direction): ?string
     {

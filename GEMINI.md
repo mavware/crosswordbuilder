@@ -9,7 +9,7 @@
 - **Verified Stack** (always confirm via `composer show --direct` / `package.json` before assuming APIs):
   - **Backend**: PHP 8.4+ (CI on 8.5; local Herd PHP), **Laravel 13**, **Livewire 4** (single-file `⚡` components), **Flux UI Free v2** (`livewire/flux` — Flux Pro is *not* installed), **Filament v5**, Fortify, Cashier (Stripe), Sanctum, Socialite, Spatie Permission & Query Builder, Nightwatch, Pulse.
   - **Frontend**: **Tailwind CSS v4**, **Alpine.js v3**, **Vite v8**, **Vitest v3** (`tests/js/`).
-  - **Quality**: **Pest v4** (+ Playwright browser plugin), **Larastan v3** (PHPStan level 2), **Laravel Pint v1**.
+  - **Quality**: **Pest v4** (+ Playwright browser plugin), **Larastan v3** (PHPStan level 6), **Laravel Pint v1**.
 
 ## Safety & Repository Guardrails
 
@@ -26,13 +26,14 @@
 - **Parallel Unit + Feature check** (matches CI; Browser tests have separate Playwright setup):
   - `vendor/bin/pest --parallel --compact --testsuite=Unit,Feature`
 - **JavaScript unit tests**: `npm test` (Vitest for `tests/js/**/*.test.js`)
-- **Static analysis**: `vendor/bin/phpstan analyse` (Larastan level 2 per `phpstan.neon.dist`)
+- **Static analysis**: `vendor/bin/phpstan analyse` (Larastan level 6 per `phpstan.neon.dist`; never add entries to `phpstan-baseline.neon`)
 - **Formatting (mandatory after any PHP edit)**: `vendor/bin/pint --dirty --format agent`
 - **Frontend build**: `npm run build` after CSS/JS/Blade changes
 
 ## Codebase Conventions Not Covered in `AGENTS.md`
 
-- **Type declarations**: Use explicit parameter and return types, constructor property promotion, curly braces on all control structures, and TitleCase enum keys. Do **not** add `declare(strict_types=1)` to `app/` files (the codebase omits it for consistency).
+- **Type declarations**: Use explicit parameter and return types, constructor property promotion, curly braces on all control structures, and TitleCase enum keys. Add `declare(strict_types=1);` to all new PHP classes (do not retroactively add it to existing classes unless requested).
+- **Robust tests**: All new code must include robust Pest tests covering expected behavior, edge cases, and important failure modes.
 - **Modular rules & skills**:
   - Path-scoped Antigravity rules live in `.agents/rules/` (loaded automatically when editing matching files).
   - Domain skills live in `.agents/skills/` (loaded progressively on demand).
