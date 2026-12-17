@@ -47,11 +47,11 @@ class CharadePairsFinder
      */
     private function loadDictionary(int $minLength): array
     {
-        return Word::query()
+        return array_values(Word::query()
             ->where('length', '>=', $minLength)
             ->pluck('word')
             ->map(fn (string $word): string => strtoupper($word))
-            ->all();
+            ->all());
     }
 
     /**

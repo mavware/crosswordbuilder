@@ -71,7 +71,7 @@ class TemplateStatsService
             isRotationallySymmetric: GridTemplateProvider::hasRotationalSymmetry($grid, $width, $height),
             isMirrorHorizontal: $this->hasMirrorHorizontalSymmetry($grid, $width, $height),
             isMirrorVertical: $this->hasMirrorVerticalSymmetry($grid, $width, $height),
-            isFullyChecked: $this->isFullyChecked($grid, $width, $height, $acrossWords, $downWords),
+            isFullyChecked: $this->isFullyChecked($grid, $width, $height, array_values($acrossWords), array_values($downWords)),
             isConnected: $this->isConnected($grid, $width, $height, $styles),
         );
     }

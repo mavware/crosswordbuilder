@@ -63,6 +63,13 @@ class SeedClues extends Command
         DB::disableQueryLog();
 
         $handle = fopen($tsvPath, 'r');
+
+        if ($handle === false) {
+            $this->error("Failed to open {$tsvPath}.");
+
+            return self::FAILURE;
+        }
+
         $batch = [];
         $inserted = 0;
         $skipped = 0;
@@ -220,6 +227,15 @@ class SeedClues extends Command
         }
 
         $out = fopen($tsvPath, 'w');
+
+        if ($out === false) {
+            fclose($stream);
+            $zip->close();
+            $this->error("Failed to open {$tsvPath} for writing.");
+
+            return false;
+        }
+
         stream_copy_to_stream($stream, $out);
         fclose($out);
         fclose($stream);

@@ -170,14 +170,13 @@ class WordExporter
      */
     private function lengths(): array
     {
-        return Word::query()->distinct()->pluck('length')
+        return array_values(Word::query()->distinct()->pluck('length')
             ->merge($this->approvedClues()->selectRaw('DISTINCT LENGTH(clue_entries.answer) AS answer_length')->pluck('answer_length'))
             ->map(fn (int|string $length): int => (int) $length)
             ->filter(fn (int $length): bool => $length > 0)
             ->unique()
             ->sort()
-            ->values()
-            ->all();
+            ->all());
     }
 
     /**

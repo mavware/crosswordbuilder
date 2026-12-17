@@ -456,7 +456,7 @@ PROMPT;
 
     /**
      * @param  array{status: int|null, body: string}  $result
-     * @return array{success: false, fills: array<int, never>, message: string}
+     * @return array{success: false, fills: list<never>, message: string}
      */
     private function apiErrorResult(array $result): array
     {

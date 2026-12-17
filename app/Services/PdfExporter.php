@@ -46,8 +46,10 @@ class PdfExporter
         $maxGridHeight = $pageHeight - 2 * $margin - 1.5 - $metaAnswerHeight;
         $cellSize = round(min(0.33, $maxGridWidth / $crossword->width, $maxGridHeight / $crossword->height), 3);
 
-        $cluesAcross = $crossword->clues_across ?? [];
-        $cluesDown = $crossword->clues_down ?? [];
+        /** @var list<array{number: int|string, clue?: string|null}> $cluesAcross */
+        $cluesAcross = array_values($crossword->clues_across ?? []);
+        /** @var list<array{number: int|string, clue?: string|null}> $cluesDown */
+        $cluesDown = array_values($crossword->clues_down ?? []);
 
         $plan = null;
         if ($layout->wrapsCluesAroundGrid()) {
@@ -87,8 +89,11 @@ class PdfExporter
 
         $imageDataUri = null;
         if ($imagePath && file_exists($imagePath)) {
-            $mime = mime_content_type($imagePath) ?: 'image/png';
-            $imageDataUri = 'data:'.$mime.';base64,'.base64_encode(file_get_contents($imagePath));
+            $contents = file_get_contents($imagePath);
+            if ($contents !== false) {
+                $mime = mime_content_type($imagePath) ?: 'image/png';
+                $imageDataUri = 'data:'.$mime.';base64,'.base64_encode($contents);
+            }
         }
 
         $pdf = Pdf::loadView($plan ? 'exports.crossword-pdf-wrap' : 'exports.crossword-pdf', [

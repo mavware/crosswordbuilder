@@ -191,7 +191,19 @@ class ListTemplates extends ListRecords
 
                 try {
                     $targetOverrides = $this->targetOverrides($data);
-                    $search = new TemplateSearchOptions(...$this->filledLevers($data, self::SEARCH_LEVERS));
+                    $searchLevers = $this->filledLevers($data, self::SEARCH_LEVERS);
+                    $defaultSearch = new TemplateSearchOptions;
+                    $search = new TemplateSearchOptions(
+                        iterationsPerCell: (int) ($searchLevers['iterationsPerCell'] ?? $defaultSearch->iterationsPerCell),
+                        startTemperature: (float) ($searchLevers['startTemperature'] ?? $defaultSearch->startTemperature),
+                        endTemperature: (float) ($searchLevers['endTemperature'] ?? $defaultSearch->endTemperature),
+                        attemptsPerTemplate: (int) ($searchLevers['attemptsPerTemplate'] ?? $defaultSearch->attemptsPerTemplate),
+                        maxSharedBlocks: (float) ($searchLevers['maxSharedBlocks'] ?? $defaultSearch->maxSharedBlocks),
+                        flipWeight: (float) ($searchLevers['flipWeight'] ?? $defaultSearch->flipWeight),
+                        paintWeight: (float) ($searchLevers['paintWeight'] ?? $defaultSearch->paintWeight),
+                        eraseWeight: (float) ($searchLevers['eraseWeight'] ?? $defaultSearch->eraseWeight),
+                        slideWeight: (float) ($searchLevers['slideWeight'] ?? $defaultSearch->slideWeight),
+                    );
 
                     if (max($size, $height) > GenerateTemplateDrafts::QUEUE_ABOVE_SIZE) {
                         // Check the settings now so mistakes surface here, not in the queue.
@@ -202,7 +214,7 @@ class ListTemplates extends ListRecords
                             app(TemplateSlotPlanner::class)->forThemeLengths($size, $height, $themeLengths);
                         }
 
-                        GenerateTemplateDrafts::dispatch(auth()->id(), $size, $style, $count, $seed, $themeLengths, $targetOverrides, $search, $seedWords, $height);
+                        GenerateTemplateDrafts::dispatch((int) auth()->id(), $size, $style, $count, $seed, $themeLengths, $targetOverrides, $search, $seedWords, $height);
 
                         Notification::make()
                             ->title('Generation queued')
@@ -492,10 +504,8 @@ class ListTemplates extends ListRecords
      */
     private function parseSeedEntries(string $raw): array
     {
-        return collect(preg_split('/[\r\n,]+/', $raw))
-            ->map(fn (string $s) => trim($s))
-            ->filter()
-            ->values()
-            ->all();
+        $parts = preg_split('/[\r\n,]+/', $raw) ?: [];
+
+        return array_values(array_filter(array_map('trim', $parts), fn (string $s): bool => $s !== ''));
     }
 }

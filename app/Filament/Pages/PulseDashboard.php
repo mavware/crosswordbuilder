@@ -84,10 +84,10 @@ class PulseDashboard extends Dashboard
     public static function renderAssets(): string
     {
         $css = strtr(
-            file_get_contents(base_path('vendor/laravel/pulse/dist/pulse.css')),
+            file_get_contents(base_path('vendor/laravel/pulse/dist/pulse.css')) ?: '',
             self::GRAY_TO_ZINC,
         );
-        $js = file_get_contents(base_path('vendor/laravel/pulse/dist/pulse.js'));
+        $js = file_get_contents(base_path('vendor/laravel/pulse/dist/pulse.js')) ?: '';
 
         return '<style>@scope (.fi-page-content) {'.$css.'}</style>'
             .'<script>'.$js.'</script>';

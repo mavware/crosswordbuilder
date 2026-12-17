@@ -60,11 +60,12 @@ class PruneAnonymousUsers extends Command
      */
     private function crosswordIdsSolvedBy(Collection $users): array
     {
-        return PuzzleAttempt::query()
+        return array_values(PuzzleAttempt::query()
             ->whereIn('user_id', $users->modelKeys())
             ->distinct()
             ->pluck('crossword_id')
-            ->all();
+            ->map(fn (mixed $id): int => (int) $id)
+            ->all());
     }
 
     /**

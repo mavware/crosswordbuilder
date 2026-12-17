@@ -1,289 +1,379 @@
 parameters:
 	ignoreErrors:
 		-
-			message: '#^Method App\\Enums\\WordplayType\:\:describeNotes\(\) has parameter \$notes with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
+			message: '#^Parameter \#1 \$words of method App\\Console\\Commands\\FindWordLadder\:\:buildWildcardBuckets\(\) expects list\<string\>, array\<string\> given\.$#'
+			identifier: argument.type
 			count: 1
-			path: app/Enums/WordplayType.php
+			path: app/Console/Commands/FindWordLadder.php
 
 		-
-			message: '#^Unable to resolve the template type TKey in call to function collect$#'
-			identifier: argument.templateType
+			message: '#^Parameter \#1 \$callback of function array_map expects \(callable\(string\|null\)\: mixed\)\|null, Closure\(string\)\: array\{word\: string, direction\: string\} given\.$#'
+			identifier: argument.type
 			count: 1
-			path: app/Enums/WordplayType.php
+			path: app/Console/Commands/GenerateTemplates.php
 
 		-
-			message: '#^Unable to resolve the template type TValue in call to function collect$#'
-			identifier: argument.templateType
+			message: '#^Parameter \$seedWords of method App\\Services\\ProceduralTemplateGenerator\:\:generate\(\) expects list\<array\{word\: string, direction\?\: string\}\>, array\<int, array\{word\: string, direction\: string\}\> given\.$#'
+			identifier: argument.type
 			count: 1
-			path: app/Enums/WordplayType.php
+			path: app/Console/Commands/GenerateTemplates.php
 
 		-
-			message: '#^Unable to resolve the template type TKey in call to function collect$#'
-			identifier: argument.templateType
+			message: '#^Method App\\Console\\Commands\\PruneAnonymousUsers\:\:crosswordIdsSolvedBy\(\) should return list\<int\> but returns array\<mixed\>\.$#'
+			identifier: return.type
 			count: 1
-			path: app/Filament/Pages/Prompt.php
+			path: app/Console/Commands/PruneAnonymousUsers.php
 
 		-
-			message: '#^Unable to resolve the template type TValue in call to function collect$#'
-			identifier: argument.templateType
-			count: 1
-			path: app/Filament/Pages/Prompt.php
+			message: '#^Parameter \#1 \$stream of function fclose expects resource, resource\|false given\.$#'
+			identifier: argument.type
+			count: 2
+			path: app/Console/Commands/SeedClues.php
 
 		-
-			message: '#^Method App\\Filament\\Resources\\AnonymousUsers\\AnonymousUserResource\:\:canDelete\(\) has parameter \$record with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: app/Filament/Resources/AnonymousUsers/AnonymousUserResource.php
+			message: '#^Parameter \#1 \$stream of function fgets expects resource, resource\|false given\.$#'
+			identifier: argument.type
+			count: 2
+			path: app/Console/Commands/SeedClues.php
 
 		-
-			message: '#^Method App\\Filament\\Resources\\AnonymousUsers\\AnonymousUserResource\:\:canEdit\(\) has parameter \$record with no type specified\.$#'
-			identifier: missingType.parameter
+			message: '#^Parameter \#2 \$to of function stream_copy_to_stream expects resource, resource\|false given\.$#'
+			identifier: argument.type
 			count: 1
-			path: app/Filament/Resources/AnonymousUsers/AnonymousUserResource.php
+			path: app/Console/Commands/SeedClues.php
 
 		-
-			message: '#^Method App\\Filament\\Resources\\StripeWebhookLogs\\StripeWebhookLogResource\:\:canDelete\(\) has parameter \$record with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: app/Filament/Resources/StripeWebhookLogs/StripeWebhookLogResource.php
+			message: '#^Access to an undefined property App\\Models\\User\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\User\>\:\:\$current_streak\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Console/Commands/SimulateActivity.php
 
 		-
-			message: '#^Method App\\Filament\\Resources\\StripeWebhookLogs\\StripeWebhookLogResource\:\:canEdit\(\) has parameter \$record with no type specified\.$#'
-			identifier: missingType.parameter
-			count: 1
-			path: app/Filament/Resources/StripeWebhookLogs/StripeWebhookLogResource.php
+			message: '#^Access to an undefined property App\\Models\\User\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\User\>\:\:\$last_solve_date\.$#'
+			identifier: property.notFound
+			count: 2
+			path: app/Console/Commands/SimulateActivity.php
 
 		-
-			message: '#^Function copyright\(\) has parameter \$name with no type specified\.$#'
-			identifier: missingType.parameter
+			message: '#^Access to an undefined property App\\Models\\User\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\User\>\:\:\$longest_streak\.$#'
+			identifier: property.notFound
 			count: 1
-			path: app/Helpers/helpers.php
+			path: app/Console/Commands/SimulateActivity.php
 
 		-
-			message: '#^Method App\\Listeners\\HandleStripeWebhook\:\:extractCustomerId\(\) has parameter \$object with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
+			message: '#^Call to an undefined method App\\Models\\User\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\User\>\:\:update\(\)\.$#'
+			identifier: method.notFound
 			count: 1
-			path: app/Listeners/HandleStripeWebhook.php
+			path: app/Console/Commands/SimulateActivity.php
 
 		-
-			message: '#^Method App\\Listeners\\HandleStripeWebhook\:\:extractPriceId\(\) has parameter \$subscriptionData with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
+			message: '#^Parameter \#1 \$json of function json_decode expects string, string\|false given\.$#'
+			identifier: argument.type
 			count: 1
-			path: app/Listeners/HandleStripeWebhook.php
+			path: app/Console/Commands/SimulateActivity.php
 
 		-
-			message: '#^Method App\\Listeners\\HandleStripeWebhook\:\:handleChargeDisputeCreated\(\) has parameter \$object with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
+			message: '#^Parameter \#1 \$str of function strtr expects string, string\|false given\.$#'
+			identifier: argument.type
 			count: 1
-			path: app/Listeners/HandleStripeWebhook.php
+			path: app/Filament/Pages/PulseDashboard.php
 
 		-
-			message: '#^Method App\\Listeners\\HandleStripeWebhook\:\:handleChargeRefunded\(\) has parameter \$object with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
+			message: '#^Parameter \#1 \$sql of method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:orderByRaw\(\) expects literal\-string, non\-falsy\-string given\.$#'
+			identifier: argument.type
 			count: 1
-			path: app/Listeners/HandleStripeWebhook.php
+			path: app/Filament/Resources/ClueEntries/Tables/ClueEntriesTable.php
 
 		-
-			message: '#^Method App\\Listeners\\HandleStripeWebhook\:\:handleInvoicePaymentFailed\(\) has parameter \$object with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
+			message: '#^Method App\\Filament\\Resources\\Templates\\Pages\\CreateTemplate\:\:shortRuns\(\) should return list\<array\{direction\: ''across''\|''down'', row\: int, col\: int, length\: int\}\> but returns list\<array\{direction\: literal\-string&non\-falsy\-string, row\: int\<0, max\>, col\: int\<0, max\>, length\: int\}\>\.$#'
+			identifier: return.type
 			count: 1
-			path: app/Listeners/HandleStripeWebhook.php
+			path: app/Filament/Resources/Templates/Pages/CreateTemplate.php
 
 		-
-			message: '#^Method App\\Listeners\\HandleStripeWebhook\:\:handleInvoicePaymentSucceeded\(\) has parameter \$object with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
+			message: '#^Method App\\Filament\\Resources\\Templates\\Pages\\EditTemplate\:\:shortRuns\(\) should return list\<array\{direction\: ''across''\|''down'', row\: int, col\: int, length\: int\}\> but returns list\<array\{direction\: literal\-string&non\-falsy\-string, row\: int\<0, max\>, col\: int\<0, max\>, length\: int\}\>\.$#'
+			identifier: return.type
 			count: 1
-			path: app/Listeners/HandleStripeWebhook.php
+			path: app/Filament/Resources/Templates/Pages/EditTemplate.php
 
 		-
-			message: '#^Method App\\Listeners\\HandleStripeWebhook\:\:handleSubscriptionCreated\(\) has parameter \$object with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
+			message: '#^Method App\\Filament\\Resources\\Templates\\Pages\\ListTemplates\:\:parseSeedEntries\(\) should return list\<string\> but returns array\<int, non\-falsy\-string\>\.$#'
+			identifier: return.type
 			count: 1
-			path: app/Listeners/HandleStripeWebhook.php
+			path: app/Filament/Resources/Templates/Pages/ListTemplates.php
 
 		-
-			message: '#^Method App\\Listeners\\HandleStripeWebhook\:\:handleSubscriptionUpdated\(\) has parameter \$object with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
+			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<int\<0, max\>,string\|false\>\:\:map\(\) expects callable\(string\|false, int\<0, max\>\)\: string, Closure\(string\)\: string given\.$#'
+			identifier: argument.type
 			count: 1
-			path: app/Listeners/HandleStripeWebhook.php
+			path: app/Filament/Resources/Templates/Pages/ListTemplates.php
 
 		-
-			message: '#^Method App\\Listeners\\HandleStripeWebhook\:\:handleSubscriptionUpdated\(\) has parameter \$previous with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
+			message: '#^Parameter \#1 \$iterationsPerCell of class App\\Support\\TemplateSearchOptions constructor expects int, float\|int given\.$#'
+			identifier: argument.type
 			count: 1
-			path: app/Listeners/HandleStripeWebhook.php
+			path: app/Filament/Resources/Templates/Pages/ListTemplates.php
 
 		-
-			message: '#^Method App\\Livewire\\Actions\\Logout\:\:__invoke\(\) has no return type specified\.$#'
-			identifier: missingType.return
+			message: '#^Parameter \#1 \$requestedById of job class App\\Jobs\\GenerateTemplateDrafts constructor expects int in App\\Jobs\\GenerateTemplateDrafts\:\:dispatch\(\), int\|string\|null given\.$#'
+			identifier: argument.type
 			count: 1
-			path: app/Livewire/Actions/Logout.php
+			path: app/Filament/Resources/Templates/Pages/ListTemplates.php
 
 		-
-			message: '#^Method App\\Models\\Achievement\:\:user\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
-			identifier: missingType.generics
+			message: '#^Parameter \#1 \$value of function collect expects Illuminate\\Contracts\\Support\\Arrayable\<int\<0, max\>, string\>\|iterable\<int\<0, max\>, string\>\|null, list\<string\>\|false given\.$#'
+			identifier: argument.type
 			count: 1
-			path: app/Models/Achievement.php
+			path: app/Filament/Resources/Templates/Pages/ListTemplates.php
 
 		-
-			message: '#^Method App\\Models\\ClueEntry\:\:crossword\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
-			identifier: missingType.generics
+			message: '#^Parameter \#1 \$sql of method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:orderByRaw\(\) expects literal\-string, non\-falsy\-string given\.$#'
+			identifier: argument.type
 			count: 1
-			path: app/Models/ClueEntry.php
+			path: app/Filament/Resources/Words/RelationManagers/ClueEntriesRelationManager.php
 
 		-
-			message: '#^Method App\\Models\\ClueEntry\:\:reviewer\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
-			identifier: missingType.generics
+			message: '#^Method App\\Http\\Middleware\\RedirectIfAuthenticated\:\:handle\(\) should return Symfony\\Component\\HttpFoundation\\Response but returns Illuminate\\Http\\RedirectResponse\|Illuminate\\Routing\\Redirector\.$#'
+			identifier: return.type
 			count: 1
-			path: app/Models/ClueEntry.php
+			path: app/Http/Middleware/RedirectIfAuthenticated.php
 
 		-
-			message: '#^Method App\\Models\\ClueEntry\:\:scopeApproved\(\) has parameter \$query with generic class Illuminate\\Database\\Eloquent\\Builder but does not specify its types\: TModel$#'
-			identifier: missingType.generics
-			count: 1
-			path: app/Models/ClueEntry.php
-
-		-
-			message: '#^Method App\\Models\\ClueEntry\:\:scopeApproved\(\) return type with generic class Illuminate\\Database\\Eloquent\\Builder does not specify its types\: TModel$#'
-			identifier: missingType.generics
+			message: '#^Method App\\Models\\ClueEntry\:\:encodedQualityIssues\(\) should return string\|null but returns string\|false\|null\.$#'
+			identifier: return.type
 			count: 1
 			path: app/Models/ClueEntry.php
 
 		-
-			message: '#^Method App\\Models\\ClueEntry\:\:scopePending\(\) has parameter \$query with generic class Illuminate\\Database\\Eloquent\\Builder but does not specify its types\: TModel$#'
-			identifier: missingType.generics
-			count: 1
-			path: app/Models/ClueEntry.php
-
-		-
-			message: '#^Method App\\Models\\ClueEntry\:\:scopePending\(\) return type with generic class Illuminate\\Database\\Eloquent\\Builder does not specify its types\: TModel$#'
-			identifier: missingType.generics
-			count: 1
-			path: app/Models/ClueEntry.php
-
-		-
-			message: '#^Method App\\Models\\ClueEntry\:\:user\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
-			identifier: missingType.generics
-			count: 1
-			path: app/Models/ClueEntry.php
-
-		-
-			message: '#^PHPDoc tag @method for method App\\Models\\ClueEntry\:\:approved\(\) return type contains generic class Illuminate\\Database\\Eloquent\\Builder but does not specify its types\: TModel$#'
-			identifier: missingType.generics
-			count: 1
-			path: app/Models/ClueEntry.php
-
-		-
-			message: '#^PHPDoc tag @method for method App\\Models\\ClueEntry\:\:pending\(\) return type contains generic class Illuminate\\Database\\Eloquent\\Builder but does not specify its types\: TModel$#'
-			identifier: missingType.generics
-			count: 1
-			path: app/Models/ClueEntry.php
-
-		-
-			message: '#^Method App\\Models\\ClueReport\:\:clueEntry\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
-			identifier: missingType.generics
-			count: 1
-			path: app/Models/ClueReport.php
-
-		-
-			message: '#^Method App\\Models\\ClueReport\:\:user\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
-			identifier: missingType.generics
-			count: 1
-			path: app/Models/ClueReport.php
-
-		-
-			message: '#^Method App\\Models\\Crossword\:\:scopeSafeFor\(\) return type with generic class Illuminate\\Database\\Eloquent\\Builder does not specify its types\: TModel$#'
-			identifier: missingType.generics
+			message: '#^Cannot access offset int\<0, max\> on non\-empty\-string\|false\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
 			count: 1
 			path: app/Models/Crossword.php
 
 		-
-			message: '#^Method App\\Models\\HelpArticle\:\:scopePublished\(\) has parameter \$query with generic class Illuminate\\Database\\Eloquent\\Builder but does not specify its types\: TModel$#'
-			identifier: missingType.generics
+			message: '#^Parameter \#1 \$num of function round expects float\|int, float\|int\|string given\.$#'
+			identifier: argument.type
 			count: 1
-			path: app/Models/HelpArticle.php
+			path: app/Models/Crossword.php
 
 		-
-			message: '#^Method App\\Models\\HelpArticle\:\:scopePublished\(\) return type with generic class Illuminate\\Database\\Eloquent\\Builder does not specify its types\: TModel$#'
-			identifier: missingType.generics
+			message: '#^Parameter \#1 \$string of function strlen expects string, string\|false given\.$#'
+			identifier: argument.type
 			count: 1
-			path: app/Models/HelpArticle.php
+			path: app/Models/Crossword.php
 
 		-
-			message: '#^Method App\\Models\\PuzzleAttempt\:\:crossword\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
-			identifier: missingType.generics
+			message: '#^Method App\\Models\\DailyPuzzle\:\:autoSelect\(\) should return App\\Models\\Crossword\|null but returns App\\Models\\Crossword\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\Crossword\>\|null\.$#'
+			identifier: return.type
 			count: 1
-			path: app/Models/PuzzleAttempt.php
+			path: app/Models/DailyPuzzle.php
 
 		-
-			message: '#^Method App\\Models\\PuzzleAttempt\:\:user\(\) return type with generic class Illuminate\\Database\\Eloquent\\Relations\\BelongsTo does not specify its types\: TRelatedModel, TDeclaringModel$#'
-			identifier: missingType.generics
+			message: '#^Method App\\Models\\DailyPuzzle\:\:today\(\) should return App\\Models\\DailyPuzzle\|null but returns Illuminate\\Database\\Eloquent\\Collection\<int, static\(App\\Models\\DailyPuzzle\)\>\|static\(App\\Models\\DailyPuzzle\)\|null\.$#'
+			identifier: return.type
 			count: 1
-			path: app/Models/PuzzleAttempt.php
+			path: app/Models/DailyPuzzle.php
 
 		-
-			message: '#^Class App\\Models\\Word uses generic trait Illuminate\\Database\\Eloquent\\Factories\\HasFactory but does not specify its types\: TFactory$#'
-			identifier: missingType.generics
+			message: '#^Method App\\Services\\AiGridFiller\:\:fill\(\) should return array\{success\: bool, fills\: list\<array\{direction\: string, number\: int, word\: string\}\>, message\: string\} but returns array\{success\: false, fills\: array\<int, never\>, message\: string\}\.$#'
+			identifier: return.type
 			count: 1
-			path: app/Models/Word.php
+			path: app/Services/AiGridFiller.php
 
 		-
-			message: '#^Class App\\Models\\WordplayEntry has PHPDoc tag @property for property \$notes with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
+			message: '#^Parameter \#1 \$value of static method Illuminate\\Database\\Connection\:\:raw\(\) expects float\|int\|literal\-string, non\-falsy\-string given\.$#'
+			identifier: argument.type
 			count: 1
-			path: app/Models/WordplayEntry.php
+			path: app/Services/ContestService.php
 
 		-
-			message: '#^Method App\\Notifications\\WelcomeEmail\:\:toArray\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
+			message: '#^Parameter \#1 \$string of function base64_encode expects string, string\|false given\.$#'
+			identifier: argument.type
 			count: 1
-			path: app/Notifications/WelcomeEmail.php
+			path: app/Services/PdfExporter.php
 
 		-
-			message: '#^Method App\\Notifications\\WelcomeEmail\:\:via\(\) return type has no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
+			message: '#^Parameter \#7 \$cluesAcross of method App\\Services\\PdfWrapLayout\:\:plan\(\) expects list\<array\{number\: int\|string, clue\?\: string\|null\}\>, array\<mixed\> given\.$#'
+			identifier: argument.type
 			count: 1
-			path: app/Notifications/WelcomeEmail.php
+			path: app/Services/PdfExporter.php
 
 		-
-			message: '#^Method App\\Services\\ClueHarvester\:\:extractWord\(\) has parameter \$slot with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
+			message: '#^Parameter \#8 \$cluesDown of method App\\Services\\PdfWrapLayout\:\:plan\(\) expects list\<array\{number\: int\|string, clue\?\: string\|null\}\>, array\<mixed\> given\.$#'
+			identifier: argument.type
 			count: 1
-			path: app/Services/ClueHarvester.php
+			path: app/Services/PdfExporter.php
 
 		-
-			message: '#^Method App\\Services\\ClueHarvester\:\:extractWord\(\) has parameter \$solution with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
+			message: '#^Method App\\Services\\PdfWrapLayout\:\:distribute\(\) should return list\<list\<array\{left\: float, top\: float, width\: float, items\: list\<array\{type\: string, lines\: list\<string\>, number\?\: string, marginTop\?\: float\}\>\}\>\> but returns non\-empty\-list\<list\<array\{left\: float, top\: float, width\: float, items\: list\<array\<string, mixed\>\>\}\>\>\.$#'
+			identifier: return.type
 			count: 1
-			path: app/Services/ClueHarvester.php
+			path: app/Services/PdfWrapLayout.php
 
 		-
-			message: '#^Method App\\Services\\GridFiller\:\:backtrack\(\) has parameter \$grid with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
+			message: '#^Method App\\Services\\PdfWrapLayout\:\:plan\(\) should return array\{pageWidth\: float, cellSize\: float, gridWidth\: float, fontSize\: float, lineHeight\: float, clueSpacing\: float, headingFontSize\: float, headingSpacing\: float, \.\.\.\} but returns array\{pageWidth\: float, cellSize\: float, gridWidth\: float, fontSize\: float, lineHeight\: float, clueSpacing\: float, headingFontSize\: float, headingSpacing\: float, \.\.\.\}\.$#'
+			identifier: return.type
 			count: 1
-			path: app/Services/GridFiller.php
+			path: app/Services/PdfWrapLayout.php
 
 		-
-			message: '#^Method App\\Services\\GridFiller\:\:backtrack\(\) has parameter \$solution with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
+			message: '#^Method App\\Services\\TemplateGeneratorService\:\:generate\(\) should return list\<App\\Support\\GenerationCandidate\> but returns array\<App\\Support\\GenerationCandidate\>\.$#'
+			identifier: return.type
 			count: 1
-			path: app/Services/GridFiller.php
+			path: app/Services/TemplateGeneratorService.php
 
 		-
-			message: '#^Method App\\Services\\GridFiller\:\:backtrack\(\) has parameter \$styles with no value type specified in iterable type array\.$#'
-			identifier: missingType.iterableValue
+			message: '#^Method App\\Services\\TemplateGeneratorService\:\:selectContrasts\(\) should return list\<App\\Models\\Template\> but returns array\<int, App\\Models\\Template\>\.$#'
+			identifier: return.type
 			count: 1
-			path: app/Services/GridFiller.php
+			path: app/Services/TemplateGeneratorService.php
 
 		-
-			message: '#^Unable to resolve the template type TKey in call to function collect$#'
-			identifier: argument.templateType
+			message: '#^Method App\\Services\\TemplateGeneratorService\:\:selectExamples\(\) should return list\<App\\Models\\Template\> but returns array\<int, mixed\>\.$#'
+			identifier: return.type
 			count: 1
-			path: app/Services/WiktionaryClueWriter.php
+			path: app/Services/TemplateGeneratorService.php
 
 		-
-			message: '#^Unable to resolve the template type TValue in call to function collect$#'
-			identifier: argument.templateType
+			message: '#^Offset ''length'' might not exist on array\{length\: int\<0, max\>, word\: string, twin\: string\|null\}\|array\{twin\: string\}\.$#'
+			identifier: offsetAccess.notFound
+			count: 2
+			path: app/Services/TemplateSlotPlanner.php
+
+		-
+			message: '#^Offset ''word'' might not exist on array\{length\: int\<0, max\>, word\: string, twin\: string\}\|array\{twin\: string\}\.$#'
+			identifier: offsetAccess.notFound
 			count: 1
-			path: app/Services/WiktionaryClueWriter.php
+			path: app/Services/TemplateSlotPlanner.php
+
+		-
+			message: '#^Parameter \#4 \$acrossWords of method App\\Services\\TemplateStatsService\:\:isFullyChecked\(\) expects list\<array\{number\: int, row\: int, col\: int, length\: int\}\>, array\<int, array\{number\: int, row\: int, col\: int, length\: int\}\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Services/TemplateStatsService.php
+
+		-
+			message: '#^Parameter \#5 \$downWords of method App\\Services\\TemplateStatsService\:\:isFullyChecked\(\) expects list\<array\{number\: int, row\: int, col\: int, length\: int\}\>, array\<int, array\{number\: int, row\: int, col\: int, length\: int\}\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Services/TemplateStatsService.php
+
+		-
+			message: '#^Method App\\Services\\ThemeWordPlacer\:\:place\(\) should return array\{template\: App\\Models\\Template, grid\: array\<int, array\<int, mixed\>\>, styles\: array\<string, array\{bars\?\: list\<string\>\}\>\|null, solution\: array\<int, array\<int, string\|null\>\>, across\: array\<int, array\{number\: int, row\: int, col\: int, length\: int\}\>, down\: array\<int, array\{number\: int, row\: int, col\: int, length\: int\}\>, placements\: list\<array\{word\: string, direction\: string, number\: int, row\: int, col\: int, length\: int\}\>\}\|null but returns array\<string, mixed\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Services/ThemeWordPlacer.php
+
+		-
+			message: '#^Method App\\Services\\ThemeWordPlacer\:\:tryPlace\(\) should return list\<string\|null\>\|null but returns array\<int\<0, max\>, string\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Services/ThemeWordPlacer.php
+
+		-
+			message: '#^Parameter \#1 \$value of function count expects array\|Countable, list\<string\>\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Services/WiktionaryWordImporter.php
+
+		-
+			message: '#^Method App\\Services\\WordExporter\:\:lengths\(\) should return list\<int\> but returns array\<int, int\<1, max\>\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Services/WordExporter.php
+
+		-
+			message: '#^Method App\\Services\\WordListImporter\:\:answersFromPublications\(\) should return list\<string\> but returns array\<mixed\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Services/WordListImporter.php
+
+		-
+			message: '#^Method App\\Services\\WordListImporter\:\:answersFromUserPuzzles\(\) should return list\<string\> but returns array\<mixed\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Services/WordListImporter.php
+
+		-
+			message: '#^Parameter \#1 \$stream of function fclose expects resource, resource\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Services/WordListImporter.php
+
+		-
+			message: '#^Parameter \#1 \$stream of function fgets expects resource, resource\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Services/WordListImporter.php
+
+		-
+			message: '#^Method App\\Services\\Wordplay\\CharadePairsFinder\:\:loadDictionary\(\) should return list\<string\> but returns array\<string\>\.$#'
+			identifier: return.type
+			count: 1
+			path: app/Services/Wordplay/CharadePairsFinder.php
+
+		-
+			message: '#^Cannot access offset 0 on array\|false\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 2
+			path: app/Support/OgImageGenerator.php
+
+		-
+			message: '#^Cannot access offset 2 on array\|false\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 2
+			path: app/Support/OgImageGenerator.php
+
+		-
+			message: '#^Parameter \#2 \$red of function imagecolorallocate expects int\<0, 255\>, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Support/OgImageGenerator.php
+
+		-
+			message: '#^Parameter \#3 \$green of function imagecolorallocate expects int\<0, 255\>, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Support/OgImageGenerator.php
+
+		-
+			message: '#^Parameter \#4 \$blue of function imagecolorallocate expects int\<0, 255\>, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Support/OgImageGenerator.php
+
+		-
+			message: '#^Cannot access offset 0 on array\|false\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 2
+			path: app/Support/SiteOgImageGenerator.php
+
+		-
+			message: '#^Cannot access offset 2 on array\|false\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 2
+			path: app/Support/SiteOgImageGenerator.php
+
+		-
+			message: '#^Parameter \#2 \$red of function imagecolorallocate expects int\<0, 255\>, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Support/SiteOgImageGenerator.php
+
+		-
+			message: '#^Parameter \#3 \$green of function imagecolorallocate expects int\<0, 255\>, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Support/SiteOgImageGenerator.php
+
+		-
+			message: '#^Parameter \#4 \$blue of function imagecolorallocate expects int\<0, 255\>, int given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Support/SiteOgImageGenerator.php
+
+		-
+			message: '#^Parameter \#1 \.\.\.\$arg1 of function min expects non\-empty\-array, array\<mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Support/TemplateTargets.php

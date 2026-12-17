@@ -176,7 +176,7 @@ class ClueEntry extends Model
     {
         $issues = app(ClueQualityChecker::class)->check($clue, $answer);
 
-        return $issues === [] ? null : json_encode($issues);
+        return $issues === [] ? null : (json_encode($issues) ?: null);
     }
 
     public function qualityIssuesSummary(): string

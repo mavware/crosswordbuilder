@@ -223,8 +223,8 @@ class PdfWrapLayout
      * smallest grid cannot share its page with all the clues, the grid takes
      * `$overflowCellSize` and the clues continue on further pages.
      *
-     * @param  Closure(float $cellSize, float $fontSize): list<list<array<string, mixed>>>  $attempt  Pages of filled regions for one combination.
-     * @return array{float, float, list<list<array<string, mixed>>>}
+     * @param  Closure(float $cellSize, float $fontSize): list<list<array{left: float, top: float, width: float, items: list<array{type: string, lines: list<string>, number?: string, marginTop?: float}>}>>  $attempt  Pages of filled regions for one combination.
+     * @return array{float, float, list<list<array{left: float, top: float, width: float, items: list<array{type: string, lines: list<string>, number?: string, marginTop?: float}>}>>}
      */
     private function fit(float $largestCellSize, float $overflowCellSize, Closure $attempt): array
     {
@@ -350,6 +350,7 @@ class PdfWrapLayout
         $regions = $gridPageRegions;
         $regionIndex = 0;
         $used = 0.0;
+        /** @var list<list<array{type: string, lines: list<string>, number?: string, marginTop?: float}>> $placed */
         $placed = array_fill(0, count($regions), []);
 
         foreach ($items as $index => $item) {
@@ -373,6 +374,7 @@ class PdfWrapLayout
                     $pages[] = $this->placedRegions($regions, $placed);
                     $regions = $fullPageRegions;
                     $regionIndex = 0;
+                    /** @var list<list<array{type: string, lines: list<string>, number?: string, marginTop?: float}>> $placed */
                     $placed = array_fill(0, count($regions), []);
                 }
             }
@@ -389,8 +391,8 @@ class PdfWrapLayout
 
     /**
      * @param  list<array{left: float, top: float, width: float, height: float}>  $regions
-     * @param  list<list<array<string, mixed>>>  $placed
-     * @return list<array{left: float, top: float, width: float, items: list<array<string, mixed>>}>
+     * @param  list<list<array{type: string, lines: list<string>, number?: string, marginTop?: float}>>  $placed
+     * @return list<array{left: float, top: float, width: float, items: list<array{type: string, lines: list<string>, number?: string, marginTop?: float}>}>
      */
     private function placedRegions(array $regions, array $placed): array
     {

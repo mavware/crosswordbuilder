@@ -103,7 +103,8 @@ class SimulateActivity extends Command
             return;
         }
 
-        $puzzles = json_decode(file_get_contents($puzzleSource), true);
+        $raw = file_get_contents($puzzleSource);
+        $puzzles = $raw !== false ? json_decode($raw, true) : null;
 
         if (empty($puzzles)) {
             return;
@@ -217,19 +218,22 @@ class SimulateActivity extends Command
             ]);
 
             if ($isCompleted) {
-                $user = User::find($userId);
-                $today = $now->toDateString();
-                $yesterday = $now->copy()->subDay()->toDateString();
+                $user = User::find((int) $userId);
 
-                $newStreak = $user->last_solve_date === $yesterday
-                    ? $user->current_streak + 1
-                    : ($user->last_solve_date === $today ? $user->current_streak : 1);
+                if ($user !== null) {
+                    $today = $now->toDateString();
+                    $yesterday = $now->copy()->subDay()->toDateString();
 
-                $user->update([
-                    'current_streak' => $newStreak,
-                    'longest_streak' => max($user->longest_streak, $newStreak),
-                    'last_solve_date' => $today,
-                ]);
+                    $newStreak = $user->last_solve_date === $yesterday
+                        ? $user->current_streak + 1
+                        : ($user->last_solve_date === $today ? $user->current_streak : 1);
+
+                    $user->update([
+                        'current_streak' => $newStreak,
+                        'longest_streak' => max($user->longest_streak, $newStreak),
+                        'last_solve_date' => $today,
+                    ]);
+                }
             }
 
             $created++;

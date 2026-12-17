@@ -52,11 +52,11 @@ class GenerateTemplates extends Command
             array_filter(explode(',', (string) $this->option('theme-lengths')), fn (string $length): bool => $length !== ''),
         ));
 
-        $seedWords = array_map(function (string $option): array {
-            [$word, $direction] = array_pad(explode(':', $option, 2), 2, 'across');
+        $seedWords = array_values(array_map(function (?string $option): array {
+            [$word, $direction] = array_pad(explode(':', (string) $option, 2), 2, 'across');
 
             return ['word' => $word, 'direction' => $direction];
-        }, (array) $this->option('word'));
+        }, (array) $this->option('word')));
 
         try {
             $candidates = $generator->generate($width, $style, max(1, (int) $this->option('count')), $seed, $themeLengths, seedWords: $seedWords, height: $height);

@@ -63,10 +63,10 @@ class TemplateGeneratorService
             throw new \RuntimeException('Generation succeeded but no candidates were returned.');
         }
 
-        return array_map(
+        return array_values(array_map(
             fn (array $raw) => $this->buildCandidate($raw, $spec),
             array_slice($payload['candidates'], 0, $spec->candidateCount),
-        );
+        ));
     }
 
     /**
@@ -98,7 +98,7 @@ class TemplateGeneratorService
             return ['template' => $t, 'score' => $overlap];
         });
 
-        return $scored->sortByDesc('score')->take(self::MAX_EXAMPLES)->pluck('template')->values()->all();
+        return array_values($scored->sortByDesc('score')->take(self::MAX_EXAMPLES)->map(fn (array $item): Template => $item['template'])->all());
     }
 
     /**
@@ -110,7 +110,7 @@ class TemplateGeneratorService
         $usedIds = collect($examples)->pluck('id')->all();
         $tagValues = collect($spec->styleTags)->map(fn (TemplateStyle $t) => $t->value)->all();
 
-        return Template::with(['annotation', 'templateTags'])
+        return array_values(Template::with(['annotation', 'templateTags'])
             ->where('width', $spec->width)
             ->where('height', $spec->height)
             ->whereHas('annotation')
@@ -122,8 +122,7 @@ class TemplateGeneratorService
                 return count(array_intersect($tagValues, $tTags)) === 0;
             })
             ->take(self::MAX_CONTRASTS)
-            ->values()
-            ->all();
+            ->all());
     }
 
     private function buildSystemPrompt(): string

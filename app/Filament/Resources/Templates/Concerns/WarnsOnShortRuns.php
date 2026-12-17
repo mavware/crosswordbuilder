@@ -48,6 +48,7 @@ trait WarnsOnShortRuns
             return [];
         }
 
+        /** @var list<array{direction: 'across'|'down', row: int, col: int, length: int}> $runs */
         $runs = [];
 
         for ($r = 0; $r < $height; $r++) {

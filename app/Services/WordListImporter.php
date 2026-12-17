@@ -71,6 +71,11 @@ class WordListImporter
     private function importList(string $path): array
     {
         $handle = fopen($path, 'r');
+
+        if ($handle === false) {
+            throw new InvalidArgumentException("Word list file could not be opened: {$path}");
+        }
+
         $now = now();
         $batch = [];
         $entries = 0;
@@ -158,7 +163,12 @@ class WordListImporter
      */
     private function answersFromPublications(): array
     {
-        return ClueEntry::query()->whereNotNull('source')->distinct()->pluck('answer')->all();
+        return array_values(ClueEntry::query()
+            ->whereNotNull('source')
+            ->distinct()
+            ->pluck('answer')
+            ->map(fn (mixed $answer): string => (string) $answer)
+            ->all());
     }
 
     /**
@@ -168,6 +178,11 @@ class WordListImporter
      */
     private function answersFromUserPuzzles(): array
     {
-        return ClueEntry::query()->whereNotNull('crossword_id')->distinct()->pluck('answer')->all();
+        return array_values(ClueEntry::query()
+            ->whereNotNull('crossword_id')
+            ->distinct()
+            ->pluck('answer')
+            ->map(fn (mixed $answer): string => (string) $answer)
+            ->all());
     }
 }

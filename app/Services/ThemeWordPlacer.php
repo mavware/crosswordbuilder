@@ -77,7 +77,15 @@ class ThemeWordPlacer
      * Attempt to place every word into a single template's slots.
      *
      * @param  list<string>  $words
-     * @return array<string, mixed>|null
+     * @return array{
+     *     template: Template,
+     *     grid: array<int, array<int, mixed>>,
+     *     styles: array<string, array{bars?: list<string>}>|null,
+     *     solution: array<int, array<int, string|null>>,
+     *     across: array<int, array{number: int, row: int, col: int, length: int}>,
+     *     down: array<int, array{number: int, row: int, col: int, length: int}>,
+     *     placements: list<array{word: string, direction: string, number: int, row: int, col: int, length: int}>
+     * }|null
      */
     private function fitInto(Template $template, array $words): ?array
     {
@@ -192,7 +200,7 @@ class ThemeWordPlacer
                 return null;
             }
 
-            $previous[$i] = $existing;
+            $previous[] = $existing;
         }
 
         foreach ($cells as $i => [$r, $c]) {

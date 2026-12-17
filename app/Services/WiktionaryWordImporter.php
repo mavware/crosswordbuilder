@@ -106,7 +106,7 @@ class WiktionaryWordImporter
             return null;
         }
 
-        if (count(preg_split('/[ \\-]+/', $ascii)) > self::MAX_PHRASE_WORDS) {
+        if (count(preg_split('/[ \\-]+/', $ascii) ?: []) > self::MAX_PHRASE_WORDS) {
             return null;
         }
 

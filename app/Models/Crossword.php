@@ -476,7 +476,7 @@ class Crossword extends Model
         $this->updateQuietly([
             'cached_attempts_count' => $attemptsCount,
             'cached_completed_count' => $completedCount,
-            'cached_avg_solve_time' => $avgSolveTime !== null ? (int) round($avgSolveTime) : null,
+            'cached_avg_solve_time' => $avgSolveTime !== null ? (int) round((float) $avgSolveTime) : null,
         ]);
     }
 
@@ -561,7 +561,7 @@ class Crossword extends Model
      */
     public function obfuscateSolution(): string
     {
-        $json = json_encode($this->solution);
+        $json = json_encode($this->solution) ?: '[]';
         $key = 'crosswordbuilder_'.$this->id;
         $keyLength = strlen($key);
         $result = '';

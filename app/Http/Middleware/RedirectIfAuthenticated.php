@@ -6,6 +6,7 @@ use Closure;
 use Illuminate\Auth\Middleware\RedirectIfAuthenticated as BaseRedirectIfAuthenticated;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Redirect;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
@@ -29,7 +30,7 @@ class RedirectIfAuthenticated extends BaseRedirectIfAuthenticated
                 continue;
             }
 
-            return redirect($this->redirectTo($request));
+            return Redirect::to($this->redirectTo($request) ?? '/');
         }
 
         return $next($request);

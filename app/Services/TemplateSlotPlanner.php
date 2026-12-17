@@ -129,6 +129,7 @@ class TemplateSlotPlanner
         }
 
         // Words of equal length share a slot pair: one flush to each edge.
+        /** @var list<array{length: int, word: string, twin: ?string}> $pairs */
         $pairs = [];
         foreach ($words as $word) {
             $length = strlen($word);
@@ -137,11 +138,16 @@ class TemplateSlotPlanner
                 throw new InvalidArgumentException(self::cannotPlace($word, $direction, $width, $height, $lineLength));
             }
 
-            $open = array_search(true, array_map(fn (array $pair): bool => $pair['length'] === $length && $pair['twin'] === null, $pairs), true);
+            $paired = false;
+            foreach ($pairs as $index => $pair) {
+                if ($pair['length'] === $length && $pair['twin'] === null) {
+                    $pairs[$index]['twin'] = $word;
+                    $paired = true;
+                    break;
+                }
+            }
 
-            if ($open !== false) {
-                $pairs[$open]['twin'] = $word;
-            } else {
+            if (! $paired) {
                 $pairs[] = ['length' => $length, 'word' => $word, 'twin' => null];
             }
         }

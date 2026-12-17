@@ -31,11 +31,11 @@ class FindWordLadder extends Command
 
         $length = strlen($start);
 
-        $words = Word::query()
+        $words = array_values(Word::query()
             ->where('length', $length)
             ->pluck('word')
             ->map(fn (string $word): string => strtoupper($word))
-            ->all();
+            ->all());
         $wordSet = array_flip($words);
 
         foreach ([$start, $end] as $candidate) {

@@ -156,7 +156,7 @@ readonly class TemplateTargets
             $shares = array_replace($this->lengthShares, array_intersect_key($overrides['lengthShares'], $this->lengthShares));
             $total = array_sum($shares);
 
-            if ($total <= 0 || min($shares) < 0) {
+            if ($shares === [] || $total <= 0 || min($shares) < 0) {
                 throw new InvalidArgumentException('Entry-length shares cannot be negative and must not all be zero.');
             }
 

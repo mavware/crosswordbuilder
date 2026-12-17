@@ -24,7 +24,12 @@ trait DrawsOnImage
      */
     protected function color(GdImage $canvas, array $rgb): int
     {
-        $color = imagecolorallocate($canvas, $rgb[0], $rgb[1], $rgb[2]);
+        $color = imagecolorallocate(
+            $canvas,
+            max(0, min(255, $rgb[0])),
+            max(0, min(255, $rgb[1])),
+            max(0, min(255, $rgb[2])),
+        );
 
         return $color === false ? 0 : $color;
     }
@@ -46,7 +51,7 @@ trait DrawsOnImage
         foreach (mb_str_split($text) as $char) {
             imagettftext($canvas, $size, 0, $cursor, $y, $this->color($canvas, $rgb), $font, $char);
             $bbox = imagettfbbox($size, 0, $font, $char);
-            $cursor += ($bbox[2] - $bbox[0]) + $letterSpacing;
+            $cursor += ($bbox !== false ? $bbox[2] - $bbox[0] : 0) + $letterSpacing;
         }
     }
 
@@ -57,7 +62,7 @@ trait DrawsOnImage
     {
         $bbox = imagettfbbox($size, 0, $font, $text);
 
-        return $bbox[2] - $bbox[0];
+        return $bbox !== false ? $bbox[2] - $bbox[0] : 0;
     }
 
     /**

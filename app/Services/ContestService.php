@@ -86,10 +86,11 @@ class ContestService
             return;
         }
 
-        $cases = $entryIds->map(fn ($id, $i) => "WHEN {$id} THEN ".($i + 1))->implode(' ');
-
-        ContestEntry::whereIn('id', $entryIds)
-            ->update(['rank' => DB::raw("CASE id {$cases} END")]);
+        DB::transaction(function () use ($entryIds): void {
+            foreach ($entryIds->values() as $index => $entryId) {
+                ContestEntry::where('id', $entryId)->update(['rank' => $index + 1]);
+            }
+        });
     }
 
     /**
