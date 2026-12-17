@@ -28,8 +28,11 @@ class PuzzleAttemptController extends Controller
     {
         Gate::authorize('viewAny', PuzzleAttempt::class);
 
+        $user = $request->user();
+        abort_unless($user !== null, 401);
+
         $attempts = QueryBuilder::for(
-            $request->user()->puzzleAttempts()->with('crossword:id,width,height,grid')
+            $user->puzzleAttempts()->with('crossword:id,width,height,grid')
         )
             ->allowedFilters('is_completed')
             ->allowedSorts('updated_at', 'created_at')
@@ -41,7 +44,10 @@ class PuzzleAttemptController extends Controller
 
     public function show(Request $request, Crossword $crossword): PuzzleAttemptResource
     {
-        $attempt = $request->user()
+        $user = $request->user();
+        abort_unless($user !== null, 401);
+
+        $attempt = $user
             ->puzzleAttempts()
             ->with('crossword:id,width,height,grid')
             ->where('crossword_id', $crossword->id)
@@ -57,6 +63,7 @@ class PuzzleAttemptController extends Controller
         Gate::authorize('solve', $crossword);
 
         $user = $request->user();
+        abort_unless($user !== null, 401);
         $data = $request->validated();
 
         $existing = $user->puzzleAttempts()

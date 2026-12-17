@@ -14,7 +14,10 @@ class AchievementController extends Controller
 {
     public function index(Request $request): AnonymousResourceCollection
     {
-        $achievements = $request->user()
+        $user = $request->user();
+        abort_unless($user !== null, 401);
+
+        $achievements = $user
             ->achievements()
             ->orderByDesc('earned_at')
             ->get();

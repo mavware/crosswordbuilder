@@ -45,7 +45,10 @@ class DailyPuzzleController extends Controller
             ]);
         }
 
-        $attempt = $request->user()
+        $user = $request->user();
+        abort_unless($user !== null, 401);
+
+        $attempt = $user
             ->puzzleAttempts()
             ->where('crossword_id', $crossword->id)
             ->where('is_completed', true)

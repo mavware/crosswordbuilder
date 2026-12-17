@@ -241,7 +241,7 @@ class GridTemplateProvider
     /**
      * Check for 180-degree rotational symmetry.
      *
-     * @param  array<int, array<int, int|string>>  $grid
+     * @param  array<int, array<int, int|string|null>>  $grid
      */
     public static function hasRotationalSymmetry(array $grid, int $width, int $height): bool
     {

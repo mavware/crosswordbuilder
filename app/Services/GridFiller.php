@@ -56,7 +56,7 @@ class GridFiller
      * Fill empty slots in the grid using backtracking with constraint propagation.
      *
      * @param  array<int, array<int, mixed>>  $grid  Numbered grid
-     * @param  array<int, array<int, string>>  $solution  Current solution letters
+     * @param  array<int, array<int, string|null>>  $solution  Current solution letters
      * @param  array<string, array{bars?: list<string>}>  $styles
      * @param  int|null  $seed  When non-null, randomizes candidate order (weighted by score) and slot tie-breaks for this run. Different seeds produce different valid fills; null keeps the deterministic "highest score first" behavior.
      * @param  float  $minScore  Only words scoring at least this are used, including for words the fill completes through crossings. QUALITY_THRESHOLD keeps the fill to acceptable words; 0 allows the whole dictionary.
@@ -156,7 +156,7 @@ class GridFiller
      * Recursive backtracking solver.
      *
      * @param  list<array{direction: string, number: int, row: int, col: int, length: int, pattern: string}>  $slots
-     * @param  array<int, array<int, string>>  $solution
+     * @param  array<int, array<int, string|null>>  $solution
      * @param  array<int, array<int, mixed>>  $grid
      * @param  array<string, array{bars?: list<string>}>  $styles
      * @param  list<array{direction: string, number: int, word: string}>  $fills
@@ -201,7 +201,7 @@ class GridFiller
                 return false; // Dead end — no candidates for this slot
             }
             if ($this->randomizer !== null && count($candidates) > 1) {
-                $candidates = $this->orderByScore($candidates);
+                $candidates = $this->orderByScore($candidates, $this->randomizer);
             }
             $slot['candidates'] = $candidates;
             $withCandidates[] = $slot;
@@ -282,13 +282,13 @@ class GridFiller
      * @param  array<string, float>  $candidates  word → score
      * @return array<string, float>
      */
-    private function orderByScore(array $candidates): array
+    private function orderByScore(array $candidates, Randomizer $randomizer): array
     {
         $keys = [];
 
         foreach ($candidates as $word => $score) {
             $weight = exp($score / self::SCORE_TEMPERATURE);
-            $draw = $this->randomizer->nextFloat();
+            $draw = $randomizer->nextFloat();
 
             $keys[$word] = [
                 $score >= self::QUALITY_THRESHOLD ? 1 : 0,
@@ -304,7 +304,7 @@ class GridFiller
     /**
      * Place a word into the solution grid.
      *
-     * @param  array<int, array<int, string>>  $solution
+     * @param  array<int, array<int, string|null>>  $solution
      * @param  array{direction: string, row: int, col: int, length: int}  $slot
      */
     private function placeWord(array &$solution, array $slot, string $word): void
@@ -325,7 +325,7 @@ class GridFiller
      * crossings and must be validated like any other placement.
      *
      * @param  list<array{direction: string, number: int, row: int, col: int, length: int}>  $openSlots  Slots that still had blanks before this placement
-     * @param  array<int, array<int, string>>  $solution
+     * @param  array<int, array<int, string|null>>  $solution
      * @param  array{direction: string, number: int}  $placed
      * @return list<array{direction: string, number: int, word: string}>|false Words completed by crossing, or false when inconsistent
      */

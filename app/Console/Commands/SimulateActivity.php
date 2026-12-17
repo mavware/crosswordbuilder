@@ -524,10 +524,10 @@ class SimulateActivity extends Command
             return '';
         }
 
-        $name = preg_replace('/^[Bb]y\s+/', '', $name);
-        $name = preg_replace('/\s*[,\/]\s*(edited by|ed\.|Edited by|Ed\.).*$/i', '', $name);
-        $name = preg_replace('/\s*--.*$/', '', $name);
-        $name = preg_replace('/\s*\(.*\)/', '', $name);
+        $name = (string) preg_replace('/^[Bb]y\s+/', '', $name);
+        $name = (string) preg_replace('/\s*[,\/]\s*(edited by|ed\.|Edited by|Ed\.).*$/i', '', $name);
+        $name = (string) preg_replace('/\s*--.*$/', '', $name);
+        $name = (string) preg_replace('/\s*\(.*\)/', '', $name);
 
         if (str_contains($name, ' / ')) {
             $name = trim(explode(' / ', $name)[0]);
@@ -537,8 +537,8 @@ class SimulateActivity extends Command
             $name = trim(explode(' & ', $name)[0]);
         }
 
-        $name = preg_replace('/^[Bb]y\s+/', '', $name);
-        $name = preg_replace('/^\?\?\s*\/?\s*/', '', $name);
+        $name = (string) preg_replace('/^[Bb]y\s+/', '', $name);
+        $name = (string) preg_replace('/^\?\?\s*\/?\s*/', '', $name);
         $name = trim($name);
 
         if (mb_strlen($name) < 3 || ! preg_match('/[a-zA-Z]/', $name)) {

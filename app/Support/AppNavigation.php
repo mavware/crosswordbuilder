@@ -204,6 +204,6 @@ class AppNavigation
      */
     public function showsUpgradeCallout(?User $user): bool
     {
-        return $this->hasAccount($user) && ! $user->isPro();
+        return $user !== null && $this->hasAccount($user) && ! $user->isPro();
     }
 }

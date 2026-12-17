@@ -110,7 +110,7 @@ class WiktionaryWordImporter
             return null;
         }
 
-        $letters = preg_replace('/[^A-Za-z]/', '', $ascii);
+        $letters = preg_replace('/[^A-Za-z]/', '', $ascii) ?? '';
 
         if (strlen($letters) > 1 && $letters === strtoupper($letters)) {
             return null;

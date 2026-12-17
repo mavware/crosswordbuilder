@@ -541,7 +541,7 @@ class PdfWrapLayout
         $fonts = [];
 
         return function (string $text, string $fontStyle, float $fontSize) use ($metrics, &$fonts): float {
-            $fonts[$fontStyle] ??= $metrics->getFont('helvetica', $fontStyle);
+            $fonts[$fontStyle] ??= $metrics->getFont('helvetica', $fontStyle) ?? '';
 
             return $metrics->getTextWidth($text, $fonts[$fontStyle], $fontSize);
         };

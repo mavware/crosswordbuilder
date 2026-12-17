@@ -18,8 +18,11 @@ class ContestEntryController extends Controller
     {
         $this->authorize('register', $contest);
 
+        $user = $request->user();
+        abort_unless($user !== null, 401);
+
         $entry = $contest->entries()->create([
-            'user_id' => $request->user()->id,
+            'user_id' => $user->id,
             'registered_at' => now(),
         ]);
 
@@ -30,8 +33,11 @@ class ContestEntryController extends Controller
 
     public function show(Request $request, Contest $contest): ContestEntryResource
     {
+        $user = $request->user();
+        abort_unless($user !== null, 401);
+
         $entry = $contest->entries()
-            ->where('user_id', $request->user()->id)
+            ->where('user_id', $user->id)
             ->firstOrFail();
 
         return new ContestEntryResource($entry);
@@ -41,8 +47,11 @@ class ContestEntryController extends Controller
     {
         $this->authorize('submitMeta', $contest);
 
+        $user = $request->user();
+        abort_unless($user !== null, 401);
+
         $entry = $contest->entries()
-            ->where('user_id', $request->user()->id)
+            ->where('user_id', $user->id)
             ->firstOrFail();
 
         $entry->increment('meta_attempts_count');
@@ -56,8 +65,10 @@ class ContestEntryController extends Controller
             ]);
         }
 
+        $entry->refresh();
+
         $attemptsRemaining = $contest->max_meta_attempts > 0
-            ? max(0, $contest->max_meta_attempts - $entry->fresh()->meta_attempts_count)
+            ? max(0, $contest->max_meta_attempts - $entry->meta_attempts_count)
             : null;
 
         return response()->json([

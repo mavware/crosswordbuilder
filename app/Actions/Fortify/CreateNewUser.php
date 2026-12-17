@@ -48,7 +48,7 @@ class CreateNewUser implements CreatesNewUsers
 
             $anonManager->forgetCookie();
 
-            return $anon->fresh();
+            return $anon->fresh() ?? $anon;
         }
 
         return User::create([

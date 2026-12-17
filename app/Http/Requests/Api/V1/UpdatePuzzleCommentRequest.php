@@ -8,7 +8,9 @@ class UpdatePuzzleCommentRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user()->can('update', $this->route('comment'));
+        $user = $this->user();
+
+        return $user !== null && $user->can('update', $this->route('comment'));
     }
 
     /**

@@ -136,6 +136,7 @@ class Prompt extends Page
         $solution = $this->applyFills($solution, $result['fills'], $placement['across'], $placement['down']);
 
         $user = auth()->user();
+        abort_unless($user !== null, 403);
 
         $crossword = $user->crosswords()->create([
             'title' => null,

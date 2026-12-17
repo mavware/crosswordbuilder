@@ -17,23 +17,26 @@ class CrosswordLikeController extends Controller
 {
     public function store(Request $request, Crossword $crossword): JsonResponse
     {
-        $wasCreated = $request->user()->crosswordLikes()->firstOrCreate([
-            'user_id' => $request->user()->id,
+        $user = $request->user();
+        abort_unless($user !== null, 401);
+
+        $wasCreated = $user->crosswordLikes()->firstOrCreate([
+            'user_id' => $user->id,
             'crossword_id' => $crossword->id,
         ])->wasRecentlyCreated;
 
         if ($wasCreated) {
             $crosswordOwner = $crossword->user;
 
-            if ($crosswordOwner->id !== $request->user()->id) {
-                $crosswordOwner->notify(new CrosswordLiked($crossword, $request->user()));
+            if ($crosswordOwner->id !== $user->id) {
+                $crosswordOwner->notify(new CrosswordLiked($crossword, $user));
             }
 
             DispatchWebhooks::dispatch(WebhookEvent::PuzzleLiked, $crossword->user_id, [
                 'puzzle_id' => $crossword->id,
                 'puzzle_title' => $crossword->title,
-                'liker_id' => $request->user()->id,
-                'liker_name' => $request->user()->name,
+                'liker_id' => $user->id,
+                'liker_name' => $user->name,
             ]);
         }
 
@@ -42,7 +45,10 @@ class CrosswordLikeController extends Controller
 
     public function destroy(Request $request, Crossword $crossword): JsonResponse
     {
-        $request->user()->crosswordLikes()
+        $user = $request->user();
+        abort_unless($user !== null, 401);
+
+        $user->crosswordLikes()
             ->where('crossword_id', $crossword->id)
             ->delete();
 

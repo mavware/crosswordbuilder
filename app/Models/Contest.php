@@ -145,7 +145,7 @@ class Contest extends Model
      */
     public function checkMetaAnswer(string $answer): bool
     {
-        $normalize = fn (string $value): string => strtoupper(preg_replace('/[^A-Z]/i', '', $value));
+        $normalize = fn (string $value): string => strtoupper((string) preg_replace('/[^A-Z]/i', '', $value));
 
         return $normalize($answer) === $normalize($this->meta_answer);
     }

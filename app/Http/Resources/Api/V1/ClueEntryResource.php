@@ -30,7 +30,7 @@ class ClueEntryResource extends JsonApiResource
     {
         $relationships = [];
 
-        if ($this->relationLoaded('crossword')) {
+        if ($this->relationLoaded('crossword') && $this->crossword_id !== null) {
             $relationships['crossword'] = $this->relationshipReference('crosswords', $this->crossword_id);
         }
 

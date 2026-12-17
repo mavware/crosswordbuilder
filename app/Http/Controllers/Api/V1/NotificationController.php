@@ -15,7 +15,10 @@ class NotificationController extends Controller
 {
     public function index(Request $request): AnonymousResourceCollection
     {
-        $notifications = $request->user()
+        $user = $request->user();
+        abort_unless($user !== null, 401);
+
+        $notifications = $user
             ->notifications()
             ->paginate();
 
@@ -24,14 +27,20 @@ class NotificationController extends Controller
 
     public function unreadCount(Request $request): JsonResponse
     {
+        $user = $request->user();
+        abort_unless($user !== null, 401);
+
         return response()->json([
-            'count' => $request->user()->unreadNotifications()->count(),
+            'count' => $user->unreadNotifications()->count(),
         ]);
     }
 
     public function markAsRead(Request $request, string $notification): JsonResponse
     {
-        $dbNotification = $request->user()
+        $user = $request->user();
+        abort_unless($user !== null, 401);
+
+        $dbNotification = $user
             ->notifications()
             ->findOrFail($notification);
 
@@ -42,7 +51,10 @@ class NotificationController extends Controller
 
     public function markAllAsRead(Request $request): JsonResponse
     {
-        $request->user()->unreadNotifications->markAsRead();
+        $user = $request->user();
+        abort_unless($user !== null, 401);
+
+        $user->unreadNotifications->markAsRead();
 
         return response()->json(null, 204);
     }

@@ -20,14 +20,18 @@ class MeController extends Controller
 
     public function update(UpdateMeRequest $request): MeResource
     {
-        $request->user()->update($request->validated());
+        $user = $request->user();
+        abort_unless($user !== null, 401);
 
-        return new MeResource($request->user()->refresh());
+        $user->update($request->validated());
+
+        return new MeResource($user->refresh());
     }
 
     public function stats(Request $request): JsonResponse
     {
         $user = $request->user();
+        abort_unless($user !== null, 401);
 
         $completedAttempts = $user->puzzleAttempts()->where('is_completed', true);
 

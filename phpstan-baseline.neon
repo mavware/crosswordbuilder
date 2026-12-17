@@ -1,379 +1,289 @@
 parameters:
 	ignoreErrors:
 		-
-			message: '#^Parameter \#1 \$words of method App\\Console\\Commands\\FindWordLadder\:\:buildWildcardBuckets\(\) expects list\<string\>, array\<string\> given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Console/Commands/FindWordLadder.php
-
-		-
-			message: '#^Parameter \#1 \$callback of function array_map expects \(callable\(string\|null\)\: mixed\)\|null, Closure\(string\)\: array\{word\: string, direction\: string\} given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Console/Commands/GenerateTemplates.php
-
-		-
-			message: '#^Parameter \$seedWords of method App\\Services\\ProceduralTemplateGenerator\:\:generate\(\) expects list\<array\{word\: string, direction\?\: string\}\>, array\<int, array\{word\: string, direction\: string\}\> given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Console/Commands/GenerateTemplates.php
-
-		-
-			message: '#^Method App\\Console\\Commands\\PruneAnonymousUsers\:\:crosswordIdsSolvedBy\(\) should return list\<int\> but returns array\<mixed\>\.$#'
+			message: '#^Method App\\Actions\\Fortify\\CreateNewUser\:\:create\(\) should return App\\Models\\User but returns App\\Models\\User\|null\.$#'
 			identifier: return.type
 			count: 1
-			path: app/Console/Commands/PruneAnonymousUsers.php
+			path: app/Actions/Fortify/CreateNewUser.php
 
 		-
-			message: '#^Parameter \#1 \$stream of function fclose expects resource, resource\|false given\.$#'
+			message: '#^Parameter \#1 \$haystack of function str_contains expects string, string\|null given\.$#'
 			identifier: argument.type
-			count: 2
-			path: app/Console/Commands/SeedClues.php
-
-		-
-			message: '#^Parameter \#1 \$stream of function fgets expects resource, resource\|false given\.$#'
-			identifier: argument.type
-			count: 2
-			path: app/Console/Commands/SeedClues.php
-
-		-
-			message: '#^Parameter \#2 \$to of function stream_copy_to_stream expects resource, resource\|false given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Console/Commands/SeedClues.php
-
-		-
-			message: '#^Access to an undefined property App\\Models\\User\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\User\>\:\:\$current_streak\.$#'
-			identifier: property.notFound
 			count: 2
 			path: app/Console/Commands/SimulateActivity.php
 
 		-
-			message: '#^Access to an undefined property App\\Models\\User\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\User\>\:\:\$last_solve_date\.$#'
-			identifier: property.notFound
+			message: '#^Parameter \#1 \$string of function trim expects string, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: app/Console/Commands/SimulateActivity.php
+
+		-
+			message: '#^Parameter \#2 \$string of function explode expects string, string\|null given\.$#'
+			identifier: argument.type
 			count: 2
 			path: app/Console/Commands/SimulateActivity.php
 
 		-
-			message: '#^Access to an undefined property App\\Models\\User\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\User\>\:\:\$longest_streak\.$#'
-			identifier: property.notFound
-			count: 1
+			message: '#^Parameter \#3 \$subject of function preg_replace expects array\<float\|int\|string\>\|string, string\|null given\.$#'
+			identifier: argument.type
+			count: 5
 			path: app/Console/Commands/SimulateActivity.php
 
 		-
-			message: '#^Call to an undefined method App\\Models\\User\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\User\>\:\:update\(\)\.$#'
-			identifier: method.notFound
+			message: '#^Cannot access property \$name on App\\Models\\User\|null\.$#'
+			identifier: property.nonObject
 			count: 1
-			path: app/Console/Commands/SimulateActivity.php
+			path: app/Filament/Pages/Prompt.php
 
 		-
-			message: '#^Parameter \#1 \$json of function json_decode expects string, string\|false given\.$#'
+			message: '#^Cannot call method crosswords\(\) on App\\Models\\User\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Filament/Pages/Prompt.php
+
+		-
+			message: '#^Parameter \#2 \$solution of method App\\Services\\GridFiller\:\:fill\(\) expects array\<int, array\<int, string\>\>, array\<int, array\<int, string\|null\>\> given\.$#'
 			identifier: argument.type
 			count: 1
-			path: app/Console/Commands/SimulateActivity.php
+			path: app/Filament/Pages/Prompt.php
 
 		-
-			message: '#^Parameter \#1 \$str of function strtr expects string, string\|false given\.$#'
+			message: '#^Cannot call method achievements\(\) on App\\Models\\User\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Http/Controllers/Api/V1/AchievementController.php
+
+		-
+			message: '#^Cannot call method currentAccessToken\(\) on App\\Models\\User\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Http/Controllers/Api/V1/AuthController.php
+
+		-
+			message: '#^Cannot access property \$id on App\\Models\\User\|null\.$#'
+			identifier: property.nonObject
+			count: 3
+			path: app/Http/Controllers/Api/V1/ContestEntryController.php
+
+		-
+			message: '#^Cannot access property \$meta_attempts_count on App\\Models\\ContestEntry\|null\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Http/Controllers/Api/V1/ContestEntryController.php
+
+		-
+			message: '#^Cannot access property \$id on App\\Models\\User\|null\.$#'
+			identifier: property.nonObject
+			count: 3
+			path: app/Http/Controllers/Api/V1/CrosswordLikeController.php
+
+		-
+			message: '#^Cannot access property \$name on App\\Models\\User\|null\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Http/Controllers/Api/V1/CrosswordLikeController.php
+
+		-
+			message: '#^Cannot call method crosswordLikes\(\) on App\\Models\\User\|null\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: app/Http/Controllers/Api/V1/CrosswordLikeController.php
+
+		-
+			message: '#^Parameter \#2 \$liker of class App\\Notifications\\CrosswordLiked constructor expects App\\Models\\User, App\\Models\\User\|null given\.$#'
 			identifier: argument.type
 			count: 1
-			path: app/Filament/Pages/PulseDashboard.php
+			path: app/Http/Controllers/Api/V1/CrosswordLikeController.php
 
 		-
-			message: '#^Parameter \#1 \$sql of method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:orderByRaw\(\) expects literal\-string, non\-falsy\-string given\.$#'
+			message: '#^Cannot call method puzzleAttempts\(\) on App\\Models\\User\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Http/Controllers/Api/V1/DailyPuzzleController.php
+
+		-
+			message: '#^Cannot call method favoriteLists\(\) on App\\Models\\User\|null\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: app/Http/Controllers/Api/V1/FavoriteListController.php
+
+		-
+			message: '#^Cannot access property \$current_streak on App\\Models\\User\|null\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Http/Controllers/Api/V1/MeController.php
+
+		-
+			message: '#^Cannot access property \$id on App\\Models\\User\|null\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Http/Controllers/Api/V1/MeController.php
+
+		-
+			message: '#^Cannot access property \$longest_streak on App\\Models\\User\|null\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Http/Controllers/Api/V1/MeController.php
+
+		-
+			message: '#^Cannot call method crosswords\(\) on App\\Models\\User\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Http/Controllers/Api/V1/MeController.php
+
+		-
+			message: '#^Cannot call method puzzleAttempts\(\) on App\\Models\\User\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Http/Controllers/Api/V1/MeController.php
+
+		-
+			message: '#^Cannot call method refresh\(\) on App\\Models\\User\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Http/Controllers/Api/V1/MeController.php
+
+		-
+			message: '#^Cannot call method update\(\) on App\\Models\\User\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Http/Controllers/Api/V1/MeController.php
+
+		-
+			message: '#^Cannot access property \$unreadNotifications on App\\Models\\User\|null\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Http/Controllers/Api/V1/NotificationController.php
+
+		-
+			message: '#^Cannot call method notifications\(\) on App\\Models\\User\|null\.$#'
+			identifier: method.nonObject
+			count: 2
+			path: app/Http/Controllers/Api/V1/NotificationController.php
+
+		-
+			message: '#^Cannot call method unreadNotifications\(\) on App\\Models\\User\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Http/Controllers/Api/V1/NotificationController.php
+
+		-
+			message: '#^Cannot access property \$id on App\\Models\\User\|null\.$#'
+			identifier: property.nonObject
+			count: 5
+			path: app/Http/Controllers/Api/V1/PuzzleAttemptController.php
+
+		-
+			message: '#^Cannot access property \$name on App\\Models\\User\|null\.$#'
+			identifier: property.nonObject
+			count: 2
+			path: app/Http/Controllers/Api/V1/PuzzleAttemptController.php
+
+		-
+			message: '#^Cannot call method puzzleAttempts\(\) on App\\Models\\User\|null\.$#'
+			identifier: method.nonObject
+			count: 4
+			path: app/Http/Controllers/Api/V1/PuzzleAttemptController.php
+
+		-
+			message: '#^Parameter \#1 \$user of method App\\Services\\AchievementService\:\:processSolve\(\) expects App\\Models\\User, App\\Models\\User\|null given\.$#'
 			identifier: argument.type
 			count: 1
-			path: app/Filament/Resources/ClueEntries/Tables/ClueEntriesTable.php
+			path: app/Http/Controllers/Api/V1/PuzzleAttemptController.php
 
 		-
-			message: '#^Method App\\Filament\\Resources\\Templates\\Pages\\CreateTemplate\:\:shortRuns\(\) should return list\<array\{direction\: ''across''\|''down'', row\: int, col\: int, length\: int\}\> but returns list\<array\{direction\: literal\-string&non\-falsy\-string, row\: int\<0, max\>, col\: int\<0, max\>, length\: int\}\>\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Filament/Resources/Templates/Pages/CreateTemplate.php
-
-		-
-			message: '#^Method App\\Filament\\Resources\\Templates\\Pages\\EditTemplate\:\:shortRuns\(\) should return list\<array\{direction\: ''across''\|''down'', row\: int, col\: int, length\: int\}\> but returns list\<array\{direction\: literal\-string&non\-falsy\-string, row\: int\<0, max\>, col\: int\<0, max\>, length\: int\}\>\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Filament/Resources/Templates/Pages/EditTemplate.php
-
-		-
-			message: '#^Method App\\Filament\\Resources\\Templates\\Pages\\ListTemplates\:\:parseSeedEntries\(\) should return list\<string\> but returns array\<int, non\-falsy\-string\>\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Filament/Resources/Templates/Pages/ListTemplates.php
-
-		-
-			message: '#^Parameter \#1 \$callback of method Illuminate\\Support\\Collection\<int\<0, max\>,string\|false\>\:\:map\(\) expects callable\(string\|false, int\<0, max\>\)\: string, Closure\(string\)\: string given\.$#'
+			message: '#^Parameter \#1 \$user of method App\\Services\\ContestService\:\:processContestSolve\(\) expects App\\Models\\User, App\\Models\\User\|null given\.$#'
 			identifier: argument.type
 			count: 1
-			path: app/Filament/Resources/Templates/Pages/ListTemplates.php
+			path: app/Http/Controllers/Api/V1/PuzzleAttemptController.php
 
 		-
-			message: '#^Parameter \#1 \$iterationsPerCell of class App\\Support\\TemplateSearchOptions constructor expects int, float\|int given\.$#'
+			message: '#^Parameter \#2 \$solver of class App\\Notifications\\PuzzleCompleted constructor expects App\\Models\\User, App\\Models\\User\|null given\.$#'
 			identifier: argument.type
 			count: 1
-			path: app/Filament/Resources/Templates/Pages/ListTemplates.php
+			path: app/Http/Controllers/Api/V1/PuzzleAttemptController.php
 
 		-
-			message: '#^Parameter \#1 \$requestedById of job class App\\Jobs\\GenerateTemplateDrafts constructor expects int in App\\Jobs\\GenerateTemplateDrafts\:\:dispatch\(\), int\|string\|null given\.$#'
+			message: '#^Cannot access property \$id on App\\Models\\User\|null\.$#'
+			identifier: property.nonObject
+			count: 3
+			path: app/Http/Controllers/Api/V1/PuzzleCommentController.php
+
+		-
+			message: '#^Cannot access property \$name on App\\Models\\User\|null\.$#'
+			identifier: property.nonObject
+			count: 1
+			path: app/Http/Controllers/Api/V1/PuzzleCommentController.php
+
+		-
+			message: '#^Parameter \#2 \$commenter of class App\\Notifications\\NewPuzzleComment constructor expects App\\Models\\User, App\\Models\\User\|null given\.$#'
 			identifier: argument.type
 			count: 1
-			path: app/Filament/Resources/Templates/Pages/ListTemplates.php
+			path: app/Http/Controllers/Api/V1/PuzzleCommentController.php
 
 		-
-			message: '#^Parameter \#1 \$value of function collect expects Illuminate\\Contracts\\Support\\Arrayable\<int\<0, max\>, string\>\|iterable\<int\<0, max\>, string\>\|null, list\<string\>\|false given\.$#'
+			message: '#^Cannot call method can\(\) on App\\Models\\User\|null\.$#'
+			identifier: method.nonObject
+			count: 1
+			path: app/Http/Requests/Api/V1/UpdatePuzzleCommentRequest.php
+
+		-
+			message: '#^Parameter \#2 \$id of method App\\Http\\Resources\\Api\\V1\\JsonApiResource\:\:relationshipReference\(\) expects int\|string, int\|null given\.$#'
 			identifier: argument.type
 			count: 1
-			path: app/Filament/Resources/Templates/Pages/ListTemplates.php
+			path: app/Http/Resources/Api/V1/ClueEntryResource.php
 
 		-
-			message: '#^Parameter \#1 \$sql of method Illuminate\\Database\\Eloquent\\Builder\<Illuminate\\Database\\Eloquent\\Model\>\:\:orderByRaw\(\) expects literal\-string, non\-falsy\-string given\.$#'
+			message: '#^Parameter \#1 \$string of function strtoupper expects string, string\|null given\.$#'
 			identifier: argument.type
 			count: 1
-			path: app/Filament/Resources/Words/RelationManagers/ClueEntriesRelationManager.php
+			path: app/Models/Contest.php
 
 		-
-			message: '#^Method App\\Http\\Middleware\\RedirectIfAuthenticated\:\:handle\(\) should return Symfony\\Component\\HttpFoundation\\Response but returns Illuminate\\Http\\RedirectResponse\|Illuminate\\Routing\\Redirector\.$#'
-			identifier: return.type
+			message: '#^Cannot call method nextFloat\(\) on Random\\Randomizer\|null\.$#'
+			identifier: method.nonObject
 			count: 1
-			path: app/Http/Middleware/RedirectIfAuthenticated.php
+			path: app/Services/GridFiller.php
 
 		-
-			message: '#^Method App\\Models\\ClueEntry\:\:encodedQualityIssues\(\) should return string\|null but returns string\|false\|null\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Models/ClueEntry.php
-
-		-
-			message: '#^Cannot access offset int\<0, max\> on non\-empty\-string\|false\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: app/Models/Crossword.php
-
-		-
-			message: '#^Parameter \#1 \$num of function round expects float\|int, float\|int\|string given\.$#'
+			message: '#^Parameter \#2 \$font of method Dompdf\\FontMetrics\:\:getTextWidth\(\) expects string, string\|null given\.$#'
 			identifier: argument.type
-			count: 1
-			path: app/Models/Crossword.php
-
-		-
-			message: '#^Parameter \#1 \$string of function strlen expects string, string\|false given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Models/Crossword.php
-
-		-
-			message: '#^Method App\\Models\\DailyPuzzle\:\:autoSelect\(\) should return App\\Models\\Crossword\|null but returns App\\Models\\Crossword\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\Crossword\>\|null\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Models/DailyPuzzle.php
-
-		-
-			message: '#^Method App\\Models\\DailyPuzzle\:\:today\(\) should return App\\Models\\DailyPuzzle\|null but returns Illuminate\\Database\\Eloquent\\Collection\<int, static\(App\\Models\\DailyPuzzle\)\>\|static\(App\\Models\\DailyPuzzle\)\|null\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Models/DailyPuzzle.php
-
-		-
-			message: '#^Method App\\Services\\AiGridFiller\:\:fill\(\) should return array\{success\: bool, fills\: list\<array\{direction\: string, number\: int, word\: string\}\>, message\: string\} but returns array\{success\: false, fills\: array\<int, never\>, message\: string\}\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Services/AiGridFiller.php
-
-		-
-			message: '#^Parameter \#1 \$value of static method Illuminate\\Database\\Connection\:\:raw\(\) expects float\|int\|literal\-string, non\-falsy\-string given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Services/ContestService.php
-
-		-
-			message: '#^Parameter \#1 \$string of function base64_encode expects string, string\|false given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Services/PdfExporter.php
-
-		-
-			message: '#^Parameter \#7 \$cluesAcross of method App\\Services\\PdfWrapLayout\:\:plan\(\) expects list\<array\{number\: int\|string, clue\?\: string\|null\}\>, array\<mixed\> given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Services/PdfExporter.php
-
-		-
-			message: '#^Parameter \#8 \$cluesDown of method App\\Services\\PdfWrapLayout\:\:plan\(\) expects list\<array\{number\: int\|string, clue\?\: string\|null\}\>, array\<mixed\> given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Services/PdfExporter.php
-
-		-
-			message: '#^Method App\\Services\\PdfWrapLayout\:\:distribute\(\) should return list\<list\<array\{left\: float, top\: float, width\: float, items\: list\<array\{type\: string, lines\: list\<string\>, number\?\: string, marginTop\?\: float\}\>\}\>\> but returns non\-empty\-list\<list\<array\{left\: float, top\: float, width\: float, items\: list\<array\<string, mixed\>\>\}\>\>\.$#'
-			identifier: return.type
 			count: 1
 			path: app/Services/PdfWrapLayout.php
 
 		-
-			message: '#^Method App\\Services\\PdfWrapLayout\:\:plan\(\) should return array\{pageWidth\: float, cellSize\: float, gridWidth\: float, fontSize\: float, lineHeight\: float, clueSpacing\: float, headingFontSize\: float, headingSpacing\: float, \.\.\.\} but returns array\{pageWidth\: float, cellSize\: float, gridWidth\: float, fontSize\: float, lineHeight\: float, clueSpacing\: float, headingFontSize\: float, headingSpacing\: float, \.\.\.\}\.$#'
-			identifier: return.type
+			message: '#^Parameter \#2 \$solution of method App\\Services\\GridFiller\:\:fill\(\) expects array\<int, array\<int, string\>\>, array\<int, array\<int, string\|null\>\> given\.$#'
+			identifier: argument.type
 			count: 1
-			path: app/Services/PdfWrapLayout.php
+			path: app/Services/TemplateFillChecker.php
 
 		-
-			message: '#^Method App\\Services\\TemplateGeneratorService\:\:generate\(\) should return list\<App\\Support\\GenerationCandidate\> but returns array\<App\\Support\\GenerationCandidate\>\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Services/TemplateGeneratorService.php
-
-		-
-			message: '#^Method App\\Services\\TemplateGeneratorService\:\:selectContrasts\(\) should return list\<App\\Models\\Template\> but returns array\<int, App\\Models\\Template\>\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Services/TemplateGeneratorService.php
-
-		-
-			message: '#^Method App\\Services\\TemplateGeneratorService\:\:selectExamples\(\) should return list\<App\\Models\\Template\> but returns array\<int, mixed\>\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Services/TemplateGeneratorService.php
-
-		-
-			message: '#^Offset ''length'' might not exist on array\{length\: int\<0, max\>, word\: string, twin\: string\|null\}\|array\{twin\: string\}\.$#'
-			identifier: offsetAccess.notFound
-			count: 2
-			path: app/Services/TemplateSlotPlanner.php
-
-		-
-			message: '#^Offset ''word'' might not exist on array\{length\: int\<0, max\>, word\: string, twin\: string\}\|array\{twin\: string\}\.$#'
-			identifier: offsetAccess.notFound
+			message: '#^Parameter \#1 \$array of function rsort expects list\<int\>, list\<int\>\|null given\.$#'
+			identifier: argument.type
 			count: 1
 			path: app/Services/TemplateSlotPlanner.php
 
 		-
-			message: '#^Parameter \#4 \$acrossWords of method App\\Services\\TemplateStatsService\:\:isFullyChecked\(\) expects list\<array\{number\: int, row\: int, col\: int, length\: int\}\>, array\<int, array\{number\: int, row\: int, col\: int, length\: int\}\> given\.$#'
+			message: '#^Parameter \#1 \$grid of static method App\\Services\\GridTemplateProvider\:\:hasRotationalSymmetry\(\) expects array\<int, array\<int, int\|string\>\>, array\<int, array\<int, int\|string\|null\>\> given\.$#'
 			identifier: argument.type
 			count: 1
 			path: app/Services/TemplateStatsService.php
 
 		-
-			message: '#^Parameter \#5 \$downWords of method App\\Services\\TemplateStatsService\:\:isFullyChecked\(\) expects list\<array\{number\: int, row\: int, col\: int, length\: int\}\>, array\<int, array\{number\: int, row\: int, col\: int, length\: int\}\> given\.$#'
+			message: '#^Parameter \#1 \$string of function strlen expects string, string\|null given\.$#'
 			identifier: argument.type
-			count: 1
-			path: app/Services/TemplateStatsService.php
-
-		-
-			message: '#^Method App\\Services\\ThemeWordPlacer\:\:place\(\) should return array\{template\: App\\Models\\Template, grid\: array\<int, array\<int, mixed\>\>, styles\: array\<string, array\{bars\?\: list\<string\>\}\>\|null, solution\: array\<int, array\<int, string\|null\>\>, across\: array\<int, array\{number\: int, row\: int, col\: int, length\: int\}\>, down\: array\<int, array\{number\: int, row\: int, col\: int, length\: int\}\>, placements\: list\<array\{word\: string, direction\: string, number\: int, row\: int, col\: int, length\: int\}\>\}\|null but returns array\<string, mixed\>\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Services/ThemeWordPlacer.php
-
-		-
-			message: '#^Method App\\Services\\ThemeWordPlacer\:\:tryPlace\(\) should return list\<string\|null\>\|null but returns array\<int\<0, max\>, string\>\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Services/ThemeWordPlacer.php
-
-		-
-			message: '#^Parameter \#1 \$value of function count expects array\|Countable, list\<string\>\|false given\.$#'
-			identifier: argument.type
-			count: 1
+			count: 2
 			path: app/Services/WiktionaryWordImporter.php
 
 		-
-			message: '#^Method App\\Services\\WordExporter\:\:lengths\(\) should return list\<int\> but returns array\<int, int\<1, max\>\>\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Services/WordExporter.php
-
-		-
-			message: '#^Method App\\Services\\WordListImporter\:\:answersFromPublications\(\) should return list\<string\> but returns array\<mixed\>\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Services/WordListImporter.php
-
-		-
-			message: '#^Method App\\Services\\WordListImporter\:\:answersFromUserPuzzles\(\) should return list\<string\> but returns array\<mixed\>\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Services/WordListImporter.php
-
-		-
-			message: '#^Parameter \#1 \$stream of function fclose expects resource, resource\|false given\.$#'
+			message: '#^Parameter \#1 \$string of function strtoupper expects string, string\|null given\.$#'
 			identifier: argument.type
-			count: 1
-			path: app/Services/WordListImporter.php
-
-		-
-			message: '#^Parameter \#1 \$stream of function fgets expects resource, resource\|false given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Services/WordListImporter.php
-
-		-
-			message: '#^Method App\\Services\\Wordplay\\CharadePairsFinder\:\:loadDictionary\(\) should return list\<string\> but returns array\<string\>\.$#'
-			identifier: return.type
-			count: 1
-			path: app/Services/Wordplay/CharadePairsFinder.php
-
-		-
-			message: '#^Cannot access offset 0 on array\|false\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
 			count: 2
-			path: app/Support/OgImageGenerator.php
+			path: app/Services/WiktionaryWordImporter.php
 
 		-
-			message: '#^Cannot access offset 2 on array\|false\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 2
-			path: app/Support/OgImageGenerator.php
-
-		-
-			message: '#^Parameter \#2 \$red of function imagecolorallocate expects int\<0, 255\>, int given\.$#'
-			identifier: argument.type
+			message: '#^Cannot call method isPro\(\) on App\\Models\\User\|null\.$#'
+			identifier: method.nonObject
 			count: 1
-			path: app/Support/OgImageGenerator.php
-
-		-
-			message: '#^Parameter \#3 \$green of function imagecolorallocate expects int\<0, 255\>, int given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Support/OgImageGenerator.php
-
-		-
-			message: '#^Parameter \#4 \$blue of function imagecolorallocate expects int\<0, 255\>, int given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Support/OgImageGenerator.php
-
-		-
-			message: '#^Cannot access offset 0 on array\|false\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 2
-			path: app/Support/SiteOgImageGenerator.php
-
-		-
-			message: '#^Cannot access offset 2 on array\|false\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 2
-			path: app/Support/SiteOgImageGenerator.php
-
-		-
-			message: '#^Parameter \#2 \$red of function imagecolorallocate expects int\<0, 255\>, int given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Support/SiteOgImageGenerator.php
-
-		-
-			message: '#^Parameter \#3 \$green of function imagecolorallocate expects int\<0, 255\>, int given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Support/SiteOgImageGenerator.php
-
-		-
-			message: '#^Parameter \#4 \$blue of function imagecolorallocate expects int\<0, 255\>, int given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Support/SiteOgImageGenerator.php
-
-		-
-			message: '#^Parameter \#1 \.\.\.\$arg1 of function min expects non\-empty\-array, array\<mixed\> given\.$#'
-			identifier: argument.type
-			count: 1
-			path: app/Support/TemplateTargets.php
+			path: app/Support/AppNavigation.php

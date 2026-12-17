@@ -31,22 +31,25 @@ class PuzzleCommentController extends Controller
 
     public function store(StorePuzzleCommentRequest $request, Crossword $crossword): JsonResponse
     {
+        $user = $request->user();
+        abort_unless($user !== null, 401);
+
         $comment = $crossword->comments()->create([
-            'user_id' => $request->user()->id,
+            'user_id' => $user->id,
             ...$request->validated(),
         ]);
 
         $crosswordOwner = $crossword->user;
 
-        if ($crosswordOwner->id !== $request->user()->id) {
-            $crosswordOwner->notify(new NewPuzzleComment($comment, $request->user()));
+        if ($crosswordOwner->id !== $user->id) {
+            $crosswordOwner->notify(new NewPuzzleComment($comment, $user));
         }
 
         DispatchWebhooks::dispatch(WebhookEvent::PuzzleCommented, $crossword->user_id, [
             'puzzle_id' => $crossword->id,
             'puzzle_title' => $crossword->title,
-            'commenter_id' => $request->user()->id,
-            'commenter_name' => $request->user()->name,
+            'commenter_id' => $user->id,
+            'commenter_name' => $user->name,
             'comment_body' => $comment->body,
         ]);
 

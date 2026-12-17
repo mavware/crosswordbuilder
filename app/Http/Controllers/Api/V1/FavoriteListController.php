@@ -18,7 +18,10 @@ class FavoriteListController extends Controller
 {
     public function index(Request $request): AnonymousResourceCollection
     {
-        $lists = $request->user()
+        $user = $request->user();
+        abort_unless($user !== null, 401);
+
+        $lists = $user
             ->favoriteLists()
             ->withCount('crosswords')
             ->get();
@@ -28,7 +31,10 @@ class FavoriteListController extends Controller
 
     public function store(StoreFavoriteListRequest $request): JsonResponse
     {
-        $list = $request->user()->favoriteLists()->create($request->validated());
+        $user = $request->user();
+        abort_unless($user !== null, 401);
+
+        $list = $user->favoriteLists()->create($request->validated());
 
         return new FavoriteListResource($list)
             ->response()

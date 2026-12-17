@@ -42,7 +42,10 @@ class AuthController extends Controller
 
     public function destroy(Request $request): JsonResponse
     {
-        $request->user()->currentAccessToken()->delete();
+        $user = $request->user();
+        abort_unless($user !== null, 401);
+
+        $user->currentAccessToken()->delete();
 
         return response()->json(null, 204);
     }

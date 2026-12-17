@@ -224,6 +224,10 @@ class TemplateSlotPlanner
             }
         }
 
+        if ($best === null) {
+            return [];
+        }
+
         rsort($best);
 
         return $best;
