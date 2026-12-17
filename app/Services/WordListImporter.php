@@ -2,11 +2,11 @@
 
 namespace App\Services;
 
-use Throwable;
 use App\Models\ClueEntry;
 use App\Models\Word;
 use Illuminate\Support\Facades\DB;
 use InvalidArgumentException;
+use Throwable;
 
 /**
  * Loads the bundled word list, database/data/wordlist.txt, into the words

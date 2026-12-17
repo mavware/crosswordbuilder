@@ -2,13 +2,13 @@
 
 namespace App\Services;
 
-use Throwable;
-use RuntimeException;
 use App\Enums\TemplateStyle;
 use App\Models\Template;
 use App\Services\Anthropic\AnthropicClient;
 use App\Support\GenerationCandidate;
 use App\Support\GenerationSpec;
+use RuntimeException;
+use Throwable;
 
 class TemplateGeneratorService
 {
