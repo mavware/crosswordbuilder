@@ -141,7 +141,7 @@
 
     @if ($imageDataUri ?? null)
         <div class="pdf-image">
-            <img src="{{ $imageDataUri }}" />
+            <img src="{{ $imageDataUri }}"  alt=""/>
         </div>
     @endif
 

@@ -426,7 +426,7 @@ test('settings open in a full-height flyout panel', function () {
 
     $html = Livewire::test('pages::crosswords.editor', ['crossword' => $crossword])->html();
 
-    preg_match('/<ui-modal[^>]*data-test="settings-flyout"[^>]*>\s*<dialog[^>]*>/s', $html, $dialog);
+    preg_match('/<ui-modal[^>]*data-test="settings-flyout"[^>]*>\s*<dialog[^>]*>/', $html, $dialog);
 
     expect($dialog)->not->toBeEmpty()
         ->and($dialog[0])->toContain('data-flux-flyout')
@@ -474,7 +474,7 @@ test('the download menu sits beside the publish button, not in the settings', fu
 
     // The row is hidden while the Ideas tab is showing: nothing there to
     // save or export.
-    preg_match('/<div[^>]*data-test="settings-pane-actions"[^>]*>/s', $pane, $actions);
+    preg_match('/<div[^>]*data-test="settings-pane-actions"[^>]*>/', $pane, $actions);
     expect($actions)->not->toBeEmpty()
         ->and($actions[0])->toContain('x-show="settingsTab !== \'suggestions\'"');
 
@@ -1323,7 +1323,7 @@ test('settings render in a permanent flush sidebar column down the left of the e
         ->and(substr_count($pane, 'role="tab"'))->toBe(6);
 
     // The tab is labelled Ideas; the panel's idle heading matches.
-    preg_match('/<button[^>]*id="pane-settings-tab-suggestions"[^>]*>\s*Ideas/s', $pane, $ideasTab);
+    preg_match('/<button[^>]*id="pane-settings-tab-suggestions"[^>]*>\s*Ideas/', $pane, $ideasTab);
     expect($ideasTab)->not->toBeEmpty()
         ->and($pane)->not->toContain('>Suggestions<');
 
@@ -1357,7 +1357,7 @@ test('settings render in a permanent flush sidebar column down the left of the e
         ->and(strpos($html, 'data-test="editor-workspace"'))->toBeLessThan(strpos($html, 'x-ref="suggestionsSheet"'));
 
     // The flyout is the mobile surface only.
-    preg_match('/<ui-modal[^>]*data-test="settings-flyout"[^>]*>\s*<dialog[^>]*>/s', $html, $dialog);
+    preg_match('/<ui-modal[^>]*data-test="settings-flyout"[^>]*>\s*<dialog[^>]*>/', $html, $dialog);
     expect($dialog)->not->toBeEmpty()
         ->and($dialog[0])->toContain('lg:hidden');
 });
@@ -1597,7 +1597,7 @@ test('the editor root is ignored by Livewire morphs so a re-render cannot reset 
 
     $html = Livewire::test('pages::crosswords.editor', ['crossword' => $crossword])->html();
 
-    preg_match('/<div([^>]*)x-data="crosswordGrid\(/s', $html, $root);
+    preg_match('/<div([^>]*)x-data="crosswordGrid\(/', $html, $root);
 
     // save() moves the component's grid properties on with every autosave,
     // so the x-data attribute changes on the next re-render; without

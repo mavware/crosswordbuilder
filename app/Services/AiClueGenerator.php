@@ -107,11 +107,11 @@ PROMPT;
         $message = '';
 
         if ($title) {
-            $message .= "Puzzle title: {$title}\n";
+            $message .= "Puzzle title: $title\n";
         }
 
         if ($notes) {
-            $message .= "Puzzle notes: {$notes}\n";
+            $message .= "Puzzle notes: $notes\n";
         }
 
         $message .= "\nWords to write clues for:\n";
@@ -133,14 +133,14 @@ PROMPT;
         if (! empty($across)) {
             $message .= "\nAcross:\n";
             foreach ($across as $num => $word) {
-                $message .= "- {$num}: {$word}\n";
+                $message .= "- $num: $word\n";
             }
         }
 
         if (! empty($down)) {
             $message .= "\nDown:\n";
             foreach ($down as $num => $word) {
-                $message .= "- {$num}: {$word}\n";
+                $message .= "- $num: $word\n";
             }
         }
 
@@ -214,7 +214,7 @@ PROMPT;
         return [
             'success' => $generatedCount >= $totalWords,
             'clues' => $clues,
-            'message' => "Generated {$generatedCount} ".str('clue')->plural($generatedCount).'.',
+            'message' => "Generated $generatedCount ".str('clue')->plural($generatedCount).'.',
         ];
     }
 }

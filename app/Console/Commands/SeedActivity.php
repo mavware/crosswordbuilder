@@ -43,7 +43,7 @@ class SeedActivity extends Command
 
         $stepOption = $this->option('step');
         if ($stepOption !== null && ! isset(self::STEPS[$stepOption])) {
-            $this->emit("Unknown step '{$stepOption}'. Valid steps: ".implode(', ', array_keys(self::STEPS)), 'error');
+            $this->emit("Unknown step '$stepOption'. Valid steps: ".implode(', ', array_keys(self::STEPS)), 'error');
 
             return self::FAILURE;
         }
@@ -66,7 +66,7 @@ class SeedActivity extends Command
             $exit = $this->runStep($stepNumber, $stepTotal, $name, $seederClass, $running);
 
             if ($exit !== self::SUCCESS) {
-                $this->emit("Aborting after failed step '{$name}'. Remaining steps not run.", 'error');
+                $this->emit("Aborting after failed step '$name'. Remaining steps not run.", 'error');
                 $this->printFooter($startedAt, $initial, $this->snapshotCounts());
 
                 return $exit;
@@ -88,7 +88,7 @@ class SeedActivity extends Command
     {
         $shortName = class_basename($seederClass);
         $this->emit('');
-        $this->emit("───── Step {$stepNumber}/{$stepTotal}: {$name} ({$shortName}) ─────");
+        $this->emit("───── Step $stepNumber/$stepTotal: $name ($shortName) ─────");
 
         $stepStart = microtime(true);
         $stepStartMemory = memory_get_usage(true);
@@ -99,13 +99,13 @@ class SeedActivity extends Command
             $seeder->setCommand($this);
             $seeder->run();
         } catch (Throwable $e) {
-            $this->emit("{$shortName} threw: ".$e::class.': '.$e->getMessage(), 'error');
+            $this->emit("$shortName threw: ".$e::class.': '.$e->getMessage(), 'error');
             $this->emit('  at '.$e->getFile().':'.$e->getLine(), 'error');
             $this->emit('Stack trace:', 'error');
             foreach (explode("\n", $e->getTraceAsString()) as $line) {
                 $this->emit('  '.$line, 'error');
             }
-            Log::error("[seed:activity] step '{$name}' failed", ['exception' => $e]);
+            Log::error("[seed:activity] step '$name' failed", ['exception' => $e]);
 
             return self::FAILURE;
         }
@@ -138,7 +138,7 @@ class SeedActivity extends Command
         $this->emit('  db:      '.(is_string($dbDefault) ? $dbDefault : ''));
         $this->emit('  driver:  '.DB::connection()->getDriverName());
         $this->emit('  php mem: '.$this->formatBytes(memory_get_usage(true)).' / limit '.ini_get('memory_limit'));
-        $this->emit('  scope:   '.($step !== null ? "single step '{$step}'" : "all {$stepCount} steps in order"));
+        $this->emit('  scope:   '.($step !== null ? "single step '$step'" : "all {$stepCount} steps in order"));
         $this->emit('========================================');
     }
 
@@ -153,8 +153,12 @@ class SeedActivity extends Command
         $this->emit('========================================');
         $this->emitCounts('Final state', $final);
         $this->emit('Net change since start:');
-        $this->emitDeltas($initial, $final, indent: '  ', omitUnchanged: true);
-        $this->emit(sprintf('Total elapsed: %.2fs. Peak memory: %s.', $elapsed, $this->formatBytes(memory_get_peak_usage(true))));
+        $this->emitDeltas($initial, $final);
+        true
+            |> memory_get_peak_usage(...)
+            |> $this->formatBytes(...)
+            |> (fn (string $x): string => sprintf('Total elapsed: %.2fs. Peak memory: %s.', $elapsed, $x))
+            |> $this->emit(...);
         $this->emit('========================================');
     }
 
@@ -197,21 +201,21 @@ class SeedActivity extends Command
      * @param  array<string, int>  $before
      * @param  array<string, int>  $after
      */
-    private function emitDeltas(array $before, array $after, string $indent = '  ', bool $omitUnchanged = true): void
+    private function emitDeltas(array $before, array $after): void
     {
         $this->emit('Deltas:');
         $anyChanged = false;
         foreach ($after as $key => $value) {
             $delta = $value - ($before[$key] ?? 0);
-            if ($omitUnchanged && $delta === 0) {
+            if ($delta === 0) {
                 continue;
             }
             $anyChanged = true;
             $arrow = $delta > 0 ? '+' : '';
-            $this->emit(sprintf('%s%-22s %s%d', $indent, $key.':', $arrow, $delta));
+            $this->emit(sprintf('%s%-22s %s%d', '  ', $key.':', $arrow, $delta));
         }
         if (! $anyChanged) {
-            $this->emit($indent.'(no changes)');
+            $this->emit('  '.'(no changes)');
         }
     }
 

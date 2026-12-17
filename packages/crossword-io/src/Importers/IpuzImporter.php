@@ -37,10 +37,10 @@ class IpuzImporter
         [$cluesAcross, $cluesDown] = $this->parseClues($data['clues'] ?? []);
 
         $originalGrid = $grid;
-        $result = $this->renumber($grid, $width, $height, $cluesAcross, $cluesDown, $styles ?? []);
+        $result = $this->renumber($grid, $width, $height, $cluesAcross, $cluesDown, $styles);
 
         // Preserve arbitrary numbering from iPuz as custom numbers in styles
-        $styles = $this->preserveCustomNumbers($originalGrid, $result['grid'], $width, $height, $styles ?? []);
+        $styles = $this->preserveCustomNumbers($originalGrid, $result['grid'], $width, $height, $styles);
 
         $metadata = $this->extractMetadata($data);
 
@@ -97,7 +97,7 @@ class IpuzImporter
         $height = $data['dimensions']['height'];
 
         if (count($data['puzzle']) !== $height) {
-            throw new IpuzImportException('Puzzle grid has '.count($data['puzzle'])." rows, expected {$height}");
+            throw new IpuzImportException('Puzzle grid has '.count($data['puzzle'])." rows, expected $height");
         }
 
         foreach ($data['puzzle'] as $i => $row) {

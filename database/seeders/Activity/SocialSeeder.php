@@ -12,6 +12,7 @@ use Carbon\CarbonInterface;
 use Faker\Factory as Faker;
 use Faker\Generator;
 use Illuminate\Support\Facades\DB;
+use Random\RandomException;
 
 class SocialSeeder extends BaseActivitySeeder
 {
@@ -97,6 +98,9 @@ class SocialSeeder extends BaseActivitySeeder
     /**
      * @param  array<int, int>  $allUserIds
      * @param  array<int, int>  $crosswordIds
+     *
+     * @throws RandomException
+     * @throws RandomException
      */
     private function seedLikes(CarbonInterface $now, array $allUserIds, array $crosswordIds): void
     {
@@ -139,6 +143,9 @@ class SocialSeeder extends BaseActivitySeeder
      * @param  array<int, int>  $solverIds
      * @param  array<int, int>  $constructorIds
      * @param  array<int, int>  $allUserIds
+     *
+     * @throws RandomException
+     * @throws RandomException
      */
     private function seedFollows(CarbonInterface $now, array $solverIds, array $constructorIds, array $allUserIds): void
     {

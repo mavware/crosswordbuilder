@@ -4,6 +4,7 @@ namespace CrosswordBuilder\CrosswordIO\Importers;
 
 use CrosswordBuilder\CrosswordIO\Exceptions\PdfImportException;
 use CrosswordBuilder\CrosswordIO\GridNumberer;
+use Spatie\PdfToText\Exceptions\PdfNotFound;
 use Spatie\PdfToText\Pdf;
 
 class PdfImporter
@@ -92,6 +93,7 @@ class PdfImporter
      * @return array<int, string>
      *
      * @throws PdfImportException
+     * @throws PdfNotFound
      */
     private function extractPages(string $pdfPath, string $pdftotext): array
     {
@@ -166,6 +168,7 @@ class PdfImporter
      * @return array<int, array<int, string>>
      *
      * @throws PdfImportException
+     * @throws PdfNotFound
      */
     private function parseSolutionGrid(string $pdfPath, string $pdftotext, int $solutionPageNum): array
     {

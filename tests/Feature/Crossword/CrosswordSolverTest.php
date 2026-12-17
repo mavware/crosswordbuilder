@@ -29,7 +29,7 @@ test('the solver root is ignored by Livewire morphs so a re-render cannot reset 
 
     $html = Livewire::test('pages::crosswords.solver', ['crossword' => $crossword])->html();
 
-    preg_match('/<div([^>]*)x-data="crosswordSolver\(/s', $html, $root);
+    preg_match('/<div([^>]*)x-data="crosswordSolver\(/', $html, $root);
 
     // saveProgress() updates the progress properties the x-data is seeded
     // from, so a later re-render (a like, a comment, a meta answer) would

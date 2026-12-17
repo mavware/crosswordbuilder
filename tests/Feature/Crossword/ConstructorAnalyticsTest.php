@@ -131,7 +131,7 @@ test('analytics stat cards show an amber number above the label with no icon', f
         ->assertOk()
         ->getContent();
 
-    preg_match('/<div[^>]*data-test="constructor-stat"[^>]*>\s*<div[^>]*>2<\/div>\s*<div[^>]*>Drafts<\/div>\s*<\/div>/s', $html, $card);
+    preg_match('/<div[^>]*data-test="constructor-stat"[^>]*>\s*<div[^>]*>2<\/div>\s*<div[^>]*>Drafts<\/div>\s*<\/div>/', $html, $card);
 
     expect($card)->not->toBeEmpty()
         ->and($card[0])->toContain('text-amber-700')

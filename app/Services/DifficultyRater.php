@@ -34,7 +34,7 @@ class DifficultyRater
 
         // Factor 1: Grid size (1.0–2.0)
         $totalCells = $crossword->width * $crossword->height;
-        $sizeFactor = $this->normalize($totalCells, 9, 625, 1.0, 2.0);
+        $sizeFactor = $this->normalize($totalCells, 9, 625, 2.0);
         $factors['size'] = round($sizeFactor, 2);
 
         // Factor 2: Block density — fewer blocks = harder (1.0–1.5)
@@ -54,13 +54,13 @@ class DifficultyRater
 
         $blockRatio = $totalCells > 0 ? $blockCount / $totalCells : 0;
         // A standard crossword is ~17% blocks; fewer blocks = harder
-        $densityFactor = $this->normalize(1 - $blockRatio, 0.5, 1.0, 1.0, 1.5);
+        $densityFactor = $this->normalize(1 - $blockRatio, 0.5, 1.0, 1.5);
         $factors['density'] = round($densityFactor, 2);
 
         // Factor 3: Average word length (1.0–1.5)
         $wordLengths = $this->computeWordLengths($crossword);
         $avgWordLength = count($wordLengths) > 0 ? array_sum($wordLengths) / count($wordLengths) : 3;
-        $lengthFactor = $this->normalize($avgWordLength, 3, 10, 1.0, 1.5);
+        $lengthFactor = $this->normalize($avgWordLength, 3, 10, 1.5);
         $factors['word_length'] = round($lengthFactor, 2);
 
         // Base score from structural factors
@@ -69,7 +69,7 @@ class DifficultyRater
         // Factor 4: Empirical solve time (if available, overrides up to 40% of score)
         if ($avgSolveTime !== null && $avgSolveTime > 0) {
             // Normalize solve time: 60s = very easy, 3600s = very hard
-            $timeFactor = $this->normalize($avgSolveTime, 60, 3600, 1.0, 5.0);
+            $timeFactor = $this->normalize($avgSolveTime, 60, 3600, 5.0);
             $factors['solve_time'] = round($timeFactor, 2);
 
             // Blend: 60% structural + 40% empirical
@@ -101,12 +101,12 @@ class DifficultyRater
     /**
      * Linearly interpolate a value from one range to another.
      */
-    private function normalize(float $value, float $inMin, float $inMax, float $outMin, float $outMax): float
+    private function normalize(float $value, float $inMin, float $inMax, float $outMax): float
     {
         $clamped = max($inMin, min($inMax, $value));
         $ratio = ($inMax - $inMin) > 0 ? ($clamped - $inMin) / ($inMax - $inMin) : 0;
 
-        return $outMin + ($ratio * ($outMax - $outMin));
+        return 1.0 + ($ratio * ($outMax - 1.0));
     }
 
     /**

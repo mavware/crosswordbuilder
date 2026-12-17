@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Exceptions\MissingRateLimiterException;
 use Illuminate\Routing\Middleware\ThrottleRequests;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -16,7 +17,7 @@ use Symfony\Component\HttpFoundation\Response;
 class ThrottleAuthRoutes
 {
     /** @var array<string, string> Route-name → named-rate-limiter map. */
-    private const ROUTE_LIMITERS = [
+    private const array ROUTE_LIMITERS = [
         'register.store' => 'register-attempts',
         'password.email' => 'password-reset-requests',
         'password.update' => 'password-reset-requests',
@@ -27,6 +28,9 @@ class ThrottleAuthRoutes
 
     /**
      * @param  Closure(Request): (Response)  $next
+     *
+     * @throws MissingRateLimiterException
+     * @throws MissingRateLimiterException
      */
     public function handle(Request $request, Closure $next): Response
     {

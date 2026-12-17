@@ -11,6 +11,7 @@ use App\Support\TemplateScoringWeights;
 use App\Support\TemplateSearchOptions;
 use App\Support\TemplateTargets;
 use Random\Engine\Mt19937;
+use Random\RandomException;
 use Random\Randomizer;
 
 /**
@@ -32,6 +33,9 @@ class ProceduralTemplateGenerator
      * @param  array<string, mixed>  $targetOverrides  Replacements for the size's default targets, keyed by TemplateTargets property name
      * @param  int|null  $height  Rows, for a rectangular grid; null makes a square
      * @return list<GenerationCandidate> Best candidates first; may be fewer than $count
+     *
+     * @throws RandomException
+     * @throws RandomException
      */
     public function generate(
         int $width,

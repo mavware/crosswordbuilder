@@ -1,7 +1,6 @@
 ---
 name: filament-development
-description:
-  Builds Filament application and admin panel interfaces. Use when creating,
+description: Builds Filament application and admin panel interfaces. Use when creating,
   modifying, testing, or debugging Filament panels, resources, relation managers,
   pages, schemas, forms, tables, actions, infolists, widgets, imports, or exports.
 ---

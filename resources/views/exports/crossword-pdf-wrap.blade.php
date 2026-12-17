@@ -111,7 +111,7 @@
                         <div style="height: {{ $block['height'] }}pt;">
                             @if ($block['type'] === 'image')
                                 <div class="pdf-image">
-                                    <img src="{{ $imageDataUri }}" style="width: {{ $block['imageWidth'] }}pt; height: {{ $block['imageHeight'] }}pt;" />
+                                    <img src="{{ $imageDataUri }}" style="width: {{ $block['imageWidth'] }}pt; height: {{ $block['imageHeight'] }}pt;"  alt=""/>
                                 </div>
                             @elseif ($block['type'] !== 'space')
                                 <div class="lines {{ $block['type'] }}" style="line-height: {{ $block['lineHeight'] }}pt;">

@@ -89,7 +89,7 @@ test('the top bar hides the sparkle upgrade button on mobile while keeping setti
         ->assertSee('href="'.route('profile.edit').'"', false)
         ->getContent();
 
-    preg_match('/<ui-tooltip[^>]*>\s*<a[^>]*data-test="header-upgrade-button"[^>]*>/s', $html, $upgrade);
+    preg_match('/<ui-tooltip[^>]*>\s*<a[^>]*data-test="header-upgrade-button"[^>]*>/', $html, $upgrade);
 
     expect($upgrade)->not->toBeEmpty();
 

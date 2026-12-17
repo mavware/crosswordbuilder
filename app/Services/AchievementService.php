@@ -14,7 +14,7 @@ class AchievementService
      *
      * @var array<string, array{label: string, description: string, icon: string}>
      */
-    public const DEFINITIONS = [
+    public const array DEFINITIONS = [
         'first_solve' => [
             'label' => 'First Solve',
             'description' => 'Completed your first crossword puzzle',

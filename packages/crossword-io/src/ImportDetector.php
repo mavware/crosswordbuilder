@@ -122,8 +122,6 @@ readonly class ImportDetector
      */
     private function tryAll(string $contents): array
     {
-        $lastException = null;
-
         foreach ([$this->ipuzImporter, $this->puzImporter, $this->jpzImporter, $this->pdfImporter] as $importer) {
             try {
                 return $importer->import($contents);
@@ -133,8 +131,7 @@ readonly class ImportDetector
         }
 
         throw new IpuzImportException(
-            'Could not detect file format. '
-            .($lastException !== null ? $lastException->getMessage() : 'Unknown format.')
+            'Could not detect file format. '.$lastException->getMessage()
         );
     }
 

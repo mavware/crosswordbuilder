@@ -2,6 +2,7 @@
 
 namespace App\Services\Anthropic;
 
+use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Http;
 
 class AnthropicClient
@@ -10,6 +11,8 @@ class AnthropicClient
      * Send a single user message (back-compat wrapper for simple callers).
      *
      * @return array{success: true, data: array<string, mixed>}|array{success: false, status: int|null, body: string}
+     *
+     * @throws ConnectionException
      */
     public function sendMessage(string $systemPrompt, string $userMessage): array
     {
@@ -24,6 +27,9 @@ class AnthropicClient
      * @param  list<array{role: string, content: mixed}>  $messages
      * @param  array{model?: string, tools?: list<array<string, mixed>>, tool_choice?: array<string, mixed>, temperature?: float, thinking?: array<string, mixed>, max_tokens?: int, timeout?: int}  $options
      * @return array{success: true, data: array<string, mixed>}|array{success: false, status: int|null, body: string}
+     *
+     * @throws ConnectionException
+     * @throws ConnectionException
      */
     public function send(string $systemPrompt, array $messages, array $options = []): array
     {

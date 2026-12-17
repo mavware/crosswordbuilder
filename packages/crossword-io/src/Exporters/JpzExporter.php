@@ -40,6 +40,7 @@ class JpzExporter
      * Export a Crossword to gzip-compressed .jpz format.
      *
      * @throws ExportValidationException
+     * @throws \DOMException
      */
     public function export(Crossword $crossword, bool $allowLossyExport = false): string
     {

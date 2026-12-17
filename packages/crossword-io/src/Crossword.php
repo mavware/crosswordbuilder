@@ -2,7 +2,7 @@
 
 namespace CrosswordBuilder\CrosswordIO;
 
-class Crossword
+readonly class Crossword
 {
     /**
      * @param  array<int, array<int, mixed>>  $grid  Numbered grid cells (int|'#'|null|0)
@@ -13,20 +13,20 @@ class Crossword
      * @param  array<string, mixed>|null  $metadata  Additional format-specific metadata
      */
     public function __construct(
-        public readonly int $width,
-        public readonly int $height,
-        public readonly array $grid,
-        public readonly array $solution,
-        public readonly array $clues_across,
-        public readonly array $clues_down,
-        public readonly ?string $title = null,
-        public readonly ?string $author = null,
-        public readonly ?string $copyright = null,
-        public readonly ?string $notes = null,
-        public readonly string $kind = 'https://ipuz.org/crossword#1',
-        public readonly ?array $styles = null,
-        public readonly ?array $metadata = null,
-        public readonly ?array $prefilled = null,
+        public int $width,
+        public int $height,
+        public array $grid,
+        public array $solution,
+        public array $clues_across,
+        public array $clues_down,
+        public ?string $title = null,
+        public ?string $author = null,
+        public ?string $copyright = null,
+        public ?string $notes = null,
+        public string $kind = 'https://ipuz.org/crossword#1',
+        public ?array $styles = null,
+        public ?array $metadata = null,
+        public ?array $prefilled = null,
     ) {}
 
     /**
@@ -56,53 +56,34 @@ class Crossword
 
     public function hasVoidCells(): bool
     {
-        foreach ($this->solution as $row) {
-            foreach ($row as $cell) {
-                if ($cell === null) {
-                    return true;
-                }
-            }
-        }
-
-        return false;
+        return array_any($this->solution, fn ($row) => array_any($row, fn ($cell) => $cell === null));
     }
 
     public function hasBars(): bool
     {
-        foreach ($this->styles ?? [] as $style) {
-            if (! empty($style['bars'])) {
-                return true;
-            }
-        }
-
-        return false;
+        return array_any($this->styles ?? [], fn ($style) => ! empty($style['bars']));
     }
 
     public function hasNonLatin1Content(): bool
     {
         $pattern = '/[^\x00-\xFF]/u';
 
-        foreach ($this->solution as $row) {
-            foreach ($row as $cell) {
-                if (is_string($cell) && preg_match($pattern, $cell)) {
-                    return true;
-                }
-            }
+        if (array_any(
+            $this->solution,
+            fn ($row) => array_any($row, fn ($cell) => is_string($cell) && preg_match($pattern, $cell))
+        )) {
+            return true;
         }
 
-        foreach (array_merge($this->clues_across, $this->clues_down) as $clue) {
-            if (preg_match($pattern, $clue['clue'] ?? '')) {
-                return true;
-            }
+        if (array_any(
+            array_merge($this->clues_across, $this->clues_down),
+            fn ($clue) => preg_match($pattern, $clue['clue'] ?? '')
+        )) {
+            return true;
         }
 
-        foreach ([$this->title, $this->author, $this->copyright, $this->notes] as $field) {
-            if (is_string($field) && preg_match($pattern, $field)) {
-                return true;
-            }
-        }
-
-        return false;
+        return array_any([$this->title, $this->author, $this->copyright, $this->notes],
+            fn ($field) => is_string($field) && preg_match($pattern, $field));
     }
 
     /**
