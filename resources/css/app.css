@@ -1,7 +1,7 @@
-@import 'tailwindcss';
-@import '../../vendor/livewire/flux/dist/flux.css';
 @import url('https://fonts.bunny.net/css?family=lora:400,400i,500,500i,600,600i,700|cormorant-garamond:400,400i,500,500i,600,600i');
 @import url('https://fonts.bunny.net/css?family=instrument-sans:400,500,600');
+@import 'tailwindcss';
+@import '../../vendor/livewire/flux/dist/flux.css';
 @import './themes/classical.css';
 @import './themes/modern.css';
 
