@@ -160,7 +160,7 @@ class Contest extends Model
      * @return Builder<static>
      */
     #[Scope]
-    public function active(Builder $query): Builder
+    protected function active(Builder $query): Builder
     {
         return $query->where('status', 'active')
             ->where('starts_at', '<=', now())
@@ -174,7 +174,7 @@ class Contest extends Model
      * @return Builder<static>
      */
     #[Scope]
-    public function upcoming(Builder $query): Builder
+    protected function upcoming(Builder $query): Builder
     {
         return $query->where(function (Builder $q) {
             $q->where('status', 'upcoming')
@@ -195,7 +195,7 @@ class Contest extends Model
      * @return Builder<static>
      */
     #[Scope]
-    public function ended(Builder $query): Builder
+    protected function ended(Builder $query): Builder
     {
         return $query->where('status', 'ended');
     }
@@ -207,7 +207,7 @@ class Contest extends Model
      * @return Builder<static>
      */
     #[Scope]
-    public function published(Builder $query): Builder
+    protected function published(Builder $query): Builder
     {
         return $query->whereNotIn('status', ['draft', 'archived'])
             ->where(function (Builder $q) {

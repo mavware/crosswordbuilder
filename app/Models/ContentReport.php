@@ -96,7 +96,7 @@ class ContentReport extends Model
      * @return Builder<static>
      */
     #[Scope]
-    public function open(Builder $query): Builder
+    protected function open(Builder $query): Builder
     {
         return $query->whereIn('status', [self::STATUS_PENDING, self::STATUS_REVIEWING]);
     }

@@ -61,7 +61,7 @@ class HelpArticle extends Model
      * @return Builder<static>
      */
     #[Scope]
-    public function published(Builder $query): Builder
+    protected function published(Builder $query): Builder
     {
         return $query->where('is_published', true)
             ->where(function (Builder $q): void {

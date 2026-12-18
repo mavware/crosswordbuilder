@@ -147,7 +147,7 @@ class ClueEntry extends Model
      * @return Builder<static>
      */
     #[Scope]
-    public function pending(Builder $query): Builder
+    protected function pending(Builder $query): Builder
     {
         return $query->where('status', self::STATUS_PENDING);
     }
@@ -157,7 +157,7 @@ class ClueEntry extends Model
      * @return Builder<static>
      */
     #[Scope]
-    public function approved(Builder $query): Builder
+    protected function approved(Builder $query): Builder
     {
         return $query->where('status', self::STATUS_APPROVED);
     }

@@ -62,7 +62,7 @@ class SupportTicket extends Model
      * @return Builder<static>
      */
     #[Scope]
-    public function unclosed(Builder $query): Builder
+    protected function unclosed(Builder $query): Builder
     {
         return $query->where('status', '!=', 'closed');
     }

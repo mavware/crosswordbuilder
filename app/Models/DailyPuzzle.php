@@ -71,7 +71,7 @@ class DailyPuzzle extends Model
      * @return Builder<static>
      */
     #[Scope]
-    public function forDate(Builder $query, CarbonInterface|string $date): Builder
+    protected function forDate(Builder $query, CarbonInterface|string $date): Builder
     {
         $dateString = $date instanceof CarbonInterface ? $date->toDateString() : $date;
 
@@ -89,7 +89,7 @@ class DailyPuzzle extends Model
         $id = Cache::remember(
             'daily_puzzle_id:'.today()->toDateString(),
             3600,
-            fn () => static::forDate(today())->value('id'),
+            fn () => static::query()->forDate(today())->value('id'),
         );
 
         return is_numeric($id)

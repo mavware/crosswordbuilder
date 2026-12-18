@@ -122,7 +122,7 @@ class Crossword extends Model
      * @return Builder<Crossword>
      */
     #[Scope]
-    public function safeFor(Builder $query, ?User $user): Builder
+    protected function safeFor(Builder $query, ?User $user): Builder
     {
         $safe = $user === null || $user->safe_search_enabled;
         if (! $safe) {
