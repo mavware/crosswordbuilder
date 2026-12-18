@@ -27,11 +27,6 @@ class ComposerStaticInit8a1e160c12c738a6a1d2b3bdc2eb8208
         array (
             'phpDocumentor\\Reflection\\' => 25,
         ),
-        'Z' =>
-        array (
-            'Zorbl\\CrosswordIO\\Tests\\' => 24,
-            'Zorbl\\CrosswordIO\\' => 18,
-        ),
         'W' =>
         array (
             'Whoops\\' => 7,
@@ -52,6 +47,7 @@ class ComposerStaticInit8a1e160c12c738a6a1d2b3bdc2eb8208
             'Symfony\\Component\\Process\\' => 26,
             'Symfony\\Component\\Finder\\' => 25,
             'Symfony\\Component\\Console\\' => 26,
+            'Spatie\\PdfToText\\' => 17,
         ),
         'P' =>
         array (
@@ -85,6 +81,11 @@ class ComposerStaticInit8a1e160c12c738a6a1d2b3bdc2eb8208
             'Doctrine\\Deprecations\\' => 22,
             'DeepCopy\\' => 9,
         ),
+        'C' =>
+        array (
+            'CrosswordBuilder\\CrosswordIO\\Tests\\' => 35,
+            'CrosswordBuilder\\CrosswordIO\\' => 29,
+        ),
     );
 
     public static $prefixDirsPsr4 = array (
@@ -93,14 +94,6 @@ class ComposerStaticInit8a1e160c12c738a6a1d2b3bdc2eb8208
             0 => __DIR__ . '/..' . '/phpdocumentor/reflection-docblock/src',
             1 => __DIR__ . '/..' . '/phpdocumentor/type-resolver/src',
             2 => __DIR__ . '/..' . '/phpdocumentor/reflection-common/src',
-        ),
-        'Zorbl\\CrosswordIO\\Tests\\' =>
-        array (
-            0 => __DIR__ . '/../..' . '/tests',
-        ),
-        'Zorbl\\CrosswordIO\\' =>
-        array (
-            0 => __DIR__ . '/../..' . '/src',
         ),
         'Whoops\\' =>
         array (
@@ -149,6 +142,10 @@ class ComposerStaticInit8a1e160c12c738a6a1d2b3bdc2eb8208
         'Symfony\\Component\\Console\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/console',
+        ),
+        'Spatie\\PdfToText\\' =>
+        array (
+            0 => __DIR__ . '/..' . '/spatie/pdf-to-text/src',
         ),
         'Psr\\SimpleCache\\' =>
         array (
@@ -217,6 +214,14 @@ class ComposerStaticInit8a1e160c12c738a6a1d2b3bdc2eb8208
         'DeepCopy\\' =>
         array (
             0 => __DIR__ . '/..' . '/myclabs/deep-copy/src/DeepCopy',
+        ),
+        'CrosswordBuilder\\CrosswordIO\\Tests\\' =>
+        array (
+            0 => __DIR__ . '/../..' . '/tests',
+        ),
+        'CrosswordBuilder\\CrosswordIO\\' =>
+        array (
+            0 => __DIR__ . '/../..' . '/src',
         ),
     );
 

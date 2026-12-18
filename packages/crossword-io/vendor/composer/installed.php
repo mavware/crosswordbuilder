@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
-        'name' => 'zorbl/crossword-io',
+        'name' => 'crosswordbuilder/crossword-io',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
-        'reference' => '397881f46905e5da61f9fa5591da78f19d0abe9c',
+        'reference' => '24967f70a2f0f4488fcf168007b977b94e64f092',
         'type' => 'library',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -18,6 +18,15 @@
             'install_path' => __DIR__ . '/../brianium/paratest',
             'aliases' => array(),
             'dev_requirement' => true,
+        ),
+        'crosswordbuilder/crossword-io' => array(
+            'pretty_version' => 'dev-main',
+            'version' => 'dev-main',
+            'reference' => '24967f70a2f0f4488fcf168007b977b94e64f092',
+            'type' => 'library',
+            'install_path' => __DIR__ . '/../../',
+            'aliases' => array(),
+            'dev_requirement' => false,
         ),
         'doctrine/deprecations' => array(
             'pretty_version' => '1.1.6',
@@ -394,6 +403,15 @@
             'aliases' => array(),
             'dev_requirement' => true,
         ),
+        'spatie/pdf-to-text' => array(
+            'pretty_version' => '1.55.0',
+            'version' => '1.55.0.0',
+            'reference' => 'c5c6c7fa8aaa34de7eb6cde42b45aec480c8afb6',
+            'type' => 'library',
+            'install_path' => __DIR__ . '/../spatie/pdf-to-text',
+            'aliases' => array(),
+            'dev_requirement' => false,
+        ),
         'staabm/side-effects-detector' => array(
             'pretty_version' => '1.0.5',
             'version' => '1.0.5.0',
@@ -473,7 +491,7 @@
             'type' => 'library',
             'install_path' => __DIR__ . '/../symfony/process',
             'aliases' => array(),
-            'dev_requirement' => true,
+            'dev_requirement' => false,
         ),
         'symfony/service-contracts' => array(
             'pretty_version' => 'v3.6.1',
@@ -519,15 +537,6 @@
             'install_path' => __DIR__ . '/../webmozart/assert',
             'aliases' => array(),
             'dev_requirement' => true,
-        ),
-        'zorbl/crossword-io' => array(
-            'pretty_version' => 'dev-main',
-            'version' => 'dev-main',
-            'reference' => '397881f46905e5da61f9fa5591da78f19d0abe9c',
-            'type' => 'library',
-            'install_path' => __DIR__ . '/../../',
-            'aliases' => array(),
-            'dev_requirement' => false,
         ),
     ),
 );

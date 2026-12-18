@@ -54,7 +54,7 @@ it('imports the march crossword PDF', function () {
         ->and($result['clues_down'][0]['clue'])->toBe('Appall');
 
     // Check multi-line clue was properly joined: "55 Cooked until chewy (2 wds.)"
-    $clue55 = collect($result['clues_across'])->firstWhere('number', 55);
+    $clue55 = array_find($result['clues_across'], fn (array $clue): bool => $clue['number'] === 55);
     expect($clue55)->not->toBeNull()
         ->and($clue55['clue'])->toBe('Cooked until chewy (2 wds.)');
 });
