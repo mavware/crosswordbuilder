@@ -89,7 +89,11 @@ abstract class BaseActivitySeeder extends Seeder
         $emails = array_column($batch, 'email');
         $existing = User::whereIn('email', $emails)->pluck('email')->flip()->all();
 
-        return array_values(array_filter($batch, fn ($row) => ! isset($existing[$row['email']])));
+        return array_values(array_filter($batch, function (array $row) use ($existing): bool {
+            $email = $row['email'] ?? null;
+
+            return ! is_string($email) || ! isset($existing[$email]);
+        }));
     }
 
     /**
@@ -105,7 +109,8 @@ abstract class BaseActivitySeeder extends Seeder
         $map = [];
 
         foreach ($seedPuzzles as $puzzle) {
-            $name = $this->cleanAuthorName($puzzle['author'] ?? '');
+            $rawAuthor = is_string($puzzle['author'] ?? null) ? $puzzle['author'] : '';
+            $name = $this->cleanAuthorName($rawAuthor);
 
             if ($name !== '' && ! isset($map[$name])) {
                 $slug = preg_replace('/[^a-z0-9]+/', '.', strtolower($name));
@@ -128,16 +133,22 @@ abstract class BaseActivitySeeder extends Seeder
 
         if (file_exists($bundledPath)) {
             $this->log('Using bundled parsed puzzles from '.$bundledPath);
+            $raw = file_get_contents($bundledPath);
+            $decoded = is_string($raw) ? json_decode($raw, true) : null;
 
-            return json_decode(file_get_contents($bundledPath), true);
+            /** @var array<int, array<string, mixed>> */
+            return is_array($decoded) ? $decoded : [];
         }
 
         $cachePath = storage_path('app/private/xd-puzzles-parsed.json');
 
         if (file_exists($cachePath)) {
             $this->log('Using cached parsed puzzles from '.$cachePath);
+            $raw = file_get_contents($cachePath);
+            $decoded = is_string($raw) ? json_decode($raw, true) : null;
 
-            return json_decode(file_get_contents($cachePath), true);
+            /** @var array<int, array<string, mixed>> */
+            return is_array($decoded) ? $decoded : [];
         }
 
         $zipPath = storage_path('app/private/xd-puzzles.zip');
@@ -176,7 +187,7 @@ abstract class BaseActivitySeeder extends Seeder
         for ($i = 0; $i < $zip->numFiles; $i++) {
             $name = $zip->getNameIndex($i);
 
-            if (str_ends_with($name, '.xd') && ! str_contains($name, '__MACOSX')) {
+            if (is_string($name) && str_ends_with($name, '.xd') && ! str_contains($name, '__MACOSX')) {
                 $xdFiles[] = $name;
             }
         }
@@ -219,7 +230,7 @@ abstract class BaseActivitySeeder extends Seeder
      */
     private function passesCopyrightFilter(array $puzzle): bool
     {
-        $title = $puzzle['title'] ?? '';
+        $title = is_string($puzzle['title'] ?? null) ? $puzzle['title'] : '';
         $titleLower = strtolower($title);
 
         return array_all(self::EXCLUDED_PUBLICATIONS, fn ($pub) => ! str_contains($titleLower, $pub));
@@ -234,7 +245,7 @@ abstract class BaseActivitySeeder extends Seeder
     {
         $sections = preg_split('/\n\n+/', trim($content));
 
-        if (count($sections) < 3) {
+        if ($sections === false || count($sections) < 3) {
             return null;
         }
 

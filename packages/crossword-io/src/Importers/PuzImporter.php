@@ -99,14 +99,14 @@ class PuzImporter
             throw new PuzImportException('Not a valid .puz file (missing ACROSS&DOWN signature)');
         }
 
-        $scrambledTag = unpack('v', substr($contents, self::OFFSET_SCRAMBLE_TAG, 2))[1];
+        $scrambledTag = $this->unpackShort(substr($contents, self::OFFSET_SCRAMBLE_TAG, 2));
         if ($scrambledTag !== 0) {
             throw new PuzImportException('Scrambled .puz files are not supported');
         }
 
         $width = ord($contents[self::OFFSET_WIDTH]);
         $height = ord($contents[self::OFFSET_HEIGHT]);
-        $numClues = unpack('v', substr($contents, self::OFFSET_NUM_CLUES, 2))[1];
+        $numClues = $this->unpackShort(substr($contents, self::OFFSET_NUM_CLUES, 2));
 
         if ($width < 1 || $height < 1) {
             throw new PuzImportException('Invalid grid dimensions');
@@ -195,6 +195,9 @@ class PuzImporter
     }
 
     /**
+     * @param  array<int, string>  $rawClues
+     * @param  array<int, array{number: int, row: int, col: int, length: int}>  $acrossSlots
+     * @param  array<int, array{number: int, row: int, col: int, length: int}>  $downSlots
      * @return array{0: array<int, array{number: int, clue: string}>, 1: array<int, array{number: int, clue: string}>}
      */
     private function orderClues(array $rawClues, array $acrossSlots, array $downSlots): array
@@ -249,7 +252,7 @@ class PuzImporter
 
         while ($offset + 8 <= strlen($contents)) {
             $sectionName = substr($contents, $offset, 4);
-            $dataLength = unpack('v', substr($contents, $offset + 4, 2))[1];
+            $dataLength = $this->unpackShort(substr($contents, $offset + 4, 2));
             $dataStart = $offset + 8;
 
             if ($dataStart + $dataLength > strlen($contents)) {
@@ -295,7 +298,7 @@ class PuzImporter
             }
         }
 
-        return ['styles' => $styles, 'rebus' => $rebusData ?? []];
+        return ['styles' => $styles, 'rebus' => $rebusData];
     }
 
     /**
@@ -324,5 +327,12 @@ class PuzImporter
     private function convertEncoding(string $str): string
     {
         return mb_convert_encoding($str, 'UTF-8', 'ISO-8859-1');
+    }
+
+    private function unpackShort(string $bytes): int
+    {
+        $unpacked = unpack('v', $bytes);
+
+        return is_array($unpacked) && is_int($unpacked[1] ?? null) ? $unpacked[1] : 0;
     }
 }

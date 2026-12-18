@@ -160,12 +160,12 @@ class JpzExporter
                 } elseif ($gridValue === null) {
                     $cellEl->setAttribute('type', 'void');
                 } else {
-                    if ($solutionValue !== '' && $solutionValue !== '#' && $solutionValue !== null) {
+                    if ($solutionValue !== '' && $solutionValue !== '#') {
                         $cellEl->setAttribute('solution', strtoupper($solutionValue));
                     }
 
                     $styleKey = "$row,$col";
-                    $displayNumber = $styles[$styleKey]['number'] ?? ($gridValue > 0 ? $gridValue : null);
+                    $displayNumber = $styles[$styleKey]['number'] ?? (is_int($gridValue) && $gridValue > 0 ? $gridValue : null);
                     if ($displayNumber !== null) {
                         $cellEl->setAttribute('number', (string) $displayNumber);
                     }
@@ -180,6 +180,12 @@ class JpzExporter
     }
 
     /**
+     * @param  array{
+     *     grid: array<int, array<int, mixed>>,
+     *     across: array<int, array{number: int, row: int, col: int, length: int}>,
+     *     down: array<int, array{number: int, row: int, col: int, length: int}>
+     * }  $result
+     *
      * @throws DOMException
      */
     private function buildWords(DOMDocument $dom, DOMElement $crosswordEl, array $result): void
@@ -216,6 +222,12 @@ class JpzExporter
     }
 
     /**
+     * @param  array{
+     *     grid: array<int, array<int, mixed>>,
+     *     across: array<int, array{number: int, row: int, col: int, length: int}>,
+     *     down: array<int, array{number: int, row: int, col: int, length: int}>
+     * }  $result
+     *
      * @throws DOMException
      */
     private function buildClues(DOMDocument $dom, DOMElement $crosswordEl, array $result, Crossword $crossword): void

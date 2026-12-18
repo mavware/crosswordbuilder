@@ -45,7 +45,7 @@ class JpzImporter
         $wordMap = $this->parseWords($crossword);
         [$cluesAcross, $cluesDown] = $this->parseClues($crossword, $wordMap);
 
-        $result = $this->numberer->number($grid, $width, $height, $styles ?? []);
+        $result = $this->numberer->number($grid, $width, $height, $styles);
         $finalAcross = $this->matchCluesToSlots($cluesAcross, $result['across']);
         $finalDown = $this->matchCluesToSlots($cluesDown, $result['down']);
 
@@ -153,7 +153,11 @@ class JpzImporter
     /**
      * Parse grid cells into grid, solution, and styles arrays.
      *
-     * @return array{0: array, 1: array, 2: array}
+     * @return array{
+     *     0: array<int, array<int, mixed>>,
+     *     1: array<int, array<int, string|null>>,
+     *     2: array<string, array<string, mixed>>
+     * }
      */
     private function parseGrid(SimpleXMLElement $gridEl, int $width, int $height): array
     {
@@ -292,7 +296,11 @@ class JpzImporter
     /**
      * Parse clues from the two clue sections (Across and Down).
      *
-     * @return array{0: array, 1: array}
+     * @param  array<int, array{cells: array<int, array{row: int, col: int}>, direction: string}>  $wordMap
+     * @return array{
+     *     0: list<array{number: int, clue: string}>,
+     *     1: list<array{number: int, clue: string}>
+     * }
      */
     private function parseClues(SimpleXMLElement $crossword, array $wordMap): array
     {
@@ -344,6 +352,8 @@ class JpzImporter
     /**
      * Match parsed clues to numbered slots from GridNumberer.
      *
+     * @param  list<array{number: int, clue: string}>  $clues
+     * @param  array<int, array{number: int, row: int, col: int, length: int}>  $slots
      * @return array<int, array{number: int, clue: string}>
      */
     private function matchCluesToSlots(array $clues, array $slots): array

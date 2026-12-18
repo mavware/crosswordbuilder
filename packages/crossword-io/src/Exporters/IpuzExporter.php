@@ -124,7 +124,7 @@ class IpuzExporter
     }
 
     /**
-     * @return array{Across: array, Down: array}
+     * @return array{Across: array<int, array{int, string}>, Down: array<int, array{int, string}>}
      */
     private function buildClues(Crossword $crossword): array
     {

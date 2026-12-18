@@ -28,13 +28,16 @@ class SocialSeeder extends BaseActivitySeeder
         $now = now();
         $faker = Faker::create();
 
+        /** @var list<int> $solverIds */
         $solverIds = User::where('email', 'like', 'solver%@example.com')->pluck('id')->all();
+        /** @var list<int> $constructorIds */
         $constructorIds = User::where('email', 'like', '%@example.com')
             ->where('email', 'not like', 'solver%@example.com')
             ->pluck('id')
             ->all();
         $allUserIds = array_merge($constructorIds, $solverIds);
 
+        /** @var list<int> $crosswordIds */
         $crosswordIds = Crossword::whereHas('user', fn ($q) => $q->where('email', 'like', '%@example.com'))
             ->pluck('id')
             ->all();

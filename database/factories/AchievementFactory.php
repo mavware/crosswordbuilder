@@ -19,7 +19,7 @@ class AchievementFactory extends Factory
      */
     public function definition(): array
     {
-        $type = fake()->randomElement(array_keys(AchievementService::DEFINITIONS));
+        $type = array_rand(AchievementService::DEFINITIONS);
         $def = AchievementService::DEFINITIONS[$type];
 
         return [

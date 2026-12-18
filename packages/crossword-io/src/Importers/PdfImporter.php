@@ -117,6 +117,8 @@ class PdfImporter
 
     /**
      * Find the page index containing the solution grid.
+     *
+     * @param  array<int, string>  $pages
      */
     private function findSolutionPage(array $pages): int
     {
@@ -132,6 +134,7 @@ class PdfImporter
     /**
      * Find page indices for Across and Down clues.
      *
+     * @param  array<int, string>  $pages
      * @return array{0: int, 1: int}
      */
     private function findCluePages(array $pages, int $solutionPageIdx): array
@@ -288,6 +291,8 @@ class PdfImporter
 
     /**
      * Find the index of the nearest center to a given value.
+     *
+     * @param  array<int, float|int>  $centers
      */
     private function findNearest(int|float $value, array $centers): int
     {
@@ -355,6 +360,8 @@ class PdfImporter
      *
      * Scans for the column position with the most consecutive spaces across lines,
      * searching around the midpoint of the page.
+     *
+     * @param  list<string>  $lines
      */
     private function findColumnSplit(array $lines): int
     {
@@ -404,6 +411,7 @@ class PdfImporter
     /**
      * Parse individual clue lines into number/text pairs.
      *
+     * @param  list<string>  $lines
      * @return array<int, array{number: int, clue: string}>
      */
     private function parseClueLines(array $lines): array

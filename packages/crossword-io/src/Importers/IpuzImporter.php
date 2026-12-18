@@ -24,19 +24,31 @@ readonly class IpuzImporter
 
         $data = json_decode($contents, true);
 
-        if (json_last_error() !== JSON_ERROR_NONE) {
+        if (json_last_error() !== JSON_ERROR_NONE || ! is_array($data)) {
             throw new IpuzImportException('Invalid JSON: '.json_last_error_msg());
         }
 
+        /** @var array<string, mixed> $data */
         $this->validate($data);
 
-        $width = $data['dimensions']['width'];
-        $height = $data['dimensions']['height'];
+        /** @var array{width: int, height: int} $dimensions */
+        $dimensions = $data['dimensions'];
+        $width = $dimensions['width'];
+        $height = $dimensions['height'];
 
-        $grid = $this->parseGrid($data['puzzle'], $width, $height);
-        $styles = $this->extractStyles($data['puzzle'], $width, $height);
-        $solution = $this->parseSolution($data['solution'] ?? null, $grid, $width, $height);
-        [$cluesAcross, $cluesDown] = $this->parseClues($data['clues'] ?? []);
+        /** @var array<int, array<int, mixed>> $puzzle */
+        $puzzle = $data['puzzle'];
+        /** @var array<int, array<int, mixed>>|null $rawSolution */
+        $rawSolution = is_array($data['solution'] ?? null) ? $data['solution'] : null;
+        /** @var array<string, mixed> $rawClues */
+        $rawClues = is_array($data['clues'] ?? null) ? $data['clues'] : [];
+        /** @var array<int, mixed> $kindList */
+        $kindList = is_array($data['kind'] ?? null) ? $data['kind'] : [];
+
+        $grid = $this->parseGrid($puzzle, $width, $height);
+        $styles = $this->extractStyles($puzzle, $width, $height);
+        $solution = $this->parseSolution($rawSolution, $grid, $width, $height);
+        [$cluesAcross, $cluesDown] = $this->parseClues($rawClues);
 
         $originalGrid = $grid;
         $result = $this->renumber($grid, $width, $height, $cluesAcross, $cluesDown, $styles);
@@ -47,13 +59,13 @@ readonly class IpuzImporter
         $metadata = $this->extractMetadata($data);
 
         return [
-            'title' => $data['title'] ?? null,
-            'author' => $data['author'] ?? null,
-            'copyright' => $data['copyright'] ?? null,
-            'notes' => $data['notes'] ?? null,
+            'title' => is_string($data['title'] ?? null) ? $data['title'] : null,
+            'author' => is_string($data['author'] ?? null) ? $data['author'] : null,
+            'copyright' => is_string($data['copyright'] ?? null) ? $data['copyright'] : null,
+            'notes' => is_string($data['notes'] ?? null) ? $data['notes'] : null,
             'width' => $width,
             'height' => $height,
-            'kind' => $data['kind'][0] ?? 'http://ipuz.org/crossword#1',
+            'kind' => is_string($kindList[0] ?? null) ? $kindList[0] : 'http://ipuz.org/crossword#1',
             'grid' => $result['grid'],
             'solution' => $solution,
             'clues_across' => $result['cluesAcross'],
@@ -75,6 +87,8 @@ readonly class IpuzImporter
     }
 
     /**
+     * @param  array<string, mixed>  $data
+     *
      * @throws IpuzImportException
      */
     private function validate(array $data): void
@@ -87,7 +101,7 @@ readonly class IpuzImporter
             throw new IpuzImportException('Missing required field: kind');
         }
 
-        if (! isset($data['dimensions']['width'], $data['dimensions']['height'])) {
+        if (! is_array($data['dimensions'] ?? null) || ! is_int($data['dimensions']['width'] ?? null) || ! is_int($data['dimensions']['height'] ?? null)) {
             throw new IpuzImportException('Missing required field: dimensions (width and height)');
         }
 
@@ -103,13 +117,16 @@ readonly class IpuzImporter
         }
 
         foreach ($data['puzzle'] as $i => $row) {
-            if (count($row) !== $width) {
-                throw new IpuzImportException("Puzzle row $i has ".count($row)." columns, expected $width");
+            if (! is_array($row) || count($row) !== $width) {
+                $rowCount = is_array($row) ? count($row) : 0;
+
+                throw new IpuzImportException("Puzzle row $i has $rowCount columns, expected $width");
             }
         }
     }
 
     /**
+     * @param  array<int, array<int, mixed>>  $puzzle
      * @return array<int, array<int, mixed>>
      */
     private function parseGrid(array $puzzle, int $width, int $height): array
@@ -146,6 +163,7 @@ readonly class IpuzImporter
     }
 
     /**
+     * @param  array<int, array<int, mixed>>  $puzzle
      * @return array<string, array<string, mixed>>
      */
     private function extractStyles(array $puzzle, int $width, int $height): array
@@ -156,8 +174,10 @@ readonly class IpuzImporter
             for ($col = 0; $col < $width; $col++) {
                 $cell = $puzzle[$row][$col];
 
-                if (is_array($cell) && isset($cell['style'])) {
-                    $styles["$row,$col"] = $cell['style'];
+                if (is_array($cell) && is_array($cell['style'] ?? null)) {
+                    /** @var array<string, mixed> $cellStyle */
+                    $cellStyle = $cell['style'];
+                    $styles["$row,$col"] = $cellStyle;
                 }
             }
         }
@@ -166,7 +186,9 @@ readonly class IpuzImporter
     }
 
     /**
-     * @return array<int, array<int, string>>
+     * @param  array<int, array<int, mixed>>|null  $solution
+     * @param  array<int, array<int, mixed>>  $grid
+     * @return array<int, array<int, string|null>>
      */
     private function parseSolution(?array $solution, array $grid, int $width, int $height): array
     {
@@ -182,7 +204,12 @@ readonly class IpuzImporter
                     $resultRow[] = null;
                 } elseif ($solution !== null && isset($solution[$row][$col])) {
                     $val = $solution[$row][$col];
-                    $resultRow[] = is_array($val) ? ($val['value'] ?? '') : (string) ($val === '#' ? '#' : $val);
+                    if (is_array($val)) {
+                        $nested = $val['value'] ?? '';
+                        $resultRow[] = is_scalar($nested) ? (string) $nested : '';
+                    } else {
+                        $resultRow[] = $val === '#' ? '#' : (is_scalar($val) ? (string) $val : '');
+                    }
                 } else {
                     $resultRow[] = '';
                 }
@@ -195,18 +222,23 @@ readonly class IpuzImporter
     }
 
     /**
-     * @return array{0: array<int, array{number: int, clue: string}>, 1: array<int, array{number: int, clue: string}>}
+     * @param  array<string, mixed>  $clues
+     * @return array{
+     *     0: list<array{number?: int, clue: string, cells?: list<array{int, int}>}>,
+     *     1: list<array{number?: int, clue: string, cells?: list<array{int, int}>}>
+     * }
      */
     private function parseClues(array $clues): array
     {
-        $across = $this->parseClueList($clues['Across'] ?? []);
-        $down = $this->parseClueList($clues['Down'] ?? []);
+        $across = $this->parseClueList(is_array($clues['Across'] ?? null) ? $clues['Across'] : []);
+        $down = $this->parseClueList(is_array($clues['Down'] ?? null) ? $clues['Down'] : []);
 
         return [$across, $down];
     }
 
     /**
-     * @return array<int, array{number?: int, clue: string, cells?: array}>
+     * @param  array<mixed, mixed>  $clueList
+     * @return list<array{number?: int, clue: string, cells?: list<array{int, int}>}>
      */
     private function parseClueList(array $clueList): array
     {
@@ -214,21 +246,34 @@ readonly class IpuzImporter
 
         foreach ($clueList as $entry) {
             if (is_array($entry) && array_is_list($entry) && count($entry) >= 2) {
+                $num = $entry[0];
+                $text = $entry[1];
                 $result[] = [
-                    'number' => (int) $entry[0],
-                    'clue' => (string) $entry[1],
+                    'number' => is_numeric($num) ? (int) $num : 0,
+                    'clue' => is_scalar($text) ? (string) $text : '',
                 ];
             } elseif (is_array($entry) && isset($entry['number'])) {
+                $num = $entry['number'];
+                $text = $entry['clue'] ?? '';
                 $result[] = [
-                    'number' => (int) $entry['number'],
-                    'clue' => (string) ($entry['clue'] ?? ''),
+                    'number' => is_numeric($num) ? (int) $num : 0,
+                    'clue' => is_scalar($text) ? (string) $text : '',
                 ];
             } elseif (is_array($entry) && isset($entry['label'], $entry['clue'])) {
+                $text = $entry['clue'];
                 $parsed = [
-                    'clue' => (string) $entry['clue'],
+                    'clue' => is_scalar($text) ? (string) $text : '',
                 ];
                 if (isset($entry['cells']) && is_array($entry['cells']) && count($entry['cells']) > 0) {
-                    $parsed['cells'] = $entry['cells'];
+                    $cells = [];
+                    foreach ($entry['cells'] as $cellCoord) {
+                        if (is_array($cellCoord) && isset($cellCoord[0], $cellCoord[1]) && is_numeric($cellCoord[0]) && is_numeric($cellCoord[1])) {
+                            $cells[] = [(int) $cellCoord[0], (int) $cellCoord[1]];
+                        }
+                    }
+                    if ($cells !== []) {
+                        $parsed['cells'] = $cells;
+                    }
                 }
                 $result[] = $parsed;
             }
@@ -238,7 +283,15 @@ readonly class IpuzImporter
     }
 
     /**
-     * @return array{grid: array, cluesAcross: array, cluesDown: array}
+     * @param  array<int, array<int, mixed>>  $grid
+     * @param  list<array{number?: int, clue: string, cells?: list<array{int, int}>}>  $cluesAcross
+     * @param  list<array{number?: int, clue: string, cells?: list<array{int, int}>}>  $cluesDown
+     * @param  array<string, array<string, mixed>>  $styles
+     * @return array{
+     *     grid: array<int, array<int, mixed>>,
+     *     cluesAcross: array<int, array{number: int, clue: string}>,
+     *     cluesDown: array<int, array{number: int, clue: string}>
+     * }
      */
     private function renumber(array $grid, int $width, int $height, array $cluesAcross, array $cluesDown, array $styles = []): array
     {
@@ -255,6 +308,8 @@ readonly class IpuzImporter
     }
 
     /**
+     * @param  list<array{number?: int, clue: string, cells?: list<array{int, int}>}>  $clues
+     * @param  array<int, array{number: int, row: int, col: int, length: int}>  $slots
      * @return array<int, array{number: int, clue: string}>
      */
     private function matchCluesToSlots(array $clues, array $slots): array
@@ -325,6 +380,7 @@ readonly class IpuzImporter
     }
 
     /**
+     * @param  array<string, mixed>  $data
      * @return array<string, mixed>
      */
     private function extractMetadata(array $data): array

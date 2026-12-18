@@ -19,6 +19,7 @@ class AttemptsSeeder extends BaseActivitySeeder
     {
         DB::disableQueryLog();
 
+        /** @var list<int> $solverIds */
         $solverIds = User::where('email', 'like', 'solver%@example.com')->pluck('id')->all();
 
         if ($solverIds === []) {
@@ -27,6 +28,7 @@ class AttemptsSeeder extends BaseActivitySeeder
             return;
         }
 
+        /** @var list<int> $crosswordIds */
         $crosswordIds = Crossword::whereHas('user', fn ($q) => $q->where('email', 'like', '%@example.com'))
             ->pluck('id')
             ->all();

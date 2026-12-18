@@ -46,7 +46,7 @@ class CrosswordsSeeder extends BaseActivitySeeder
         $skipped = 0;
 
         foreach ($seedPuzzles as $puzzle) {
-            $title = $puzzle['title'] ?? 'Untitled Puzzle';
+            $title = is_string($puzzle['title'] ?? null) ? $puzzle['title'] : 'Untitled Puzzle';
 
             if (isset($existingTitles[$title])) {
                 $skipped++;
@@ -54,7 +54,8 @@ class CrosswordsSeeder extends BaseActivitySeeder
                 continue;
             }
 
-            $authorName = $this->cleanAuthorName($puzzle['author'] ?? '');
+            $rawAuthor = is_string($puzzle['author'] ?? null) ? $puzzle['author'] : '';
+            $authorName = $this->cleanAuthorName($rawAuthor);
             $owner = $constructors->get($authorName) ?? $fallbackConstructor;
 
             // Crossword::$fillable excludes user_id by design — assigning the

@@ -11,8 +11,9 @@ readonly class Crossword
      * @param  array<int, array<int, string|null>>  $solution  Solution letters (string|'#'|null|'')
      * @param  array<int, array{number: int, clue: string}>  $clues_across
      * @param  array<int, array{number: int, clue: string}>  $clues_down
-     * @param  array<string, array{shapebg?: string, bars?: list<string>}>|null  $styles  Sparse cell styles keyed by "row,col"
+     * @param  array<string, array{shapebg?: string, bars?: list<string>, number?: int}>|null  $styles  Sparse cell styles keyed by "row,col"
      * @param  array<string, mixed>|null  $metadata  Additional format-specific metadata
+     * @param  array<int, array<int, mixed>>|null  $prefilled
      */
     public function __construct(
         public int $width,
@@ -38,21 +39,36 @@ readonly class Crossword
      */
     public static function fromArray(array $data): self
     {
+        /** @var array<int, array<int, mixed>> $grid */
+        $grid = is_array($data['grid'] ?? null) ? $data['grid'] : [];
+        /** @var array<int, array<int, string|null>> $solution */
+        $solution = is_array($data['solution'] ?? null) ? $data['solution'] : [];
+        /** @var array<int, array{number: int, clue: string}> $cluesAcross */
+        $cluesAcross = is_array($data['clues_across'] ?? null) ? $data['clues_across'] : [];
+        /** @var array<int, array{number: int, clue: string}> $cluesDown */
+        $cluesDown = is_array($data['clues_down'] ?? null) ? $data['clues_down'] : [];
+        /** @var array<string, array{shapebg?: string, bars?: list<string>, number?: int}>|null $styles */
+        $styles = is_array($data['styles'] ?? null) ? $data['styles'] : null;
+        /** @var array<string, mixed>|null $metadata */
+        $metadata = is_array($data['metadata'] ?? null) ? $data['metadata'] : null;
+        /** @var array<int, array<int, mixed>>|null $prefilled */
+        $prefilled = is_array($data['prefilled'] ?? null) ? $data['prefilled'] : null;
+
         return new self(
-            width: $data['width'],
-            height: $data['height'],
-            grid: $data['grid'],
-            solution: $data['solution'],
-            clues_across: $data['clues_across'],
-            clues_down: $data['clues_down'],
-            title: $data['title'] ?? null,
-            author: $data['author'] ?? null,
-            copyright: $data['copyright'] ?? null,
-            notes: $data['notes'] ?? null,
-            kind: $data['kind'] ?? 'https://ipuz.org/crossword#1',
-            styles: $data['styles'] ?? null,
-            metadata: $data['metadata'] ?? null,
-            prefilled: $data['prefilled'] ?? null,
+            width: is_int($data['width'] ?? null) ? $data['width'] : 0,
+            height: is_int($data['height'] ?? null) ? $data['height'] : 0,
+            grid: $grid,
+            solution: $solution,
+            clues_across: $cluesAcross,
+            clues_down: $cluesDown,
+            title: is_string($data['title'] ?? null) ? $data['title'] : null,
+            author: is_string($data['author'] ?? null) ? $data['author'] : null,
+            copyright: is_string($data['copyright'] ?? null) ? $data['copyright'] : null,
+            notes: is_string($data['notes'] ?? null) ? $data['notes'] : null,
+            kind: is_string($data['kind'] ?? null) ? $data['kind'] : 'https://ipuz.org/crossword#1',
+            styles: $styles,
+            metadata: $metadata,
+            prefilled: $prefilled,
         );
     }
 

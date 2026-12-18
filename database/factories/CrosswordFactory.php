@@ -52,8 +52,8 @@ class CrosswordFactory extends Factory
     public function diamond(): static
     {
         return $this->state(function (array $attributes) {
-            $width = $attributes['width'];
-            $height = $attributes['height'];
+            $width = is_int($attributes['width'] ?? null) ? $attributes['width'] : 15;
+            $height = is_int($attributes['height'] ?? null) ? $attributes['height'] : 15;
 
             return [
                 'puzzle_type' => PuzzleType::Diamond,
@@ -87,8 +87,8 @@ class CrosswordFactory extends Factory
     public function withBlocks(): static
     {
         return $this->state(function (array $attributes) {
-            $width = $attributes['width'];
-            $height = $attributes['height'];
+            $width = is_int($attributes['width'] ?? null) ? $attributes['width'] : 15;
+            $height = is_int($attributes['height'] ?? null) ? $attributes['height'] : 15;
             $grid = Crossword::emptyGrid($width, $height);
 
             $blockPositions = [
@@ -116,9 +116,10 @@ class CrosswordFactory extends Factory
     public function withSolution(): static
     {
         return $this->state(function (array $attributes) {
-            $width = $attributes['width'];
-            $height = $attributes['height'];
-            $grid = $attributes['grid'];
+            $width = is_int($attributes['width'] ?? null) ? $attributes['width'] : 15;
+            $height = is_int($attributes['height'] ?? null) ? $attributes['height'] : 15;
+            /** @var array<int, array<int, mixed>> $grid */
+            $grid = is_array($attributes['grid'] ?? null) ? $attributes['grid'] : [];
             $solution = Crossword::emptySolution($width, $height);
 
             for ($row = 0; $row < $height; $row++) {

@@ -125,7 +125,7 @@ class PuzExporter
             for ($col = 0; $col < $crossword->width; $col++) {
                 $cell = $crossword->solution[$row][$col] ?? '';
 
-                if ($cell === '#' || $cell === null || $cell === '') {
+                if ($cell === '#' || $cell === '') {
                     $board .= '.';
                 } else {
                     $board .= strtoupper($cell[0]);
@@ -194,6 +194,8 @@ class PuzExporter
 
     /**
      * Build the null-terminated string table.
+     *
+     * @param  array<int, string>  $orderedClues
      */
     private function buildStringTable(Crossword $crossword, array $orderedClues): string
     {
@@ -267,7 +269,7 @@ class PuzExporter
                         $rebusValues[$index] = $val;
                     }
                     $pos = $row * $crossword->width + $col;
-                    $rebusGrid[$pos] = chr($index);
+                    $rebusGrid[$pos] = chr($index & 0xFF);
                 }
             }
         }

@@ -23,6 +23,7 @@ class ContestsSeeder extends BaseActivitySeeder
 
         $now = now();
 
+        /** @var list<int> $constructorIds */
         $constructorIds = Crossword::whereHas('user', fn ($q) => $q->where('email', 'like', '%@example.com'))
             ->select('user_id')
             ->distinct()
@@ -37,6 +38,7 @@ class ContestsSeeder extends BaseActivitySeeder
 
         $contestCreator = $constructorIds[0];
 
+        /** @var list<int> $crosswordIds */
         $crosswordIds = Crossword::whereHas('user', fn ($q) => $q->where('email', 'like', '%@example.com'))
             ->pluck('id')
             ->all();
@@ -65,6 +67,7 @@ class ContestsSeeder extends BaseActivitySeeder
             $this->log('Upcoming contest already exists, skipping creation.');
         }
 
+        /** @var list<int> $solverIds */
         $solverIds = User::where('email', 'like', 'solver%@example.com')->pluck('id')->all();
         $entrants = array_slice($solverIds, 0, 15);
 

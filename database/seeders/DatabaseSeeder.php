@@ -23,11 +23,12 @@ class DatabaseSeeder extends Seeder
         $adminRole = Role::firstOrCreate(['name' => 'Admin']);
         $adminRole->givePermissionTo($adminPermission);
 
+        $adminPassword = config('app.admin_password');
         $michael = User::firstOrCreate(
             ['email' => 'michael@crosswordbuilder.org'],
             [
                 'name' => 'Michael Greer',
-                'password' => Hash::make(config('app.admin_password')),
+                'password' => Hash::make(is_string($adminPassword) ? $adminPassword : ''),
                 'email_verified_at' => now(),
             ]
         );

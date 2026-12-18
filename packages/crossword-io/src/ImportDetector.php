@@ -120,6 +120,8 @@ readonly class ImportDetector
     /**
      * Try each importer in turn, returning the first successful result.
      *
+     * @return array<string, mixed>
+     *
      * @throws IpuzImportException
      */
     private function tryAll(string $contents): array

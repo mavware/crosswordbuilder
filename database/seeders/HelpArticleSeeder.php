@@ -11,12 +11,15 @@ class HelpArticleSeeder extends Seeder
 {
     public function run(): void
     {
+        $rawAppName = config('app.name');
+        $appName = is_string($rawAppName) ? $rawAppName : 'CrosswordBuilder';
+
         $articles = [
             // Getting started
             [
                 'category' => 'getting-started',
                 'slug' => 'what-is-crosswordbuilder',
-                'title' => 'What is '.config('app.name'),
+                'title' => 'What is '.$appName,
                 'summary' => 'A community-driven crossword platform where you can build, publish, and solve original puzzles.',
                 'body' => <<<'MD'
                 CrosswordBuilder is a free platform for people who love crosswords. You can:
@@ -52,7 +55,7 @@ class HelpArticleSeeder extends Seeder
                 'category' => 'constructing',
                 'slug' => 'import-existing-puzzles',
                 'title' => 'Can I import puzzles I built elsewhere?',
-                'summary' => 'Yes — '.config('app.name').' reads .ipuz, .puz (Across Lite), and .jpz files.',
+                'summary' => 'Yes — '.$appName.' reads .ipuz, .puz (Across Lite), and .jpz files.',
                 'body' => <<<'MD'
                 You can import existing puzzles in any of the standard formats:
 

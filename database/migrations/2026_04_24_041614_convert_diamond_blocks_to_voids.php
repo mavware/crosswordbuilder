@@ -32,19 +32,28 @@ return new class extends Migration
             ->where('puzzle_type', PuzzleType::Diamond->value)
             ->orderBy('id')
             ->each(function (object $row) use ($diamondCells, $numberer): void {
-                $grid = json_decode($row->grid, true);
-                $solution = json_decode($row->solution, true);
+                $grid = is_string($row->grid ?? null) ? json_decode($row->grid, true) : null;
+                $solution = is_string($row->solution ?? null) ? json_decode($row->solution, true) : null;
                 if (! is_array($grid) || ! is_array($solution)) {
                     return;
                 }
 
-                $diamondMask = $diamondCells((int) $row->width, (int) $row->height);
+                /** @var array<int, mixed> $grid */
+                /** @var array<int, array<int, mixed>> $solution */
+                $width = is_numeric($row->width ?? null) ? (int) $row->width : 0;
+                $height = is_numeric($row->height ?? null) ? (int) $row->height : 0;
+                $diamondMask = $diamondCells($width, $height);
                 $changed = false;
 
                 foreach ($grid as $r => $rowCells) {
+                    if (! is_array($rowCells)) {
+                        continue;
+                    }
+
                     foreach ($rowCells as $c => $cell) {
                         if (isset($diamondMask[$r.','.$c]) && $cell === '#') {
-                            $grid[$r][$c] = null;
+                            $rowCells[$c] = null;
+                            $grid[$r] = $rowCells;
                             $solution[$r][$c] = null;
                             $changed = true;
                         }
@@ -55,10 +64,15 @@ return new class extends Migration
                     return;
                 }
 
-                $result = $numberer->number($grid, (int) $row->width, (int) $row->height, json_decode($row->styles ?? 'null', true) ?? []);
+                /** @var array<int, array<int, mixed>> $typedGrid */
+                $typedGrid = $grid;
+                $rawStyles = is_string($row->styles ?? null) ? json_decode($row->styles, true) : null;
+                /** @var array<string, array<string, mixed>> $styles */
+                $styles = is_array($rawStyles) ? $rawStyles : [];
+                $result = $numberer->number($typedGrid, $width, $height, $styles);
 
                 DB::table('crosswords')
-                    ->where('id', $row->id)
+                    ->where('id', $row->id ?? null)
                     ->update([
                         'grid' => json_encode($result['grid']),
                         'solution' => json_encode($solution),

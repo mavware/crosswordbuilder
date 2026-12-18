@@ -13,7 +13,7 @@ class GridNumberer
      * as word boundaries alongside black squares and void cells.
      *
      * @param  array<int, array<int, mixed>>  $grid
-     * @param  array<string, array{bars?: list<string>, shapebg?: string}>  $styles
+     * @param  array<string, array<string, mixed>>  $styles
      * @return array{
      *     grid: array<int, array<int, mixed>>,
      *     across: array<int, array{number: int, row: int, col: int, length: int}>,
@@ -84,6 +84,9 @@ class GridNumberer
         ];
     }
 
+    /**
+     * @param  array<int, array<int, mixed>>  $grid
+     */
     private function isBlock(array $grid, int $row, int $col): bool
     {
         $cell = $grid[$row][$col] ?? null;
@@ -92,17 +95,19 @@ class GridNumberer
     }
 
     /**
-     * @param  array<string, array{bars?: list<string>}>  $styles
+     * @param  array<string, array<string, mixed>>  $styles
      */
     private function hasBar(array $styles, int $row, int $col, string $edge): bool
     {
         $key = $row.','.$col;
+        $bars = $styles[$key]['bars'] ?? null;
 
-        return in_array($edge, $styles[$key]['bars'] ?? [], true);
+        return is_array($bars) && in_array($edge, $bars, true);
     }
 
     /**
-     * @param  array<string, array{bars?: list<string>}>  $styles
+     * @param  array<int, array<int, mixed>>  $grid
+     * @param  array<string, array<string, mixed>>  $styles
      */
     private function hasLeftBoundary(array $grid, int $row, int $col, array $styles): bool
     {
@@ -119,7 +124,8 @@ class GridNumberer
     }
 
     /**
-     * @param  array<string, array{bars?: list<string>}>  $styles
+     * @param  array<int, array<int, mixed>>  $grid
+     * @param  array<string, array<string, mixed>>  $styles
      */
     private function hasTopBoundary(array $grid, int $row, int $col, array $styles): bool
     {
@@ -136,7 +142,8 @@ class GridNumberer
     }
 
     /**
-     * @param  array<string, array{bars?: list<string>}>  $styles
+     * @param  array<int, array<int, mixed>>  $grid
+     * @param  array<string, array<string, mixed>>  $styles
      */
     private function hasRightBoundary(array $grid, int $row, int $col, int $width, array $styles): bool
     {
@@ -153,7 +160,8 @@ class GridNumberer
     }
 
     /**
-     * @param  array<string, array{bars?: list<string>}>  $styles
+     * @param  array<int, array<int, mixed>>  $grid
+     * @param  array<string, array<string, mixed>>  $styles
      */
     private function hasBottomBoundary(array $grid, int $row, int $col, int $height, array $styles): bool
     {
@@ -170,7 +178,8 @@ class GridNumberer
     }
 
     /**
-     * @param  array<string, array{bars?: list<string>}>  $styles
+     * @param  array<int, array<int, mixed>>  $grid
+     * @param  array<string, array<string, mixed>>  $styles
      */
     private function startsAcross(array $grid, int $row, int $col, int $width, array $styles): bool
     {
@@ -181,7 +190,8 @@ class GridNumberer
     }
 
     /**
-     * @param  array<string, array{bars?: list<string>}>  $styles
+     * @param  array<int, array<int, mixed>>  $grid
+     * @param  array<string, array<string, mixed>>  $styles
      */
     private function startsDown(array $grid, int $row, int $col, int $height, array $styles): bool
     {
@@ -192,7 +202,8 @@ class GridNumberer
     }
 
     /**
-     * @param  array<string, array{bars?: list<string>}>  $styles
+     * @param  array<int, array<int, mixed>>  $grid
+     * @param  array<string, array<string, mixed>>  $styles
      */
     private function wordLength(array $grid, int $row, int $col, int $max, string $direction, array $styles): int
     {

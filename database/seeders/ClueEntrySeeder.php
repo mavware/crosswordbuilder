@@ -39,14 +39,17 @@ class ClueEntrySeeder extends Seeder
             throw new RuntimeException('Failed to download or extract clues data file.');
         }
 
-        $this->command->info('Removing existing standalone clue entries...');
+        $this->command?->info('Removing existing standalone clue entries...');
         ClueEntry::whereNull('crossword_id')->delete();
 
-        $this->command->info('Importing clues from xd corpus...');
+        $this->command?->info('Importing clues from xd corpus...');
         ini_set('memory_limit', '2G');
         DB::disableQueryLog();
 
         $handle = fopen($tsvPath, 'r');
+        if ($handle === false) {
+            throw new RuntimeException("Failed to open clues TSV file at $tsvPath.");
+        }
         $batch = [];
         $count = 0;
         $skipped = 0;
@@ -118,7 +121,7 @@ class ClueEntrySeeder extends Seeder
                 $batch = [];
 
                 if ($count % 100_000 === 0) {
-                    $this->command->info("  Imported $count clues...");
+                    $this->command?->info("  Imported $count clues...");
                 }
             }
         }
@@ -133,7 +136,7 @@ class ClueEntrySeeder extends Seeder
         // Free memory
         $seen = [];
 
-        $this->command->info("Imported $count unique clue entries ($skipped skipped).");
+        $this->command?->info("Imported $count unique clue entries ($skipped skipped).");
     }
 
     /**
@@ -142,13 +145,13 @@ class ClueEntrySeeder extends Seeder
     private function ensureDataFile(string $zipPath, string $tsvPath): bool
     {
         if (file_exists($tsvPath)) {
-            $this->command->info('Using cached clues TSV file.');
+            $this->command?->info('Using cached clues TSV file.');
 
             return true;
         }
 
         if (! file_exists($zipPath)) {
-            $this->command->info('Downloading xd-clues.zip (~84MB)...');
+            $this->command?->info('Downloading xd-clues.zip (~84MB)...');
 
             $dir = dirname($zipPath);
 
@@ -160,20 +163,20 @@ class ClueEntrySeeder extends Seeder
             $result = @copy(self::DOWNLOAD_URL, $zipPath, $context);
 
             if (! $result || ! file_exists($zipPath)) {
-                $this->command->error('Failed to download xd-clues.zip. Check your internet connection.');
+                $this->command?->error('Failed to download xd-clues.zip. Check your internet connection.');
 
                 return false;
             }
 
-            $this->command->info('Download complete.');
+            $this->command?->info('Download complete.');
         }
 
-        $this->command->info('Extracting clues TSV...');
+        $this->command?->info('Extracting clues TSV...');
 
         $zip = new ZipArchive;
 
         if ($zip->open($zipPath) !== true) {
-            $this->command->error('Failed to open zip file.');
+            $this->command?->error('Failed to open zip file.');
 
             return false;
         }
@@ -183,12 +186,20 @@ class ClueEntrySeeder extends Seeder
 
         if (! $stream) {
             $zip->close();
-            $this->command->error('clues.tsv not found in zip archive.');
+            $this->command?->error('clues.tsv not found in zip archive.');
 
             return false;
         }
 
         $out = fopen($tsvPath, 'w');
+        if ($out === false) {
+            fclose($stream);
+            $zip->close();
+            $this->command?->error("Failed to open $tsvPath for writing.");
+
+            return false;
+        }
+
         stream_copy_to_stream($stream, $out);
         fclose($out);
         fclose($stream);
@@ -197,7 +208,7 @@ class ClueEntrySeeder extends Seeder
         // Clean up zip to save disk space
         unlink($zipPath);
 
-        $this->command->info('Extraction complete.');
+        $this->command?->info('Extraction complete.');
 
         return true;
     }

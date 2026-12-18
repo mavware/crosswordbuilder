@@ -21,14 +21,16 @@ class AchievementsSeeder extends BaseActivitySeeder
 
         $now = now();
 
+        /** @var list<int> $solversWithCompletions */
         $solversWithCompletions = PuzzleAttempt::where('is_completed', true)
             ->whereHas('user', fn ($q) => $q->where('email', 'like', 'solver%@example.com'))
             ->select('user_id')
             ->distinct()
+            ->limit(20)
             ->pluck('user_id')
-            ->take(20)
             ->all();
 
+        /** @var list<int> $constructorIds */
         $constructorIds = Crossword::whereHas('user', fn ($q) => $q->where('email', 'like', '%@example.com'))
             ->select('user_id')
             ->distinct()

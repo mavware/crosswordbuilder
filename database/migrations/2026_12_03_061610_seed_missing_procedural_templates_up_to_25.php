@@ -103,7 +103,7 @@ return new class extends Migration
             ->get(['name', 'width', 'height', 'grid', 'styles'])
             ->each(function (Template $template) use (&$existingNames, &$existingGrids): void {
                 $existingNames[$template->name] = true;
-                if ($template->styles === null && is_array($template->grid)) {
+                if ($template->styles === null) {
                     $existingGrids["{$template->width}x$template->height:".self::fingerprint($template->grid)] = true;
                 }
             });
@@ -195,7 +195,12 @@ return new class extends Migration
 
         $decoded = json_decode((string) file_get_contents($path), true);
 
-        return is_array($decoded) ? $decoded : [];
+        if (! is_array($decoded)) {
+            return [];
+        }
+
+        /** @var list<array{name: string, width: int, height: int, grid: array<int, array<int, int|string>>, min_word_length?: int, annotation?: array{philosophy: string, strengths?: list<string>|null, compromises?: list<string>|null, best_for?: string|null, avoid_when?: string|null}}> $decoded */
+        return $decoded;
     }
 
     /**
