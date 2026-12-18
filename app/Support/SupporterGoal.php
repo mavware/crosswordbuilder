@@ -17,7 +17,7 @@ use Laravel\Cashier\Subscription;
  */
 class SupporterGoal
 {
-    public const DOLLARS_PER_SUPPORTER = 5;
+    public const int DOLLARS_PER_SUPPORTER = 5;
 
     private ?int $supporterCount = null;
 

@@ -15,39 +15,39 @@ class OgImageGenerator
 {
     use DrawsOnImage;
 
-    private const CANVAS_W = 1200;
+    private const int CANVAS_W = 1200;
 
-    private const CANVAS_H = 630;
+    private const int CANVAS_H = 630;
 
-    private const GRID_BOX = 500;
+    private const int GRID_BOX = 500;
 
-    private const GRID_X = 65;
+    private const int GRID_X = 65;
 
-    private const GRID_Y = 65;
+    private const int GRID_Y = 65;
 
-    private const TEXT_X = 620;
+    private const int TEXT_X = 620;
 
-    private const COLOR_BG = [0x0A, 0x0A, 0x0A];
+    private const array COLOR_BG = [0x0A, 0x0A, 0x0A];
 
-    private const COLOR_GRID_LINE = [0x52, 0x52, 0x52];
+    private const array COLOR_GRID_LINE = [0x52, 0x52, 0x52];
 
-    private const COLOR_BLOCK = [0x52, 0x52, 0x52];
+    private const array COLOR_BLOCK = [0x52, 0x52, 0x52];
 
-    private const COLOR_CELL = [0xF5, 0xF5, 0xF5];
+    private const array COLOR_CELL = [0xF5, 0xF5, 0xF5];
 
-    private const COLOR_NUMBER = [0x52, 0x52, 0x52];
+    private const array COLOR_NUMBER = [0x52, 0x52, 0x52];
 
-    private const COLOR_AMBER = [0xF5, 0x9E, 0x0B];
+    private const array COLOR_AMBER = [0xF5, 0x9E, 0x0B];
 
-    private const COLOR_TITLE = [0xFA, 0xFA, 0xFA];
+    private const array COLOR_TITLE = [0xFA, 0xFA, 0xFA];
 
-    private const COLOR_TEXT = [0xA3, 0xA3, 0xA3];
+    private const array COLOR_TEXT = [0xA3, 0xA3, 0xA3];
 
-    private const COLOR_MUTED = [0x73, 0x73, 0x73];
+    private const array COLOR_MUTED = [0x73, 0x73, 0x73];
 
-    private const COLOR_BAR = [0xF5, 0x9E, 0x0B];
+    private const array COLOR_BAR = [0xF5, 0x9E, 0x0B];
 
-    public function __construct(private GridNumberer $numberer) {}
+    public function __construct(private readonly GridNumberer $numberer) {}
 
     /**
      * Render a 1200x630 PNG for sharing this puzzle on social platforms.

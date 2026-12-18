@@ -7,9 +7,11 @@ namespace App\Models;
 use App\Observers\HelpArticleObserver;
 use Database\Factories\HelpArticleFactory;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
+use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use League\CommonMark\Exception\CommonMarkException;
 use League\CommonMark\GithubFlavoredMarkdownConverter;
 
 #[ObservedBy([HelpArticleObserver::class])]
@@ -22,7 +24,7 @@ class HelpArticle extends Model
      * Categories the storefront groups articles into. Keep keys stable; labels
      * are surfaced by displayCategory() so we can translate them.
      */
-    public const CATEGORIES = [
+    public const array CATEGORIES = [
         'getting-started' => 'Getting started',
         'constructing' => 'Constructing',
         'solving' => 'Solving',
@@ -58,7 +60,8 @@ class HelpArticle extends Model
      * @param  Builder<static>  $query
      * @return Builder<static>
      */
-    public function scopePublished(Builder $query): Builder
+    #[Scope]
+    public function published(Builder $query): Builder
     {
         return $query->where('is_published', true)
             ->where(function (Builder $q): void {
@@ -66,12 +69,15 @@ class HelpArticle extends Model
             });
     }
 
+    /**
+     * @throws CommonMarkException
+     */
     public function getRenderedBodyAttribute(): string
     {
-        return (string) (new GithubFlavoredMarkdownConverter([
+        return (string) new GithubFlavoredMarkdownConverter([
             'html_input' => 'escape',
             'allow_unsafe_links' => false,
-        ]))->convert($this->body);
+        ])->convert($this->body);
     }
 
     public function getCategoryLabelAttribute(): string

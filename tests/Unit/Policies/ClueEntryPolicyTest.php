@@ -23,15 +23,18 @@ function makeClueEntry(int $ownerId): ClueEntry
 }
 
 test('viewAny allows any authenticated user', function () {
-    expect($this->policy->viewAny($this->owner))->toBeTrue();
+    expect($this->policy->viewAny())->toBeTrue();
 });
 
 test('create allows any authenticated user', function () {
-    expect($this->policy->create($this->owner))->toBeTrue();
+    expect($this->policy->create())->toBeTrue();
 });
 
 test('update allows the owner', function () {
-    expect($this->policy->update($this->owner, makeClueEntry(1)))->toBeTrue();
+    1
+        |> makeClueEntry(...)
+        |> (fn ($x) => $this->policy->update($this->owner, $x))
+        |> expect(...)->toBeTrue();
 });
 
 test('update denies non-owners', function () {
@@ -39,7 +42,10 @@ test('update denies non-owners', function () {
     $nonAdmin->id = 2;
     $nonAdmin->shouldReceive('hasRole')->with('Admin')->andReturnFalse();
 
-    expect($this->policy->update($nonAdmin, makeClueEntry(1)))->toBeFalse();
+    1
+        |> makeClueEntry(...)
+        |> (fn ($x) => $this->policy->update($nonAdmin, $x))
+        |> expect(...)->toBeFalse();
 });
 
 test('update allows admins who are not the owner', function () {

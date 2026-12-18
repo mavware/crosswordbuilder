@@ -58,10 +58,12 @@ class ProfanityFilter
         if ($this->words === null) {
             /** @var array<int, string> $configured */
             $configured = config('profanity.words', []);
-            $this->words = array_values(array_filter(array_map(
+            $this->words = array_map(
                 fn ($w) => strtolower(trim((string) $w)),
                 $configured,
-            )));
+            )
+                    |> array_filter(...)
+                    |> array_values(...);
         }
 
         return $this->words;

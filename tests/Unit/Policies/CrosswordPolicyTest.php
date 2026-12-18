@@ -24,7 +24,7 @@ function makeCrossword(int $ownerId, bool $published = false): Crossword
 }
 
 test('viewAny allows any authenticated user', function () {
-    expect($this->policy->viewAny($this->owner))->toBeTrue();
+    expect($this->policy->viewAny())->toBeTrue();
 });
 
 test('view allows the owner regardless of published status', function () {
@@ -52,7 +52,7 @@ test('solve denies other users for unpublished crosswords', function () {
 });
 
 test('create allows any authenticated user', function () {
-    expect($this->policy->create($this->owner))->toBeTrue();
+    expect($this->policy->create())->toBeTrue();
 });
 
 test('update allows the owner', function () {

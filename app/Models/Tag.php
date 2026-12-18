@@ -36,7 +36,7 @@ class Tag extends Model
      *
      * @var list<string>
      */
-    public const STANDARD = [
+    public const array STANDARD = [
         'Themed',
         'Themeless',
         'Cryptic',

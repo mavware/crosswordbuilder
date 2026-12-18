@@ -8,6 +8,7 @@ use Carbon\CarbonImmutable;
 use Database\Factories\ContestFactory;
 use Eloquent;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -158,7 +159,8 @@ class Contest extends Model
      * @param  Builder<static>  $query
      * @return Builder<static>
      */
-    public function scopeActive(Builder $query): Builder
+    #[Scope]
+    public function active(Builder $query): Builder
     {
         return $query->where('status', 'active')
             ->where('starts_at', '<=', now())
@@ -171,7 +173,8 @@ class Contest extends Model
      * @param  Builder<static>  $query
      * @return Builder<static>
      */
-    public function scopeUpcoming(Builder $query): Builder
+    #[Scope]
+    public function upcoming(Builder $query): Builder
     {
         return $query->where(function (Builder $q) {
             $q->where('status', 'upcoming')
@@ -191,7 +194,8 @@ class Contest extends Model
      * @param  Builder<static>  $query
      * @return Builder<static>
      */
-    public function scopeEnded(Builder $query): Builder
+    #[Scope]
+    public function ended(Builder $query): Builder
     {
         return $query->where('status', 'ended');
     }
@@ -202,7 +206,8 @@ class Contest extends Model
      * @param  Builder<static>  $query
      * @return Builder<static>
      */
-    public function scopePublished(Builder $query): Builder
+    #[Scope]
+    public function published(Builder $query): Builder
     {
         return $query->whereNotIn('status', ['draft', 'archived'])
             ->where(function (Builder $q) {

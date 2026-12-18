@@ -9,12 +9,12 @@ use App\Models\User;
 
 class RoadmapItemPolicy
 {
-    public function viewAny(User $user): bool
+    public function viewAny(): bool
     {
         return true;
     }
 
-    public function view(User $user, RoadmapItem $roadmapItem): bool
+    public function view(): bool
     {
         return true;
     }

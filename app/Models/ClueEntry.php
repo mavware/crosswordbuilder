@@ -11,6 +11,7 @@ use Carbon\CarbonImmutable;
 use Database\Factories\ClueEntryFactory;
 use Eloquent;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
+use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -53,9 +54,9 @@ class ClueEntry extends Model
     /** @use HasFactory<ClueEntryFactory> */
     use HasFactory;
 
-    public const STATUS_PENDING = 'pending';
+    public const string STATUS_PENDING = 'pending';
 
-    public const STATUS_APPROVED = 'approved';
+    public const string STATUS_APPROVED = 'approved';
 
     /** @var list<string> */
     protected $fillable = [
@@ -145,7 +146,8 @@ class ClueEntry extends Model
      * @param  Builder<static>  $query
      * @return Builder<static>
      */
-    public function scopePending(Builder $query): Builder
+    #[Scope]
+    public function pending(Builder $query): Builder
     {
         return $query->where('status', self::STATUS_PENDING);
     }
@@ -154,7 +156,8 @@ class ClueEntry extends Model
      * @param  Builder<static>  $query
      * @return Builder<static>
      */
-    public function scopeApproved(Builder $query): Builder
+    #[Scope]
+    public function approved(Builder $query): Builder
     {
         return $query->where('status', self::STATUS_APPROVED);
     }

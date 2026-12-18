@@ -23,7 +23,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $schedule->command('users:prune-anonymous')->dailyAt('03:30');
     })
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->validateCsrfTokens(except: ['stripe/*']);
+        $middleware->preventRequestForgery(except: ['stripe/*']);
         $middleware->append(SecurityHeaders::class);
         // Runs after the session/auth layers so the user is resolved; feeds users:prune-anonymous.
         $middleware->web(append: TrackLastSeen::class);

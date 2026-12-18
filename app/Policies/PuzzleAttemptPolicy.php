@@ -9,7 +9,7 @@ use App\Models\User;
 
 class PuzzleAttemptPolicy
 {
-    public function viewAny(User $user): bool
+    public function viewAny(): bool
     {
         return true;
     }

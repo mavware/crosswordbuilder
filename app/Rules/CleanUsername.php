@@ -9,9 +9,9 @@ use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Translation\PotentiallyTranslatedString;
 
-class CleanUsername implements ValidationRule
+readonly class CleanUsername implements ValidationRule
 {
-    public function __construct(private readonly ProfanityFilter $filter) {}
+    public function __construct(private ProfanityFilter $filter) {}
 
     /**
      * @param  Closure(string, ?string=): PotentiallyTranslatedString  $fail

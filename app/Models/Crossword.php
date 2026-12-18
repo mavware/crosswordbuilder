@@ -14,6 +14,7 @@ use Database\Factories\CrosswordFactory;
 use Eloquent;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
+use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -120,9 +121,10 @@ class Crossword extends Model
      * @param  Builder<Crossword>  $query
      * @return Builder<Crossword>
      */
-    public function scopeSafeFor(Builder $query, ?User $user): Builder
+    #[Scope]
+    public function safeFor(Builder $query, ?User $user): Builder
     {
-        $safe = $user === null ? true : (bool) $user->safe_search_enabled;
+        $safe = $user === null || $user->safe_search_enabled;
         if (! $safe) {
             return $query;
         }
@@ -151,7 +153,7 @@ class Crossword extends Model
             return true;
         }
 
-        return ! (bool) $user->safe_search_enabled;
+        return ! $user->safe_search_enabled;
     }
 
     /**
@@ -539,13 +541,10 @@ class Crossword extends Model
             return false;
         }
 
-        foreach ($this->meta_answers ?? [] as $answer) {
-            if (self::normalizeMetaAnswer((string) $answer) === $normalized) {
-                return true;
-            }
-        }
-
-        return false;
+        return array_any(
+            $this->meta_answers ?? [],
+            fn ($answer) => self::normalizeMetaAnswer((string) $answer) === $normalized
+        );
     }
 
     /**

@@ -23,7 +23,7 @@ function makeAttempt(int $ownerId): PuzzleAttempt
 }
 
 test('viewAny allows any authenticated user', function () {
-    expect($this->policy->viewAny($this->owner))->toBeTrue();
+    expect($this->policy->viewAny())->toBeTrue();
 });
 
 test('view allows the attempt owner', function () {

@@ -294,7 +294,7 @@ class User extends Authenticatable implements FilamentUser, PasskeyUser
     {
         return $this->hasRole('Admin')
             || $this->hasActiveManualPro()
-            || $this->subscribed('default');
+            || $this->subscribed();
     }
 
     /**
@@ -309,7 +309,7 @@ class User extends Authenticatable implements FilamentUser, PasskeyUser
     public function isSupporter(): bool
     {
         if ($this->relationLoaded('subscriptions')) {
-            return $this->subscribed('default');
+            return $this->subscribed();
         }
 
         return Subscription::query()
@@ -352,7 +352,7 @@ class User extends Authenticatable implements FilamentUser, PasskeyUser
      */
     public function isAnonymous(): bool
     {
-        return (bool) $this->is_anonymous;
+        return $this->is_anonymous;
     }
 
     public function canAccessPanel(Panel $panel): bool

@@ -14,65 +14,65 @@ beforeEach(function () {
 });
 
 test('viewAny allows guests', function () {
-    expect($this->policy->viewAny(null))->toBeTrue();
+    expect($this->policy->viewAny())->toBeTrue();
 });
 
 test('viewAny allows authenticated users', function () {
     $user = User::factory()->create();
 
-    expect($this->policy->viewAny($user))->toBeTrue();
+    expect($this->policy->viewAny())->toBeTrue();
 });
 
 test('view allows non-draft, non-archived contests for guests', function () {
     $contest = Contest::factory()->active()->create();
 
-    expect($this->policy->view(null, $contest))->toBeTrue();
+    expect($this->policy->view($contest))->toBeTrue();
 });
 
 test('view denies draft contests', function () {
     $contest = Contest::factory()->draft()->create();
 
-    expect($this->policy->view(null, $contest))->toBeFalse();
+    expect($this->policy->view($contest))->toBeFalse();
 });
 
 test('view denies archived contests', function () {
     $contest = Contest::factory()->create(['status' => 'archived']);
 
-    expect($this->policy->view(null, $contest))->toBeFalse();
+    expect($this->policy->view($contest))->toBeFalse();
 });
 
 test('view allows ended contests', function () {
     $contest = Contest::factory()->ended()->create();
 
-    expect($this->policy->view(null, $contest))->toBeTrue();
+    expect($this->policy->view($contest))->toBeTrue();
 });
 
 test('register allows for upcoming contests', function () {
     $user = User::factory()->create();
     $contest = Contest::factory()->upcoming()->create();
 
-    expect($this->policy->register($user, $contest))->toBeTrue();
+    expect($this->policy->register($contest))->toBeTrue();
 });
 
 test('register allows for active contests', function () {
     $user = User::factory()->create();
     $contest = Contest::factory()->active()->create();
 
-    expect($this->policy->register($user, $contest))->toBeTrue();
+    expect($this->policy->register($contest))->toBeTrue();
 });
 
 test('register denies for ended contests', function () {
     $user = User::factory()->create();
     $contest = Contest::factory()->ended()->create();
 
-    expect($this->policy->register($user, $contest))->toBeFalse();
+    expect($this->policy->register($contest))->toBeFalse();
 });
 
 test('register denies for draft contests', function () {
     $user = User::factory()->create();
     $contest = Contest::factory()->draft()->create();
 
-    expect($this->policy->register($user, $contest))->toBeFalse();
+    expect($this->policy->register($contest))->toBeFalse();
 });
 
 test('solve allows registered users on active contests', function () {
@@ -171,11 +171,11 @@ test('submitMeta allows unlimited attempts when max_meta_attempts is zero', func
 test('viewLeaderboard allows for non-draft contests', function (string $status) {
     $contest = Contest::factory()->create(['status' => $status]);
 
-    expect($this->policy->viewLeaderboard(null, $contest))->toBeTrue();
+    expect($this->policy->viewLeaderboard($contest))->toBeTrue();
 })->with(['active', 'upcoming', 'ended', 'archived']);
 
 test('viewLeaderboard denies for draft contests', function () {
     $contest = Contest::factory()->draft()->create();
 
-    expect($this->policy->viewLeaderboard(null, $contest))->toBeFalse();
+    expect($this->policy->viewLeaderboard($contest))->toBeFalse();
 });

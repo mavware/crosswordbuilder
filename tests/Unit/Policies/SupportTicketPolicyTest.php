@@ -30,7 +30,7 @@ function makeTicket(int $ownerId, ?int $assignedTo = null, string $status = 'ope
 }
 
 test('viewAny allows any authenticated user', function () {
-    expect($this->policy->viewAny($this->owner))->toBeTrue();
+    expect($this->policy->viewAny())->toBeTrue();
 });
 
 test('view allows the ticket owner', function () {
@@ -51,7 +51,7 @@ test('view denies non-owner non-admin', function () {
 });
 
 test('create allows any authenticated user', function () {
-    expect($this->policy->create($this->owner))->toBeTrue();
+    expect($this->policy->create())->toBeTrue();
 });
 
 test('update allows the ticket owner', function () {
@@ -86,13 +86,15 @@ test('respond allows any admin on an open ticket', function () {
 });
 
 test('respond denies non-owner non-admin', function () {
-    expect($this->policy->respond($this->otherUser, makeTicket(1, null, 'open')))->toBeFalse();
+    makeTicket(1)
+        |> (fn ($x) => $this->policy->respond($this->otherUser, $x))
+        |> expect(...)->toBeFalse();
 });
 
 test('delete allows admin', function () {
-    expect($this->policy->delete($this->admin, makeTicket(1)))->toBeTrue();
+    expect($this->policy->delete($this->admin))->toBeTrue();
 });
 
 test('delete denies non-admin', function () {
-    expect($this->policy->delete($this->otherUser, makeTicket(1)))->toBeFalse();
+    expect($this->policy->delete($this->otherUser))->toBeFalse();
 });

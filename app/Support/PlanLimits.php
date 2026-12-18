@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Support;
 
-class PlanLimits
+readonly class PlanLimits
 {
     public function __construct(
         private bool $isPro,

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Models;
 
 use Database\Factories\ContentReportFactory;
+use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -16,19 +17,19 @@ class ContentReport extends Model
     /** @use HasFactory<ContentReportFactory> */
     use HasFactory;
 
-    public const STATUS_PENDING = 'pending';
+    public const string STATUS_PENDING = 'pending';
 
-    public const STATUS_REVIEWING = 'reviewing';
+    public const string STATUS_REVIEWING = 'reviewing';
 
-    public const STATUS_ACTIONED = 'actioned';
+    public const string STATUS_ACTIONED = 'actioned';
 
-    public const STATUS_DISMISSED = 'dismissed';
+    public const string STATUS_DISMISSED = 'dismissed';
 
     /**
      * The reasons users can pick when filing a report. Keys stay stable so we
      * can filter on them; labels are translated in the UI.
      */
-    public const REASONS = [
+    public const array REASONS = [
         'spam' => 'Spam or self-promotion',
         'harassment' => 'Harassment or hateful content',
         'copyright' => 'Copyright infringement',
@@ -41,7 +42,7 @@ class ContentReport extends Model
      * The polymorphic targets we accept. Used by the report-button component
      * to translate a class string into a stable short key.
      */
-    public const REPORTABLE_TYPES = [
+    public const array REPORTABLE_TYPES = [
         Crossword::class => 'puzzle',
         PuzzleComment::class => 'comment',
         User::class => 'profile',
@@ -94,7 +95,8 @@ class ContentReport extends Model
      * @param  Builder<static>  $query
      * @return Builder<static>
      */
-    public function scopeOpen(Builder $query): Builder
+    #[Scope]
+    public function open(Builder $query): Builder
     {
         return $query->whereIn('status', [self::STATUS_PENDING, self::STATUS_REVIEWING]);
     }

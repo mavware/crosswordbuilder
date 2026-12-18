@@ -8,6 +8,7 @@ use Carbon\CarbonImmutable;
 use Database\Factories\SupportTicketFactory;
 use Eloquent;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -60,7 +61,8 @@ class SupportTicket extends Model
      * @param  Builder<static>  $query
      * @return Builder<static>
      */
-    public function scopeUnclosed(Builder $query): Builder
+    #[Scope]
+    public function unclosed(Builder $query): Builder
     {
         return $query->where('status', '!=', 'closed');
     }

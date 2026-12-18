@@ -8,6 +8,7 @@ use Carbon\CarbonImmutable;
 use Carbon\CarbonInterface;
 use Database\Factories\DailyPuzzleFactory;
 use Eloquent;
+use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -69,7 +70,8 @@ class DailyPuzzle extends Model
      * @param  Builder<static>  $query
      * @return Builder<static>
      */
-    public function scopeForDate(Builder $query, CarbonInterface|string $date): Builder
+    #[Scope]
+    public function forDate(Builder $query, CarbonInterface|string $date): Builder
     {
         $dateString = $date instanceof CarbonInterface ? $date->toDateString() : $date;
 

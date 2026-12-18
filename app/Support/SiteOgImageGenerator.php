@@ -22,35 +22,35 @@ class SiteOgImageGenerator
 {
     use DrawsOnImage;
 
-    private const CANVAS_W = 1200;
+    private const int CANVAS_W = 1200;
 
-    private const CANVAS_H = 630;
+    private const int CANVAS_H = 630;
 
-    private const GRID_BOX = 500;
+    private const int GRID_BOX = 500;
 
-    private const GRID_X = 65;
+    private const int GRID_X = 65;
 
-    private const GRID_Y = 65;
+    private const int GRID_Y = 65;
 
-    private const TEXT_X = 620;
+    private const int TEXT_X = 620;
 
-    private const COLOR_BG = [0x0A, 0x0A, 0x0A];
+    private const array COLOR_BG = [0x0A, 0x0A, 0x0A];
 
-    private const COLOR_GRID_LINE = [0x52, 0x52, 0x52];
+    private const array COLOR_GRID_LINE = [0x52, 0x52, 0x52];
 
-    private const COLOR_BLOCK = [0x1C, 0x1C, 0x1C];
+    private const array COLOR_BLOCK = [0x1C, 0x1C, 0x1C];
 
-    private const COLOR_CELL = [0xF5, 0xF5, 0xF5];
+    private const array COLOR_CELL = [0xF5, 0xF5, 0xF5];
 
-    private const COLOR_NUMBER = [0x73, 0x73, 0x73];
+    private const array COLOR_NUMBER = [0x73, 0x73, 0x73];
 
-    private const COLOR_LETTER = [0x0A, 0x0A, 0x0A];
+    private const array COLOR_LETTER = [0x0A, 0x0A, 0x0A];
 
-    private const COLOR_AMBER = [0xF5, 0x9E, 0x0B];
+    private const array COLOR_AMBER = [0xF5, 0x9E, 0x0B];
 
-    private const COLOR_TITLE = [0xFA, 0xFA, 0xFA];
+    private const array COLOR_TITLE = [0xFA, 0xFA, 0xFA];
 
-    private const COLOR_TEXT = [0xA3, 0xA3, 0xA3];
+    private const array COLOR_TEXT = [0xA3, 0xA3, 0xA3];
 
     /**
      * A fixed 5x5 mini crossword. `#` = block and a letter = a filled answer
@@ -60,7 +60,7 @@ class SiteOgImageGenerator
      *
      * @var list<string>
      */
-    private const GRID = [
+    private const array GRID = [
         'BUILD',
         'O#D#E',
         'N#E#L',
@@ -155,7 +155,19 @@ class SiteOgImageGenerator
         $rawAppName = config('app.name');
         $appName = is_string($rawAppName) ? $rawAppName : '';
 
-        $this->ttfText($canvas, mb_strtoupper(__('Crossword Puzzles')), self::TEXT_X, 150, 16, $bold, self::COLOR_AMBER, letterSpacing: 4);
+        'Crossword Puzzles'
+            |> __(...)
+            |> mb_strtoupper(...)
+            |> (fn ($x) => $this->ttfText(
+                $canvas,
+                $x,
+                self::TEXT_X,
+                150,
+                16,
+                $bold,
+                self::COLOR_AMBER,
+                letterSpacing: 4
+            ));
 
         $this->wrapTtfText($canvas, $appName, self::TEXT_X, 215, 62, $bold, self::COLOR_TITLE, maxWidth: 540, lineHeight: 72, maxLines: 2);
 

@@ -8,9 +8,9 @@ use App\Http\Controllers\SitemapController;
 use App\Models\Crossword;
 use App\Support\ProfanityFilter;
 
-class CrosswordObserver
+readonly class CrosswordObserver
 {
-    public function __construct(private readonly ProfanityFilter $filter) {}
+    public function __construct(private ProfanityFilter $filter) {}
 
     /**
      * Recompute the contains_profanity flag before each save so the column
@@ -67,7 +67,7 @@ class CrosswordObserver
 
     private function invalidateSitemapIfRelevant(Crossword $crossword): void
     {
-        $isPublished = (bool) $crossword->is_published;
+        $isPublished = $crossword->is_published;
         $wasPublished = (bool) ($crossword->getOriginal('is_published') ?? false);
 
         if ($isPublished || $wasPublished) {
