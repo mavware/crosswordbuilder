@@ -11,6 +11,7 @@ use CrosswordBuilder\CrosswordIO\Exceptions\ExportValidationException;
 use CrosswordBuilder\CrosswordIO\Exporters\IpuzExporter;
 use CrosswordBuilder\CrosswordIO\Exporters\JpzExporter;
 use CrosswordBuilder\CrosswordIO\Exporters\PuzExporter;
+use DOMException;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
@@ -112,6 +113,10 @@ trait ExportsCrossword
         return ! $gate || Auth::user()->planLimits()->{$gate}();
     }
 
+    /**
+     * @throws DOMException
+     * @throws ExportValidationException
+     */
     public function attemptExport(string $format): mixed
     {
         $gate = $this->getExportPlanGates()[$format] ?? null;
@@ -158,6 +163,10 @@ trait ExportsCrossword
         abort(403, "Upgrade to Pro to export .$format files.");
     }
 
+    /**
+     * @throws DOMException
+     * @throws ExportValidationException
+     */
     public function confirmExport(): mixed
     {
         $this->showExportWarning = false;
@@ -175,6 +184,10 @@ trait ExportsCrossword
         $this->exportWarnings = [];
     }
 
+    /**
+     * @throws DOMException
+     * @throws ExportValidationException
+     */
     private function runExport(string $format, bool $allowLossyExport): mixed
     {
         return match ($format) {
@@ -198,6 +211,9 @@ trait ExportsCrossword
         }, $filename, ['Content-Type' => 'application/json']);
     }
 
+    /**
+     * @throws ExportValidationException
+     */
     public function exportPuz(bool $allowLossyExport = false): StreamedResponse
     {
         $gate = $this->getExportPlanGates()['puz'] ?? null;
@@ -216,6 +232,10 @@ trait ExportsCrossword
         }, $filename, ['Content-Type' => 'application/octet-stream']);
     }
 
+    /**
+     * @throws DOMException
+     * @throws ExportValidationException
+     */
     public function exportJpz(bool $allowLossyExport = false): StreamedResponse
     {
         $gate = $this->getExportPlanGates()['jpz'] ?? null;

@@ -9,9 +9,9 @@ use Illuminate\Http\JsonResponse;
 use Laravel\Passkeys\Contracts\PasskeyLoginResponse as PasskeyLoginResponseContract;
 use Symfony\Component\HttpFoundation\Response;
 
-class PasskeyLoginResponse implements PasskeyLoginResponseContract
+readonly class PasskeyLoginResponse implements PasskeyLoginResponseContract
 {
-    public function __construct(private readonly AnonymousUserManager $anonManager) {}
+    public function __construct(private AnonymousUserManager $anonManager) {}
 
     /**
      * Passkey sign-ins arrive as XHR from the browser's WebAuthn client, so the

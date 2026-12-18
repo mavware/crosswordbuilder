@@ -10,6 +10,7 @@ use CrosswordBuilder\CrosswordIO\Exceptions\UnsupportedFeature;
 use CrosswordBuilder\CrosswordIO\GridNumberer;
 use DOMDocument;
 use DOMElement;
+use DOMException;
 
 class JpzExporter
 {
@@ -42,7 +43,7 @@ class JpzExporter
      * Export a Crossword to gzip-compressed .jpz format.
      *
      * @throws ExportValidationException
-     * @throws \DOMException
+     * @throws DOMException
      */
     public function export(Crossword $crossword, bool $allowLossyExport = false): string
     {
@@ -59,7 +60,7 @@ class JpzExporter
      * Export a Crossword to uncompressed XML string.
      *
      * @throws ExportValidationException
-     * @throws \DOMException
+     * @throws DOMException
      */
     public function toXml(Crossword $crossword, bool $allowLossyExport = false): string
     {
@@ -81,6 +82,9 @@ class JpzExporter
         return $xml !== false ? $xml : '';
     }
 
+    /**
+     * @throws DOMException
+     */
     private function buildMetadata(DOMDocument $dom, DOMElement $root, Crossword $crossword): void
     {
         $hasMetadata = $crossword->title || $crossword->author || $crossword->copyright || $crossword->notes;
@@ -109,6 +113,9 @@ class JpzExporter
         }
     }
 
+    /**
+     * @throws DOMException
+     */
     private function buildCrossword(DOMDocument $dom, DOMElement $root, Crossword $crossword): void
     {
         $crosswordEl = $dom->createElementNS(self::NS, 'crossword');
@@ -118,10 +125,13 @@ class JpzExporter
 
         $result = $this->numberer->number($crossword->grid, $crossword->width, $crossword->height, $crossword->styles ?? []);
 
-        $this->buildWords($dom, $crosswordEl, $result, $crossword);
+        $this->buildWords($dom, $crosswordEl, $result);
         $this->buildClues($dom, $crosswordEl, $result, $crossword);
     }
 
+    /**
+     * @throws DOMException
+     */
     private function buildGrid(DOMDocument $dom, DOMElement $crosswordEl, Crossword $crossword): void
     {
         $gridEl = $dom->createElementNS(self::NS, 'grid');
@@ -170,9 +180,9 @@ class JpzExporter
     }
 
     /**
-     * @throws \DOMException
+     * @throws DOMException
      */
-    private function buildWords(DOMDocument $dom, DOMElement $crosswordEl, array $result, Crossword $crossword): void
+    private function buildWords(DOMDocument $dom, DOMElement $crosswordEl, array $result): void
     {
         $wordId = 1;
         $this->wordIdMap = [];
@@ -205,6 +215,9 @@ class JpzExporter
         }
     }
 
+    /**
+     * @throws DOMException
+     */
     private function buildClues(DOMDocument $dom, DOMElement $crosswordEl, array $result, Crossword $crossword): void
     {
         $directions = [

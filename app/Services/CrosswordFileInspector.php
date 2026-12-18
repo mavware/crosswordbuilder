@@ -10,13 +10,13 @@ use CrosswordBuilder\CrosswordIO\Exporters\JpzExporter;
 use CrosswordBuilder\CrosswordIO\Exporters\PuzExporter;
 use CrosswordBuilder\CrosswordIO\GridNumberer;
 
-class CrosswordFileInspector
+readonly class CrosswordFileInspector
 {
     public function __construct(
-        private readonly GridNumberer $numberer,
-        private readonly TemplateStatsService $statsService,
-        private readonly PuzExporter $puzExporter,
-        private readonly JpzExporter $jpzExporter,
+        private GridNumberer $numberer,
+        private TemplateStatsService $statsService,
+        private PuzExporter $puzExporter,
+        private JpzExporter $jpzExporter,
     ) {}
 
     /**
@@ -58,7 +58,7 @@ class CrosswordFileInspector
         $styles = $crossword->styles ?? [];
         /** @var array<int, array<int, int|string|null>> $grid */
         $grid = $crossword->grid;
-        $numbered = $this->numberer->number($grid, $crossword->width, $crossword->height, $styles, 2);
+        $numbered = $this->numberer->number($grid, $crossword->width, $crossword->height, $styles);
         $templateStats = $this->statsService->forGrid($grid, $crossword->width, $crossword->height, $styles);
 
         $blackSquares = 0;

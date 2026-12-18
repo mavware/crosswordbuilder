@@ -16,7 +16,7 @@ class TrackLastSeen
      * Only write once per hour per user so the tracking stays a rounding
      * error against normal traffic.
      */
-    public const THROTTLE_MINUTES = 60;
+    public const int THROTTLE_MINUTES = 60;
 
     /**
      * Stamp the authenticated user's last sighting, throttled.

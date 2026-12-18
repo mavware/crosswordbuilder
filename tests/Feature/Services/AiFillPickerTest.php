@@ -39,7 +39,7 @@ test('returns the candidate chosen by the AI', function () {
     ];
 
     $picker = app(AiFillPicker::class);
-    $result = $picker->pick($candidates, title: 'Animals', notes: '');
+    $result = $picker->pick($candidates, title: 'Animals');
 
     expect($result['success'])->toBeTrue()
         ->and($result['index'])->toBe(1)
@@ -104,7 +104,6 @@ test('sends the secret theme labeled as highest priority', function () {
         ],
         title: 'Public Title',
         notes: 'Public notes',
-        pinnedWords: [],
         secretTheme: 'Musical instruments',
     );
 

@@ -29,11 +29,9 @@ class ContestsTable
                 TextColumn::make('status')
                     ->badge()
                     ->color(fn (string $state): string => match ($state) {
-                        'draft' => 'gray',
                         'upcoming' => 'info',
                         'active' => 'success',
                         'ended' => 'warning',
-                        'archived' => 'gray',
                         default => 'gray',
                     })
                     ->formatStateUsing(fn (string $state): string => ucfirst($state)),

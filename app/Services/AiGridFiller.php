@@ -6,6 +6,8 @@ namespace App\Services;
 
 use App\Models\Word;
 use App\Services\Anthropic\AnthropicClient;
+use Exception;
+use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Log;
 
 class AiGridFiller
@@ -63,7 +65,7 @@ class AiGridFiller
             }
 
             return $this->buildResult($validFills, count($slots));
-        } catch (\Exception $e) {
+        } catch (Exception $e) {
             Log::error('AI grid fill failed', ['error' => $e->getMessage()]);
 
             return [
@@ -197,10 +199,10 @@ PROMPT;
         $required = [];
 
         foreach ($slots as $slot) {
-            $candidates = array_values(array_unique(array_map(
-                'strtoupper',
-                array_filter($slot['candidates'] ?? [], fn (string $w): bool => $w !== ''),
-            )));
+            $candidates = array_filter($slot['candidates'] ?? [], fn (string $w): bool => $w !== '')
+                    |> (fn ($x) => array_map('strtoupper', $x))
+                    |> array_unique(...)
+                    |> array_values(...);
 
             $key = $this->slotKey($slot['direction'], $slot['number']);
 
@@ -393,6 +395,8 @@ PROMPT;
      * @param  list<array{direction: string, number: int, word: string}>  $filledWords
      * @param  array{model?: string, tools?: list<array<string, mixed>>, tool_choice?: array<string, mixed>, temperature?: float, thinking?: array<string, mixed>, max_tokens?: int, timeout?: int}  $options
      * @return list<array{direction: string, number: int, word: string}>|null
+     *
+     * @throws ConnectionException
      */
     private function retryWithFeedback(string $systemPrompt, array $messages, array $firstResponse, array $rejected, array $slots, array $filledWords, array $options): ?array
     {

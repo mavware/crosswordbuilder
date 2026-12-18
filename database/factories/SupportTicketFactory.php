@@ -21,7 +21,7 @@ class SupportTicketFactory extends Factory
         return [
             'user_id' => User::factory(),
             'subject' => fake()->sentence(4),
-            'description' => fake()->paragraph(3),
+            'description' => fake()->paragraph(),
             'category' => fake()->randomElement(['bug_report', 'feature_request', 'account_issue', 'puzzle_issue', 'general']),
             'status' => 'open',
             'priority' => 'normal',

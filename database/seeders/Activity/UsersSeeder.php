@@ -7,9 +7,13 @@ namespace Database\Seeders\Activity;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Random\RandomException;
 
 class UsersSeeder extends BaseActivitySeeder
 {
+    /**
+     * @throws RandomException
+     */
     protected function runStep(): void
     {
         $puzzles = $this->loadPuzzles();

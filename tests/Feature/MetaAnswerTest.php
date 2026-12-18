@@ -9,7 +9,7 @@ test('solver sees meta answer prompt after completing a puzzle with meta answers
     $user = User::factory()->create();
     $crossword = Crossword::factory()
         ->for($user)
-        ->withMetaAnswer('What is the hidden theme?', ['MOVIES'])
+        ->withMetaAnswer()
         ->create();
 
     $this->actingAs($user);
@@ -40,7 +40,7 @@ test('solver sees the meta answer beneath the puzzle before completing it and ca
     $user = User::factory()->create();
     $crossword = Crossword::factory()
         ->for($user)
-        ->withMetaAnswer('What is the hidden theme?', ['MOVIES'], reveal: true)
+        ->withMetaAnswer()
         ->create();
 
     $this->actingAs($user);
@@ -72,7 +72,7 @@ test('solver can submit a meta answer', function () {
     $user = User::factory()->create();
     $crossword = Crossword::factory()
         ->for($user)
-        ->withMetaAnswer('What is the hidden theme?', ['MOVIES'])
+        ->withMetaAnswer()
         ->create();
 
     $this->actingAs($user);
@@ -101,7 +101,7 @@ test('incorrect meta answer is flagged when reveal is enabled', function () {
     $user = User::factory()->create();
     $crossword = Crossword::factory()
         ->for($user)
-        ->withMetaAnswer('What is the hidden theme?', ['MOVIES'], reveal: true)
+        ->withMetaAnswer()
         ->create();
 
     $this->actingAs($user);
@@ -124,7 +124,7 @@ test('meta answer correctness is not revealed when reveal is disabled', function
     $user = User::factory()->create();
     $crossword = Crossword::factory()
         ->for($user)
-        ->withMetaAnswer('What is the hidden theme?', ['MOVIES'], reveal: false)
+        ->withMetaAnswer(reveal: false)
         ->create();
 
     $this->actingAs($user);
@@ -320,7 +320,7 @@ test('solver locks the blanks on a correct answer and keeps a wrong one in place
     $user = User::factory()->create();
     $crossword = Crossword::factory()
         ->for($user)
-        ->withMetaAnswer('Theme?', ['MOVIES'], reveal: true)
+        ->withMetaAnswer('Theme?')
         ->create();
 
     $this->actingAs($user);
@@ -354,7 +354,7 @@ test('solver locks the blanks on a correct answer and keeps a wrong one in place
 
 test('guests see the meta answer blanks on the public solve page and can check an answer without it being stored', function () {
     $crossword = Crossword::factory()
-        ->withMetaAnswer('What is the hidden theme?', ['MOVIES'], reveal: true)
+        ->withMetaAnswer()
         ->create(['is_published' => true]);
 
     $component = Livewire::test('pages::puzzles.solve', ['crossword' => $crossword])
@@ -380,7 +380,7 @@ test('guests see the meta answer blanks on the public solve page and can check a
 
 test('guests get no verdict when the puzzle does not reveal correctness', function () {
     $crossword = Crossword::factory()
-        ->withMetaAnswer('Theme?', ['MOVIES'], reveal: false)
+        ->withMetaAnswer('Theme?', reveal: false)
         ->create(['is_published' => true]);
 
     Livewire::test('pages::puzzles.solve', ['crossword' => $crossword])
@@ -402,7 +402,7 @@ test('previously submitted meta answer is loaded on solver mount', function () {
     $user = User::factory()->create();
     $crossword = Crossword::factory()
         ->for($user)
-        ->withMetaAnswer('What is the theme?', ['MOVIES'])
+        ->withMetaAnswer('What is the theme?')
         ->create();
 
     PuzzleAttempt::factory()->create([
@@ -425,7 +425,7 @@ test('the meta answer blanks sit directly under the grid, ahead of the clue pane
     $user = User::factory()->create();
     $crossword = Crossword::factory()
         ->for($user)
-        ->withMetaAnswer('What is the hidden theme?', ['MOVIES'], reveal: true)
+        ->withMetaAnswer()
         ->create(['is_published' => true]);
 
     if ($signedIn) {

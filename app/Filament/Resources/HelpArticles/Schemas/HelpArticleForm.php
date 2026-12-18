@@ -51,7 +51,7 @@ class HelpArticleForm
                     ]),
                 Section::make('Organization & visibility')
                     ->schema([
-                        Grid::make(2)->schema([
+                        Grid::make()->schema([
                             Select::make('category')
                                 ->options(HelpArticle::CATEGORIES)
                                 ->required(),
@@ -60,7 +60,7 @@ class HelpArticleForm
                                 ->default(0)
                                 ->required(),
                         ]),
-                        Grid::make(2)->schema([
+                        Grid::make()->schema([
                             Toggle::make('is_published')
                                 ->label('Published')
                                 ->default(true),

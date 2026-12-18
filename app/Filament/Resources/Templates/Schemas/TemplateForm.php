@@ -8,16 +8,17 @@ use App\Services\TemplateStatsService;
 use Closure;
 use Database\Factories\TemplateFactory;
 use Filament\Forms\Components\Hidden;
-use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Repeater;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Forms\Components\ViewField;
+use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Components\Utilities\Get;
 use Filament\Schemas\Schema;
 use Illuminate\Support\HtmlString;
+use Throwable;
 
 class TemplateForm
 {
@@ -63,9 +64,9 @@ class TemplateForm
                     ->description('Recomputed when width/height change or when the form re-renders. Use the form\'s Save button to commit pending grid edits before relying on these numbers.')
                     ->collapsible()
                     ->schema([
-                        Placeholder::make('stats_display')
+                        TextEntry::make('stats_display')
                             ->hiddenLabel()
-                            ->content(fn (Get $get) => self::renderStats($get)),
+                            ->state(fn (Get $get): HtmlString|string => self::renderStats($get)),
                     ]),
                 TextInput::make('min_word_length')
                     ->label(__('Minimum word length'))
@@ -163,6 +164,9 @@ class TemplateForm
         };
     }
 
+    /**
+     * @throws Throwable
+     */
     private static function renderStats(Get $get): HtmlString|string
     {
         $rawWidth = $get('width');
@@ -176,10 +180,8 @@ class TemplateForm
             return __('Stats unavailable until the grid is fully sized.');
         }
 
-        foreach ($grid as $row) {
-            if (! is_array($row) || count($row) !== $width) {
-                return __('Stats unavailable: grid rows do not match the configured width.');
-            }
+        if (array_any($grid, fn ($row) => ! is_array($row) || count($row) !== $width)) {
+            return __('Stats unavailable: grid rows do not match the configured width.');
         }
 
         /** @var array<int, array<int, int|string|null>> $typedGrid */
@@ -189,7 +191,7 @@ class TemplateForm
 
         try {
             $stats = app(TemplateStatsService::class)->forGrid($typedGrid, $width, $height, $typedStyles);
-        } catch (\Throwable $e) {
+        } catch (Throwable $e) {
             return __('Stats unavailable: :message', ['message' => $e->getMessage()]);
         }
 

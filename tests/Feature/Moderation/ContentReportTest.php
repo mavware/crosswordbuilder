@@ -202,3 +202,30 @@ test('labelled report button is unchanged by default', function () {
         ->assertDontSeeHtml('aria-label="Report"')
         ->assertSee('Report');
 });
+
+test('edit content report form renders report summary text entries', function () {
+    Role::findOrCreate('Admin', 'web');
+    $admin = User::factory()->create();
+    $admin->assignRole('Admin');
+
+    $reporter = User::factory()->create([
+        'name' => 'Jane Reporter',
+        'email' => 'jane@example.com',
+    ]);
+    $crossword = Crossword::factory()->published()->create(['title' => 'Suspicious Grid']);
+    $report = ContentReport::factory()->create([
+        'reporter_id' => $reporter->id,
+        'reportable_type' => Crossword::class,
+        'reportable_id' => $crossword->id,
+        'reason' => 'spam',
+        'details' => null,
+    ]);
+
+    Livewire::actingAs($admin)
+        ->test(EditContentReport::class, ['record' => $report->id])
+        ->assertSee('Jane Reporter <jane@example.com>')
+        ->assertSee('<strong>Puzzle:</strong> Suspicious Grid (#'.$crossword->id.')', false)
+        ->assertSee(ContentReport::REASONS['spam'])
+        ->assertSee('—')
+        ->assertSee($report->created_at->format('Y-m-d H:i'));
+});

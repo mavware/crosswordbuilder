@@ -10,9 +10,13 @@ use App\Models\Crossword;
 use App\Models\User;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Facades\DB;
+use Random\RandomException;
 
 class ContestsSeeder extends BaseActivitySeeder
 {
+    /**
+     * @throws RandomException
+     */
     protected function runStep(): void
     {
         DB::disableQueryLog();

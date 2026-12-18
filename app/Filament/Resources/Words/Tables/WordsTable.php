@@ -49,7 +49,7 @@ class WordsTable
                     ->toggle()
                     ->query(fn (Builder $query): Builder => $query->whereHas('clueEntries')),
             ])
-            ->defaultSort('word', 'asc')
+            ->defaultSort('word')
             ->paginationPageOptions([10, 25, 50, 100])
             ->defaultPaginationPageOption(50)
             ->recordActions([

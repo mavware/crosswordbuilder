@@ -52,14 +52,12 @@ class OgImageController extends Controller
 
     private function versionHash(Crossword $crossword): string
     {
-        return substr(
-            hash('sha256', implode('|', [
-                $crossword->id,
-                (string) $crossword->updated_at?->getTimestamp(),
-                (string) $crossword->title,
-            ])),
-            0,
-            12,
-        );
+        return implode('|', [
+            $crossword->id,
+            (string) $crossword->updated_at?->getTimestamp(),
+            (string) $crossword->title,
+        ])
+                |> (fn ($x) => hash('sha256', $x))
+                |> (fn ($x) => substr($x, 0, 12));
     }
 }

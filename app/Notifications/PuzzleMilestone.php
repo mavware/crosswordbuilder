@@ -15,7 +15,7 @@ class PuzzleMilestone extends Notification implements ShouldQueue
 {
     use Queueable;
 
-    public const THRESHOLDS = [10, 25, 50, 100, 250, 500, 1000];
+    public const array THRESHOLDS = [10, 25, 50, 100, 250, 500, 1000];
 
     public function __construct(
         public Crossword $crossword,
@@ -54,7 +54,7 @@ class PuzzleMilestone extends Notification implements ShouldQueue
     /**
      * @return array<string, mixed>
      */
-    public function toArray(User $notifiable): array
+    public function toArray(): array
     {
         return [
             'type' => 'puzzle.milestone',

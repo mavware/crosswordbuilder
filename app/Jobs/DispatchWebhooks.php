@@ -9,6 +9,8 @@ use App\Models\WebhookEndpoint;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Support\Facades\Http;
+use JsonException;
+use Throwable;
 
 class DispatchWebhooks implements ShouldQueue
 {
@@ -24,6 +26,9 @@ class DispatchWebhooks implements ShouldQueue
         public array $payload,
     ) {}
 
+    /**
+     * @throws JsonException
+     */
     public function handle(): void
     {
         $endpoints = WebhookEndpoint::query()
@@ -37,6 +42,9 @@ class DispatchWebhooks implements ShouldQueue
         }
     }
 
+    /**
+     * @throws JsonException
+     */
     private function deliver(WebhookEndpoint $endpoint): void
     {
         $body = [
@@ -54,7 +62,7 @@ class DispatchWebhooks implements ShouldQueue
                     'X-Webhook-Signature' => $signature,
                     'X-Webhook-Event' => $this->event->value,
                 ])
-                ->withBody($json, 'application/json')
+                ->withBody($json)
                 ->post($endpoint->url);
 
             $endpoint->deliveries()->create([
@@ -66,7 +74,7 @@ class DispatchWebhooks implements ShouldQueue
                 'attempt_count' => 1,
                 'delivered_at' => now(),
             ]);
-        } catch (\Throwable $e) {
+        } catch (Throwable $e) {
             $endpoint->deliveries()->create([
                 'event' => $this->event->value,
                 'payload' => $body,

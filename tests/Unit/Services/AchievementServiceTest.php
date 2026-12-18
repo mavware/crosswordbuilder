@@ -218,7 +218,7 @@ test('checkAchievements does not award speed_demon for null seconds', function (
     $user = User::factory()->create();
     PuzzleAttempt::factory()->for($user)->completed()->create();
 
-    $earned = app(AchievementService::class)->checkAchievements($user, solveTimeSeconds: null);
+    $earned = app(AchievementService::class)->checkAchievements($user);
 
     $types = collect($earned)->pluck('type')->all();
 

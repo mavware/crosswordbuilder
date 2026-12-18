@@ -8,9 +8,9 @@ use App\Models\ContentReport;
 use App\Models\Crossword;
 use App\Models\PuzzleComment;
 use App\Models\User;
-use Filament\Forms\Components\Placeholder;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
+use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Illuminate\Support\HtmlString;
@@ -24,11 +24,11 @@ class ContentReportForm
                 Section::make('Report')
                     ->description('Filed by a user — review the content and decide whether to take action.')
                     ->schema([
-                        Placeholder::make('reporter')
-                            ->content(fn (ContentReport $record) => $record->reporter?->name.' <'.$record->reporter?->email.'>'),
-                        Placeholder::make('reportable_summary')
+                        TextEntry::make('reporter')
+                            ->state(fn (ContentReport $record): string => $record->reporter?->name.' <'.$record->reporter?->email.'>'),
+                        TextEntry::make('reportable_summary')
                             ->label('Reported content')
-                            ->content(function (ContentReport $record): HtmlString {
+                            ->state(function (ContentReport $record): HtmlString {
                                 $type = ContentReport::REPORTABLE_TYPES[$record->reportable_type] ?? $record->reportable_type;
                                 $entity = $record->reportable;
                                 $label = match (true) {
@@ -40,16 +40,16 @@ class ContentReportForm
 
                                 return new HtmlString('<strong>'.e(ucfirst($type)).':</strong> '.e($label));
                             }),
-                        Placeholder::make('reason')
-                            ->content(fn (ContentReport $record) => ContentReport::REASONS[$record->reason] ?? $record->reason),
-                        Placeholder::make('details')
-                            ->content(fn (ContentReport $record) => $record->details ?: '—')
+                        TextEntry::make('reason')
+                            ->state(fn (ContentReport $record): string => ContentReport::REASONS[$record->reason] ?? $record->reason),
+                        TextEntry::make('details')
+                            ->state(fn (ContentReport $record): string => $record->details ?: '—')
                             ->columnSpanFull(),
-                        Placeholder::make('filed_at')
+                        TextEntry::make('filed_at')
                             ->label('Filed at')
-                            ->content(fn (ContentReport $record) => $record->created_at?->format('Y-m-d H:i')),
+                            ->state(fn (ContentReport $record): ?string => $record->created_at?->format('Y-m-d H:i')),
                     ])
-                    ->columns(2),
+                    ->columns(),
 
                 Section::make('Resolution')
                     ->schema([

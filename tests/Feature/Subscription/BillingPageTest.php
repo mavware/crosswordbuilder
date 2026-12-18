@@ -55,7 +55,7 @@ it('thanks subscribers and lets them manage their subscription', function () {
 
 it('tells subscribers on a grace period when their support ends', function () {
     $user = makeBillingProUser();
-    $user->subscription('default')->update(['ends_at' => now()->addDays(10)]);
+    $user->subscription()->update(['ends_at' => now()->addDays(10)]);
 
     Livewire::actingAs($user)
         ->test('pages::settings.billing')
@@ -95,7 +95,7 @@ it('adds five dollars to the goal progress per active subscriber', function () {
 
     // A cancelled subscription whose grace period has ended no longer counts.
     $lapsed = makeBillingProUser();
-    $lapsed->subscription('default')->update(['ends_at' => now()->subDay()]);
+    $lapsed->subscription()->update(['ends_at' => now()->subDay()]);
 
     Livewire::actingAs(User::factory()->create())
         ->test('pages::settings.billing')

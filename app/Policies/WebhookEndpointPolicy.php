@@ -9,7 +9,7 @@ use App\Models\WebhookEndpoint;
 
 class WebhookEndpointPolicy
 {
-    public function viewAny(): bool
+    public function viewAny(User $user): bool
     {
         return true;
     }
@@ -19,7 +19,7 @@ class WebhookEndpointPolicy
         return $user->id === $webhookEndpoint->user_id;
     }
 
-    public function create(): bool
+    public function create(User $user): bool
     {
         return true;
     }

@@ -9,7 +9,7 @@ use App\Models\User;
 
 class CrosswordPolicy
 {
-    public function viewAny(): bool
+    public function viewAny(User $user): bool
     {
         return true;
     }
@@ -28,7 +28,7 @@ class CrosswordPolicy
         return $user->id === $crossword->user_id || $crossword->is_published;
     }
 
-    public function create(): bool
+    public function create(User $user): bool
     {
         return true;
     }

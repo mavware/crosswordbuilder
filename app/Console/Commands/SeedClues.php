@@ -16,9 +16,9 @@ use ZipArchive;
 #[Description('Download and seed the crossword clue library (safe to re-run)')]
 class SeedClues extends Command
 {
-    private const DOWNLOAD_URL = 'https://xd.saul.pw/xd-clues.zip';
+    private const string DOWNLOAD_URL = 'https://xd.saul.pw/xd-clues.zip';
 
-    private const BATCH_SIZE = 1000;
+    private const int BATCH_SIZE = 1000;
 
     public function handle(): int
     {

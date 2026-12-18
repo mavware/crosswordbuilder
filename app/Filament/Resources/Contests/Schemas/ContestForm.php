@@ -21,7 +21,7 @@ class ContestForm
         return $schema
             ->components([
                 Section::make('Contest Details')
-                    ->columns(2)
+                    ->columns()
                     ->schema([
                         TextInput::make('title')
                             ->required()
@@ -43,7 +43,7 @@ class ContestForm
                     ]),
 
                 Section::make('Meta Answer')
-                    ->columns(2)
+                    ->columns()
                     ->schema([
                         TextInput::make('meta_answer')
                             ->required()
@@ -59,7 +59,7 @@ class ContestForm
                     ]),
 
                 Section::make('Schedule & Status')
-                    ->columns(2)
+                    ->columns()
                     ->schema([
                         Select::make('status')
                             ->options([

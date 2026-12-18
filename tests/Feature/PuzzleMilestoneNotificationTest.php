@@ -199,7 +199,7 @@ it('formats the milestone notification payload correctly', function () {
     $crossword = Crossword::factory()->for($constructor)->published()->create(['title' => 'Sunday Stumper']);
 
     $notification = new PuzzleMilestone($crossword, 100);
-    $data = $notification->toArray($constructor);
+    $data = $notification->toArray();
 
     expect($data['type'])->toBe('puzzle.milestone')
         ->and($data['title'])->toContain('Sunday Stumper')

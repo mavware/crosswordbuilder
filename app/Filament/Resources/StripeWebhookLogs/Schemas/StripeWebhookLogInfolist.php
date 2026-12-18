@@ -17,7 +17,7 @@ class StripeWebhookLogInfolist
         return $schema
             ->components([
                 Section::make('Event')
-                    ->columns(2)
+                    ->columns()
                     ->schema([
                         TextEntry::make('stripe_event_id')
                             ->label('Event ID')
@@ -39,7 +39,7 @@ class StripeWebhookLogInfolist
                             ->columnSpanFull(),
                     ]),
                 Section::make('Customer')
-                    ->columns(2)
+                    ->columns()
                     ->schema([
                         TextEntry::make('user.name')
                             ->label('User')

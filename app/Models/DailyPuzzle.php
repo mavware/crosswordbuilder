@@ -75,7 +75,7 @@ class DailyPuzzle extends Model
     {
         $dateString = $date instanceof CarbonInterface ? $date->toDateString() : $date;
 
-        return $query->where('date', $dateString);
+        return $query->whereDate('date', $dateString);
     }
 
     public static function today(): ?self

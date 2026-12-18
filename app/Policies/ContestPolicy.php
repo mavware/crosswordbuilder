@@ -12,7 +12,7 @@ class ContestPolicy
     /**
      * Anyone can view the contest listing.
      */
-    public function viewAny(): bool
+    public function viewAny(?User $user): bool
     {
         return true;
     }
@@ -20,7 +20,7 @@ class ContestPolicy
     /**
      * Contest is viewable if it's not draft or archived.
      */
-    public function view(Contest $contest): bool
+    public function view(?User $user, Contest $contest): bool
     {
         return $contest->isPublished();
     }
@@ -28,7 +28,7 @@ class ContestPolicy
     /**
      * Users can register for upcoming or active contests.
      */
-    public function register(Contest $contest): bool
+    public function register(User $user, Contest $contest): bool
     {
         return in_array($contest->status, ['upcoming', 'active']);
     }
@@ -74,7 +74,7 @@ class ContestPolicy
     /**
      * Leaderboard is visible for any non-draft contest.
      */
-    public function viewLeaderboard(Contest $contest): bool
+    public function viewLeaderboard(?User $user, Contest $contest): bool
     {
         return $contest->status !== 'draft';
     }

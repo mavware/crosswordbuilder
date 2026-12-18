@@ -9,9 +9,9 @@ use App\Models\Crossword;
 use App\Models\Word;
 use CrosswordBuilder\CrosswordIO\GridNumberer;
 
-class ClueHarvester
+readonly class ClueHarvester
 {
-    public function __construct(private readonly GridNumberer $numberer) {}
+    public function __construct(private GridNumberer $numberer) {}
 
     /**
      * Extract answer→clue pairs from a published crossword and upsert into clue_entries.
@@ -73,7 +73,10 @@ class ClueHarvester
      */
     private function syncWords(array $entries): void
     {
-        $answers = collect(array_values(array_unique(array_column($entries, 'answer'))));
+        $answers = array_column($entries, 'answer')
+                |> array_unique(...)
+                |> array_values(...)
+                |> collect(...);
 
         if ($answers->isEmpty()) {
             return;

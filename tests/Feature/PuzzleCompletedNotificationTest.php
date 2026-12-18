@@ -92,7 +92,7 @@ test('constructor is not notified twice for the same solver via solver', functio
 
     $component->call('saveProgress', $progress, true, 125);
 
-    Notification::assertSentToTimes($constructor, PuzzleCompleted::class, 1);
+    Notification::assertSentToTimes($constructor, PuzzleCompleted::class);
 });
 
 // ─── API integration ───────────────────────────────────────────────────────

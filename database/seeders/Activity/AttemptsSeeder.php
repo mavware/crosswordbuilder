@@ -8,9 +8,13 @@ use App\Models\Crossword;
 use App\Models\PuzzleAttempt;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
+use Random\RandomException;
 
 class AttemptsSeeder extends BaseActivitySeeder
 {
+    /**
+     * @throws RandomException
+     */
     protected function runStep(): void
     {
         DB::disableQueryLog();
@@ -36,7 +40,7 @@ class AttemptsSeeder extends BaseActivitySeeder
         $now = now();
         $existingAttempts = PuzzleAttempt::whereIn('user_id', $solverIds)
             ->whereIn('crossword_id', $crosswordIds)
-            ->select('user_id', 'crossword_id')
+            ->select(['user_id', 'crossword_id'])
             ->get()
             ->mapWithKeys(fn ($a) => ["$a->user_id-$a->crossword_id" => true])
             ->all();

@@ -56,7 +56,7 @@ class RoadmapItemFactory extends Factory
     {
         return $this->state(fn () => [
             'status' => 'completed',
-            'completed_date' => fake()->dateTimeBetween('-3 months', 'now'),
+            'completed_date' => fake()->dateTimeBetween('-3 months'),
         ]);
     }
 }

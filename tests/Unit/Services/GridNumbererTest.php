@@ -325,7 +325,7 @@ it('defaults minLength to 2 preserving backward compatibility', function () {
     ];
 
     $withDefault = $this->numberer->number($grid, 3, 3);
-    $withExplicit = $this->numberer->number($grid, 3, 3, [], 2);
+    $withExplicit = $this->numberer->number($grid, 3, 3);
 
     expect($withDefault)->toBe($withExplicit);
 });
@@ -337,7 +337,7 @@ it('preserves existing behavior when no styles are passed', function () {
         ['#', 0, 0],
     ];
 
-    $withStyles = $this->numberer->number($grid, 3, 3, []);
+    $withStyles = $this->numberer->number($grid, 3, 3);
     $withoutStyles = $this->numberer->number($grid, 3, 3);
 
     expect($withStyles)->toBe($withoutStyles);

@@ -33,7 +33,7 @@ class UserForm
                     ->columnSpanFull(),
                 CheckboxList::make('roles')
                     ->relationship('roles', 'name')
-                    ->columns(2)
+                    ->columns()
                     ->columnSpanFull(),
                 DateTimePicker::make('manual_pro_started_at')
                     ->label('Manual Pro starts')

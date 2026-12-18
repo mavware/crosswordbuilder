@@ -10,6 +10,7 @@ use App\Models\Crossword;
 use App\Models\PuzzleAttempt;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
+use Throwable;
 
 class ContestService
 {
@@ -76,6 +77,8 @@ class ContestService
      * 1. meta_solved DESC (solvers first)
      * 2. meta_submitted_at ASC (earlier submission wins)
      * 3. total_solve_time_seconds ASC (faster total time wins)
+     *
+     * @throws Throwable
      */
     public function recalculateLeaderboard(Contest $contest): void
     {

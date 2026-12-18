@@ -9,7 +9,7 @@ use App\Support\TemplateSearchOptions;
 use App\Support\TemplateTargets;
 
 test('generated templates follow the construction rules and size targets', function (int $size) {
-    $candidates = app(ProceduralTemplateGenerator::class)->generate($size, TemplateGeneratorStyle::Standard, count: 1, seed: 7);
+    $candidates = app(ProceduralTemplateGenerator::class)->generate($size, count: 1, seed: 7);
     $targets = TemplateTargets::for($size, $size, TemplateGeneratorStyle::Standard);
 
     expect($candidates)->toHaveCount(1);
@@ -33,7 +33,7 @@ test('generated templates follow the construction rules and size targets', funct
 })->with([11, 13, 17]);
 
 test('rectangular templates follow the same rules with their own width and height', function () {
-    $candidates = app(ProceduralTemplateGenerator::class)->generate(9, TemplateGeneratorStyle::Standard, count: 1, seed: 7, height: 13);
+    $candidates = app(ProceduralTemplateGenerator::class)->generate(9, count: 1, seed: 7, height: 13);
     $targets = TemplateTargets::for(9, 13, TemplateGeneratorStyle::Standard);
 
     expect($candidates)->toHaveCount(1);

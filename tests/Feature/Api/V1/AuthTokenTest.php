@@ -36,7 +36,7 @@ it('rejects invalid credentials', function () {
 });
 
 it('validates required fields', function () {
-    $this->postJson('/api/v1/tokens', [])
+    $this->postJson('/api/v1/tokens')
         ->assertUnprocessable()
         ->assertJsonValidationErrors(['email', 'password', 'device_name']);
 });

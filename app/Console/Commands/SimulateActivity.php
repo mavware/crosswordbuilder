@@ -23,6 +23,7 @@ use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Hash;
+use Random\RandomException;
 
 #[Signature('simulate:activity')]
 #[Description('Simulate a small burst of realistic user activity')]
@@ -30,6 +31,9 @@ class SimulateActivity extends Command
 {
     private Generator $faker;
 
+    /**
+     * @throws RandomException
+     */
     public function handle(): int
     {
         if (app()->isProduction()) {
@@ -53,7 +57,7 @@ class SimulateActivity extends Command
         $this->maybeCreateNewUsers($now);
         $this->maybePublishNewCrosswords($now);
         $this->createSolveActivity($now);
-        $this->createSocialActivity($now);
+        $this->createSocialActivity();
         $this->grantAchievements($now);
         $this->maybeCreateContestActivity($now);
 
@@ -62,6 +66,9 @@ class SimulateActivity extends Command
         return self::SUCCESS;
     }
 
+    /**
+     * @throws RandomException
+     */
     private function maybeCreateNewUsers(CarbonInterface $now): void
     {
         if (random_int(1, 100) > 10) {
@@ -93,6 +100,9 @@ class SimulateActivity extends Command
         $this->info("Created $count new solver(s).");
     }
 
+    /**
+     * @throws RandomException
+     */
     private function maybePublishNewCrosswords(CarbonInterface $now): void
     {
         if (random_int(1, 100) > 2) {
@@ -190,6 +200,9 @@ class SimulateActivity extends Command
         }
     }
 
+    /**
+     * @throws RandomException
+     */
     private function createSolveActivity(CarbonInterface $now): void
     {
         /** @var list<int> $solverIds */
@@ -258,7 +271,10 @@ class SimulateActivity extends Command
         }
     }
 
-    private function createSocialActivity(CarbonInterface $now): void
+    /**
+     * @throws RandomException
+     */
+    private function createSocialActivity(): void
     {
         // Likes
         if (random_int(1, 100) <= 60) {
@@ -491,6 +507,9 @@ class SimulateActivity extends Command
         }
     }
 
+    /**
+     * @throws RandomException
+     */
     private function maybeCreateContestActivity(CarbonInterface $now): void
     {
         $activeContest = Contest::where('status', 'active')->first();

@@ -15,9 +15,9 @@ use Illuminate\Support\Facades\Notification;
  *
  * Callers decide who may do this; nothing here checks authorization.
  */
-class CrosswordPublisher
+readonly class CrosswordPublisher
 {
-    public function __construct(private readonly ClueHarvester $harvester, private readonly DifficultyRater $rater) {}
+    public function __construct(private ClueHarvester $harvester, private DifficultyRater $rater) {}
 
     public function publish(Crossword $crossword): void
     {

@@ -22,7 +22,7 @@ class RoleForm
                     ->required(),
                 CheckboxList::make('permissions')
                     ->relationship('permissions', 'name')
-                    ->columns(2)
+                    ->columns()
                     ->columnSpanFull(),
             ]);
     }

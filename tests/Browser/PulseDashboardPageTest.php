@@ -15,5 +15,5 @@ it('renders the pulse widgets with their styles on the admin pulse page', functi
         ->assertSee('Slow Queries')
         ->assertSee('Exceptions')
         ->assertNoJavaScriptErrors()
-        ->screenshot(fullPage: true);
+        ->screenshot();
 });

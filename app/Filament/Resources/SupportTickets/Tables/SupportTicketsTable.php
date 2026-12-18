@@ -35,7 +35,6 @@ class SupportTicketsTable
                         'feature_request' => 'info',
                         'account_issue' => 'warning',
                         'puzzle_issue' => 'primary',
-                        'copyright' => 'danger',
                         default => 'gray',
                     })
                     ->formatStateUsing(fn (string $state): string => match ($state) {
@@ -49,10 +48,8 @@ class SupportTicketsTable
                 TextColumn::make('status')
                     ->badge()
                     ->color(fn (string $state): string => match ($state) {
-                        'open' => 'gray',
                         'in_progress' => 'warning',
                         'resolved' => 'success',
-                        'closed' => 'gray',
                         default => 'gray',
                     })
                     ->formatStateUsing(fn (string $state): string => match ($state) {
@@ -62,7 +59,6 @@ class SupportTicketsTable
                 TextColumn::make('priority')
                     ->badge()
                     ->color(fn (string $state): string => match ($state) {
-                        'low' => 'gray',
                         'normal' => 'info',
                         'high' => 'warning',
                         'urgent' => 'danger',

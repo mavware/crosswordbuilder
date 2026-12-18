@@ -488,3 +488,13 @@ test('templates table renders a proportional thumbnail with blocks and bars', fu
         ->assertSee('<rect x="1" y="0" width="1" height="1" fill="rgb(39 39 42)" />', false)
         ->assertSee('stroke="rgb(20 184 166)"', false);
 });
+
+test('template form stats entry renders computed stats HTML and dimension mismatch fallback', function () {
+    $template = Template::factory()->square(5)->create();
+
+    Livewire::test(EditTemplate::class, ['record' => $template->id])
+        ->assertSee('<div class="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400">Blocks</div>', false)
+        ->assertSee('(5A / 5D)')
+        ->fillForm(['width' => 6])
+        ->assertSee('Stats unavailable: grid rows do not match the configured width.');
+});

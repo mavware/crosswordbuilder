@@ -26,7 +26,7 @@ class AppNavigation
      *
      * @return array<int, array<int, NavigationItem>>
      */
-    public function main(): array
+    public function main(?User $user = null): array
     {
         $items = [
             new NavigationItem(

@@ -26,6 +26,9 @@ class HandleStripeWebhook implements ShouldQueue
 {
     use InteractsWithQueue;
 
+    /**
+     * @throws Throwable
+     */
     public function handle(WebhookReceived $event): void
     {
         $payload = $event->payload;

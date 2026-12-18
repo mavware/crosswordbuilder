@@ -6,6 +6,7 @@ namespace App\Console\Commands;
 
 use App\Models\Crossword;
 use App\Models\DailyPuzzle;
+use DateTimeInterface;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
@@ -52,7 +53,7 @@ class BulkScheduleDailyPuzzles extends Command
         $existingDates = DailyPuzzle::query()
             ->whereBetween('date', [$from->toDateString(), $to->toDateString()])
             ->pluck('date')
-            ->map(fn (mixed $d): string => Carbon::parse($d instanceof \DateTimeInterface || is_string($d) ? $d : null)->toDateString())
+            ->map(fn (mixed $d): string => Carbon::parse($d instanceof DateTimeInterface || is_string($d) ? $d : null)->toDateString())
             ->flip();
 
         $scheduled = 0;

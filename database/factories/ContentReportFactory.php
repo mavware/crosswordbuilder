@@ -24,7 +24,7 @@ class ContentReportFactory extends Factory
             'reportable_type' => Crossword::class,
             'reportable_id' => Crossword::factory(),
             'reason' => array_rand(ContentReport::REASONS),
-            'details' => fake()->optional(0.5)->sentence(),
+            'details' => fake()->optional()->sentence(),
             'status' => ContentReport::STATUS_PENDING,
         ];
     }

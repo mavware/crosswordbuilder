@@ -44,7 +44,6 @@ class ContentReportsTable
                         ContentReport::STATUS_PENDING => 'warning',
                         ContentReport::STATUS_REVIEWING => 'info',
                         ContentReport::STATUS_ACTIONED => 'success',
-                        ContentReport::STATUS_DISMISSED => 'gray',
                         default => 'gray',
                     })
                     ->formatStateUsing(fn (string $state) => ucfirst($state)),

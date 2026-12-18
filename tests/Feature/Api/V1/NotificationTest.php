@@ -199,5 +199,5 @@ it('does not send duplicate notification when liking again', function () {
     $this->postJson("/api/v1/crosswords/$crossword->id/like")
         ->assertCreated();
 
-    Notification::assertSentToTimes($owner, CrosswordLiked::class, 1);
+    Notification::assertSentToTimes($owner, CrosswordLiked::class);
 });

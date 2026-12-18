@@ -64,7 +64,7 @@ return new class extends PulseMigration
                 'sqlite' => $table->string('key_hash'),
             };
             $table->string('aggregate');
-            $table->decimal('value', 20, 2);
+            $table->decimal('value', 20);
             $table->unsignedInteger('count')->nullable();
 
             $table->unique(['bucket', 'period', 'type', 'aggregate', 'key_hash']); // Force "on duplicate update"...

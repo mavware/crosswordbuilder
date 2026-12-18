@@ -30,7 +30,7 @@ function makeTicket(int $ownerId, ?int $assignedTo = null, string $status = 'ope
 }
 
 test('viewAny allows any authenticated user', function () {
-    expect($this->policy->viewAny())->toBeTrue();
+    expect($this->policy->viewAny($this->owner))->toBeTrue();
 });
 
 test('view allows the ticket owner', function () {
@@ -51,7 +51,7 @@ test('view denies non-owner non-admin', function () {
 });
 
 test('create allows any authenticated user', function () {
-    expect($this->policy->create())->toBeTrue();
+    expect($this->policy->create($this->owner))->toBeTrue();
 });
 
 test('update allows the ticket owner', function () {
@@ -72,7 +72,7 @@ test('update denies non-owner non-admin', function () {
 });
 
 test('respond allows the ticket owner on open ticket', function () {
-    expect($this->policy->respond($this->owner, makeTicket(1, null, 'open')))->toBeTrue();
+    expect($this->policy->respond($this->owner, makeTicket(1)))->toBeTrue();
 });
 
 test('respond denies everyone on closed ticket', function () {
@@ -82,19 +82,17 @@ test('respond denies everyone on closed ticket', function () {
 
 test('respond allows any admin on an open ticket', function () {
     expect($this->policy->respond($this->admin, makeTicket(1, 2, 'in_progress')))->toBeTrue();
-    expect($this->policy->respond($this->admin, makeTicket(1, null, 'open')))->toBeTrue();
+    expect($this->policy->respond($this->admin, makeTicket(1)))->toBeTrue();
 });
 
 test('respond denies non-owner non-admin', function () {
-    makeTicket(1)
-        |> (fn ($x) => $this->policy->respond($this->otherUser, $x))
-        |> expect(...)->toBeFalse();
+    expect($this->policy->respond($this->otherUser, makeTicket(1)))->toBeFalse();
 });
 
 test('delete allows admin', function () {
-    expect($this->policy->delete($this->admin))->toBeTrue();
+    expect($this->policy->delete($this->admin, makeTicket(1)))->toBeTrue();
 });
 
 test('delete denies non-admin', function () {
-    expect($this->policy->delete($this->otherUser))->toBeFalse();
+    expect($this->policy->delete($this->otherUser, makeTicket(1)))->toBeFalse();
 });

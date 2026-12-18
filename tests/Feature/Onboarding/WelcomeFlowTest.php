@@ -28,7 +28,7 @@ test('the Registered event triggers the WelcomeEmail listener once', function ()
     Event::dispatch(new Registered($user));
 
     Notification::assertSentTo($user, WelcomeEmail::class);
-    Notification::assertSentToTimes($user, WelcomeEmail::class, 1);
+    Notification::assertSentToTimes($user, WelcomeEmail::class);
 });
 
 test('build page shows the empty state for a brand-new account', function () {

@@ -62,7 +62,7 @@ class PulseDashboard extends Dashboard
      * both the rgb() and hex forms pulse.css uses, keeps the cards on the
      * same color scheme as the rest of the panel.
      */
-    private const GRAY_TO_ZINC = [
+    private const array GRAY_TO_ZINC = [
         'rgb(249 250 251' => 'rgb(250 250 250', '#f9fafb' => '#fafafa', // 50
         'rgb(243 244 246' => 'rgb(244 244 245', '#f3f4f6' => '#f4f4f5', // 100
         'rgb(229 231 235' => 'rgb(228 228 231', '#e5e7eb' => '#e4e4e7', // 200

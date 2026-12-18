@@ -164,7 +164,7 @@ test('GridFiller seed produces different placements across runs', function () {
 
     $signatures = collect(range(1, 10))->map(function (int $seed) use ($numbered, $blank) {
         $result = app(GridFiller::class)->fill(
-            $numbered['grid'], $blank, 3, 3, [], 3, seed: $seed,
+            $numbered['grid'], $blank, 3, 3, seed: $seed,
         );
 
         return collect($result['fills'])->sortBy(['direction', 'number'])->pluck('word')->implode('|');
@@ -182,7 +182,7 @@ test('heuristic fill service fills a simple grid', function () {
     $result = $filler->fill(
         $numbered['grid'],
         [['', '', ''], ['', '', ''], ['', '', '']],
-        3, 3, [], 3,
+        3, 3,
     );
 
     expect($result['success'])->toBeTrue()

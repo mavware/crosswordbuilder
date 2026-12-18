@@ -12,6 +12,7 @@ use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use InvalidArgumentException;
+use Random\RandomException;
 
 #[Signature('templates:generate
     {size : Grid size, 5 to 35: one number for a square (15) or width×height for a rectangle (15x21)}
@@ -49,10 +50,10 @@ class GenerateTemplates extends Command
         $width = (int) $dimensions[1];
         $height = isset($dimensions[2]) ? (int) $dimensions[2] : $width;
         $seed = $this->option('seed') !== null ? (int) $this->option('seed') : null;
-        $themeLengths = array_values(array_map(
-            'intval',
-            array_filter(explode(',', (string) $this->option('theme-lengths')), fn (string $length): bool => $length !== ''),
-        ));
+        $themeLengths = explode(',', (string) $this->option('theme-lengths'))
+                |> (fn ($x) => array_filter($x, fn (string $length): bool => $length !== ''))
+                |> (fn ($x) => array_map('intval', $x))
+                |> array_values(...);
 
         $seedWords = array_values(array_map(function (?string $option): array {
             [$word, $direction] = array_pad(explode(':', (string) $option, 2), 2, 'across');
@@ -66,6 +67,8 @@ class GenerateTemplates extends Command
             $this->error($e->getMessage());
 
             return self::FAILURE;
+        } catch (RandomException) {
+            $candidates = [];
         }
 
         if ($candidates === []) {

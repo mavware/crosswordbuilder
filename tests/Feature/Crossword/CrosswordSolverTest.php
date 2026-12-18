@@ -191,6 +191,8 @@ test('saveProgress enforces PuzzleAttemptPolicy update check', function () {
         if ($ability === 'update' && isset($arguments[0]) && $arguments[0] instanceof PuzzleAttempt) {
             return false;
         }
+
+        return null;
     });
 
     $component->call('saveProgress', [['Z', ''], ['', '']], false, 10)

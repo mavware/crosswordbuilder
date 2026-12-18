@@ -12,6 +12,7 @@ use App\Support\TemplateScore;
 use App\Support\TemplateScoringWeights;
 use App\Support\TemplateSearchOptions;
 use App\Support\TemplateTargets;
+use BackedEnum;
 use Random\Engine\Mt19937;
 use Random\RandomException;
 use Random\Randomizer;
@@ -278,7 +279,7 @@ class ProceduralTemplateGenerator
                     is_float($value) => (string) round($value, 3),
                     is_int($value) || is_string($value) => (string) $value,
                     is_bool($value) => $value ? '1' : '0',
-                    $value instanceof \BackedEnum => (string) $value->value,
+                    $value instanceof BackedEnum => (string) $value->value,
                     default => '',
                 };
             }

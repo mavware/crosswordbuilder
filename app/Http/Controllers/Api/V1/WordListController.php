@@ -6,6 +6,7 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Http\Controllers\Controller;
 use App\Services\WordExporter;
+use Illuminate\Contracts\Cache\LockTimeoutException;
 use Illuminate\Http\Response;
 
 /**
@@ -15,6 +16,8 @@ class WordListController extends Controller
 {
     /**
      * Index of the word list shards, with counts, hashes, and a change fingerprint.
+     *
+     * @throws LockTimeoutException
      */
     public function manifest(WordExporter $exporter): Response
     {
@@ -23,6 +26,8 @@ class WordListController extends Controller
 
     /**
      * Every word of one length with its score and approved clues.
+     *
+     * @throws LockTimeoutException
      */
     public function shard(WordExporter $exporter, int $length): Response
     {

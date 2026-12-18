@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Queue;
 use Laravel\Sanctum\Sanctum;
 
 test('webhook job delivers to subscribed endpoints', function () {
-    Http::fake(['*' => Http::response('OK', 200)]);
+    Http::fake(['*' => Http::response('OK')]);
 
     $owner = User::factory()->create();
     $endpoint = WebhookEndpoint::factory()->for($owner)->forEvents([WebhookEvent::PuzzleCompleted])->create();
@@ -69,7 +69,7 @@ test('webhook job records failed deliveries', function () {
 });
 
 test('webhook job sends correct signature header', function () {
-    Http::fake(['*' => Http::response('OK', 200)]);
+    Http::fake(['*' => Http::response('OK')]);
 
     $owner = User::factory()->create();
     $endpoint = WebhookEndpoint::factory()->for($owner)->forEvents([WebhookEvent::PuzzleCompleted])->create();
@@ -84,7 +84,7 @@ test('webhook job sends correct signature header', function () {
 });
 
 test('webhook job updates last_triggered_at on endpoint', function () {
-    Http::fake(['*' => Http::response('OK', 200)]);
+    Http::fake(['*' => Http::response('OK')]);
 
     $owner = User::factory()->create();
     $endpoint = WebhookEndpoint::factory()->for($owner)->forEvents([WebhookEvent::PuzzleCompleted])->create();
@@ -140,7 +140,7 @@ test('new puzzle attempt dispatches attempt started webhook', function () {
 });
 
 test('webhook job delivers to multiple endpoints', function () {
-    Http::fake(['*' => Http::response('OK', 200)]);
+    Http::fake(['*' => Http::response('OK')]);
 
     $owner = User::factory()->create();
     WebhookEndpoint::factory()->count(3)->for($owner)->forEvents([WebhookEvent::PuzzleCompleted])->create();

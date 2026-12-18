@@ -62,7 +62,7 @@ it('puts the grid in the chosen corner and starts the clues in the left column',
 ]);
 
 it('keeps every clue once and in order, across first then down', function () {
-    $plan = planWrapLayout(PdfLayout::GridTopLeft, cluesPerDirection: 30);
+    $plan = planWrapLayout(PdfLayout::GridTopLeft);
 
     $numbers = array_map(fn (int $number): string => $number.'.', range(1, 30));
 

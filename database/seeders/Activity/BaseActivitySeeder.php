@@ -19,7 +19,7 @@ abstract class BaseActivitySeeder extends Seeder
 
     protected const int SOLVER_COUNT = 45;
 
-    private const EXCLUDED_PUBLICATIONS = [
+    private const array EXCLUDED_PUBLICATIONS = [
         'new york times',
         'ny times',
         'nyt',
@@ -38,6 +38,9 @@ abstract class BaseActivitySeeder extends Seeder
         'slate ',
     ];
 
+    /**
+     * @throws Throwable
+     */
     public function run(): void
     {
         try {
@@ -219,13 +222,7 @@ abstract class BaseActivitySeeder extends Seeder
         $title = $puzzle['title'] ?? '';
         $titleLower = strtolower($title);
 
-        foreach (self::EXCLUDED_PUBLICATIONS as $pub) {
-            if (str_contains($titleLower, $pub)) {
-                return false;
-            }
-        }
-
-        return true;
+        return array_all(self::EXCLUDED_PUBLICATIONS, fn ($pub) => ! str_contains($titleLower, $pub));
     }
 
     /**

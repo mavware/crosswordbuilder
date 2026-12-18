@@ -6,6 +6,7 @@ namespace Database\Factories;
 
 use App\Models\Contest;
 use App\Models\User;
+use DateTimeInterface;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
 
@@ -41,7 +42,7 @@ class ContestFactory extends Factory
     /**
      * Contest with a scheduled publish date.
      */
-    public function scheduledPublish(?\DateTimeInterface $publishAt = null): static
+    public function scheduledPublish(?DateTimeInterface $publishAt = null): static
     {
         return $this->state(fn (array $attributes) => [
             'status' => 'draft',

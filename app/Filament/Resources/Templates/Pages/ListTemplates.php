@@ -92,7 +92,7 @@ class ListTemplates extends ListRecords
             ->modalDescription(sprintf('Builds symmetric grids without AI, scored against published word-count, block-density and entry-length standards. Each result is saved as an inactive draft for you to review. Grids larger than %d×%d are generated in the background and you are notified when they are ready.', GenerateTemplateDrafts::QUEUE_ABOVE_SIZE, GenerateTemplateDrafts::QUEUE_ABOVE_SIZE))
             ->modalSubmitActionLabel('Generate')
             ->schema([
-                Grid::make(2)->schema([
+                Grid::make()->schema([
                     Select::make('size')
                         ->label('Width')
                         ->options(collect(range(TemplateTargets::MIN_SIZE, TemplateTargets::MAX_SIZE))->mapWithKeys(
@@ -154,7 +154,7 @@ class ListTemplates extends ListRecords
                             ->selectablePlaceholder(false)
                             ->required(),
                     ])
-                    ->columns(2)
+                    ->columns()
                     ->defaultItems(0)
                     ->addActionLabel('Add a word')
                     ->reorderable(false),
@@ -168,7 +168,7 @@ class ListTemplates extends ListRecords
                     ->default(1)
                     ->selectablePlaceholder(false)
                     ->helperText('Counts blocks in the eight surrounding squares, diagonals included; the grid edge does not count. At 2 the grids become sparse and blocky.'),
-                Grid::make(2)->schema([
+                Grid::make()->schema([
                     $this->lever('min_entry_length', 'Shortest entry', $this->defaultLever(fn (TemplateTargets $t) => $t->minEntryLength), 'Shorter entries are penalised, not forbidden. Single unchecked letters are never allowed.')
                         ->minValue(2),
                     $this->lever('max_entry_length', 'Longest entry', $this->defaultLever(fn (TemplateTargets $t) => $t->maxEntryLength), 'Longer entries are penalised, not forbidden. The word list has nothing longer than '.TemplateTargets::MAX_ENTRY_LENGTH.' letters.')
@@ -306,7 +306,7 @@ class ListTemplates extends ListRecords
             ->collapsible()
             ->collapsed()
             ->compact()
-            ->columns(2)
+            ->columns()
             ->schema([
                 $this->lever('min_density', 'Minimum block density (%)', $default(fn (TemplateTargets $t) => round(100 * $t->minBlocks / ($t->width * $t->height), 1)))
                     ->maxValue(100),
@@ -374,7 +374,7 @@ class ListTemplates extends ListRecords
             ->collapsible()
             ->collapsed()
             ->compact()
-            ->columns(2)
+            ->columns()
             ->schema(array_map(
                 fn (string $name): TextInput => $this->lever($name, $labels[$name][0], (string) $defaults->{self::WEIGHT_LEVERS[$name]}, $labels[$name][1]),
                 array_keys($labels),
@@ -390,7 +390,7 @@ class ListTemplates extends ListRecords
             ->collapsible()
             ->collapsed()
             ->compact()
-            ->columns(2)
+            ->columns()
             ->schema([
                 $this->lever('search_iterations_per_cell', 'Iterations per cell', (string) $defaults->iterationsPerCell, 'Total steps are this times the number of cells.')
                     ->integer()

@@ -16,6 +16,8 @@ class DeleteAccount
      * foreign keys handle most relations; this action covers the pieces that
      * don't cascade (Sanctum tokens, notifications) and side effects that
      * must happen outside the database (Stripe subscription cancellation).
+     *
+     * @throws Throwable
      */
     public function __invoke(User $user): void
     {

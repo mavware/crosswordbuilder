@@ -13,9 +13,9 @@ use ZipArchive;
 
 class ClueEntrySeeder extends Seeder
 {
-    private const DOWNLOAD_URL = 'https://xd.saul.pw/xd-clues.zip';
+    private const string DOWNLOAD_URL = 'https://xd.saul.pw/xd-clues.zip';
 
-    private const BATCH_SIZE = 1000;
+    private const int BATCH_SIZE = 1000;
 
     /**
      * Seed the clue library from the xd crossword corpus.

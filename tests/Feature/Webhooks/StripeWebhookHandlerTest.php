@@ -72,7 +72,7 @@ it('is idempotent on duplicate event IDs', function () {
     (new HandleStripeWebhook)->handle(new WebhookReceived($payload));
 
     expect(StripeWebhookLog::where('stripe_event_id', $payload['id'])->count())->toBe(1);
-    Notification::assertSentToTimes($user, ProSubscriptionStarted::class, 1);
+    Notification::assertSentToTimes($user, ProSubscriptionStarted::class);
 });
 
 it('notifies the user on customer.subscription.created when active', function () {

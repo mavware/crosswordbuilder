@@ -18,6 +18,9 @@ use Random\RandomException;
 
 class SocialSeeder extends BaseActivitySeeder
 {
+    /**
+     * @throws RandomException
+     */
     protected function runStep(): void
     {
         DB::disableQueryLog();
@@ -47,10 +50,7 @@ class SocialSeeder extends BaseActivitySeeder
         $this->seedFollows($now, $solverIds, $constructorIds, $allUserIds);
     }
 
-    /**
-     * @param  Generator  $faker
-     */
-    private function seedComments(CarbonInterface $now, $faker): void
+    private function seedComments(CarbonInterface $now, Generator $faker): void
     {
         $completedAttempts = PuzzleAttempt::where('is_completed', true)
             ->whereHas('user', fn ($q) => $q->where('email', 'like', 'solver%@example.com'))
@@ -111,7 +111,7 @@ class SocialSeeder extends BaseActivitySeeder
 
         $existing = CrosswordLike::whereIn('user_id', $allUserIds)
             ->whereIn('crossword_id', $crosswordIds)
-            ->select('user_id', 'crossword_id')
+            ->select(['user_id', 'crossword_id'])
             ->get()
             ->mapWithKeys(fn ($l) => ["$l->user_id-$l->crossword_id" => true])
             ->all();
@@ -156,7 +156,7 @@ class SocialSeeder extends BaseActivitySeeder
         }
 
         $existing = Follow::whereIn('follower_id', $solverIds)
-            ->select('follower_id', 'following_id')
+            ->select(['follower_id', 'following_id'])
             ->get()
             ->mapWithKeys(fn ($f) => ["$f->follower_id-$f->following_id" => true])
             ->all();

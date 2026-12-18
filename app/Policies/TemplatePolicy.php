@@ -4,16 +4,17 @@ declare(strict_types=1);
 
 namespace App\Policies;
 
+use App\Models\Template;
 use App\Models\User;
 
 class TemplatePolicy
 {
-    public function viewAny(): bool
+    public function viewAny(User $user): bool
     {
         return true;
     }
 
-    public function view(): bool
+    public function view(User $user, Template $template): bool
     {
         return true;
     }
@@ -23,12 +24,12 @@ class TemplatePolicy
         return $user->hasRole('Admin');
     }
 
-    public function update(User $user): bool
+    public function update(User $user, Template $template): bool
     {
         return $user->hasRole('Admin');
     }
 
-    public function delete(User $user): bool
+    public function delete(User $user, Template $template): bool
     {
         return $user->hasRole('Admin');
     }

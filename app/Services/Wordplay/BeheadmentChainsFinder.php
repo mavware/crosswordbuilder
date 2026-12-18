@@ -9,11 +9,11 @@ use InvalidArgumentException;
 
 class BeheadmentChainsFinder
 {
-    public const MODE_ANY = 'any';
+    public const string MODE_ANY = 'any';
 
-    public const MODE_FRONT = 'front';
+    public const string MODE_FRONT = 'front';
 
-    public const MODE_BACK = 'back';
+    public const string MODE_BACK = 'back';
 
     /**
      * @return list<array{word: string, chain: list<string>}>

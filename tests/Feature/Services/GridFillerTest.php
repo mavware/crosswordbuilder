@@ -51,7 +51,7 @@ it('never leaves a slot spelling a non-word, even one completed by crossings', f
     $grid = [[1, 2, 3], [4, 0, 0], [5, 0, 0]];
     $empty = [['', '', ''], ['', '', ''], ['', '', '']];
 
-    $result = $filler->fill($grid, $empty, 3, 3, [], 3);
+    $result = $filler->fill($grid, $empty, 3, 3);
 
     expect($result['success'])->toBeFalse();
 
@@ -66,7 +66,7 @@ it('reports words completed by crossings as fills and keeps them unique', functi
     $grid = [[1, 2, 3], [4, 0, 0], [5, 0, 0]];
     $empty = [['', '', ''], ['', '', ''], ['', '', '']];
 
-    $result = $filler->fill($grid, $empty, 3, 3, [], 3);
+    $result = $filler->fill($grid, $empty, 3, 3);
 
     expect($result['success'])->toBeTrue()
         ->and($result['fills'])->toHaveCount(6);
@@ -96,7 +96,7 @@ it('fills a simple grid with valid words', function () {
         ['', '', ''],
     ];
 
-    $result = $filler->fill($grid, $solution, 3, 3, [], 3);
+    $result = $filler->fill($grid, $solution, 3, 3);
 
     expect($result['success'])->toBeTrue()
         ->and($result['fills'])->not->toBeEmpty();
@@ -124,7 +124,7 @@ it('respects pre-filled letters', function () {
         ['', '', ''],
     ];
 
-    $result = $filler->fill($grid, $solution, 3, 3, [], 3);
+    $result = $filler->fill($grid, $solution, 3, 3);
 
     // Fills should not include 1 across since it's already filled
     $acrossFills = collect($result['fills'])->where('direction', 'across')->where('number', 1);
@@ -161,7 +161,7 @@ it('returns success false for impossible grid', function () {
         ['', '', ''],
     ];
 
-    $result = $filler->fill($grid, $solution, 3, 3, [], 3);
+    $result = $filler->fill($grid, $solution, 3, 3);
 
     expect($result['success'])->toBeFalse();
 });
@@ -181,7 +181,7 @@ it('returns already filled message when grid is complete', function () {
         ['T', 'E', 'A'],
     ];
 
-    $result = $filler->fill($grid, $solution, 3, 3, [], 3);
+    $result = $filler->fill($grid, $solution, 3, 3);
 
     expect($result['success'])->toBeTrue()
         ->and($result['fills'])->toBeEmpty()
@@ -204,7 +204,7 @@ it('does not use the same word twice', function () {
         ['', '', ''],
     ];
 
-    $result = $filler->fill($grid, $solution, 3, 3, [], 3);
+    $result = $filler->fill($grid, $solution, 3, 3);
 
     expect($result['success'])->toBeTrue();
 
@@ -228,7 +228,7 @@ it('does not repeat a pre-filled word', function () {
         ['', '', ''],
     ];
 
-    $result = $filler->fill($grid, $solution, 3, 3, [], 3);
+    $result = $filler->fill($grid, $solution, 3, 3);
 
     expect($result['success'])->toBeTrue();
 
@@ -284,7 +284,7 @@ it('produces varied fills for different seeds', function () {
 
     $signatures = [];
     foreach (range(1, 6) as $seed) {
-        $result = $filler->fill($grid, $empty, 3, 3, [], 3, seed: $seed);
+        $result = $filler->fill($grid, $empty, 3, 3, seed: $seed);
         if ($result['success']) {
             $words = array_map(fn ($f) => $f['direction'].$f['number'].'='.$f['word'], $result['fills']);
             sort($words);
@@ -304,8 +304,8 @@ it('same seed produces the same fill', function () {
     ];
     $empty = [['', '', ''], ['', '', ''], ['', '', '']];
 
-    $first = $filler->fill($grid, $empty, 3, 3, [], 3, seed: 42);
-    $second = $filler->fill($grid, $empty, 3, 3, [], 3, seed: 42);
+    $first = $filler->fill($grid, $empty, 3, 3, seed: 42);
+    $second = $filler->fill($grid, $empty, 3, 3, seed: 42);
 
     expect($first['success'])->toBeTrue()
         ->and($second['success'])->toBeTrue()
@@ -317,7 +317,7 @@ it('reports a timeout instead of searching once the deadline has passed', functi
     $grid = [[1, 2, 3], [4, 0, 0], [5, 0, 0]];
     $empty = [['', '', ''], ['', '', ''], ['', '', '']];
 
-    $result = $filler->fill($grid, $empty, 3, 3, [], 3, timeout: 0);
+    $result = $filler->fill($grid, $empty, 3, 3, timeout: 0);
 
     expect($result['success'])->toBeFalse()
         ->and($result['timed_out'])->toBeTrue()
@@ -330,7 +330,7 @@ it('flags a successful fill as not timed out', function () {
     $grid = [[1, 2, 3], [4, 0, 0], [5, 0, 0]];
     $empty = [['', '', ''], ['', '', ''], ['', '', '']];
 
-    $result = $filler->fill($grid, $empty, 3, 3, [], 3);
+    $result = $filler->fill($grid, $empty, 3, 3);
 
     expect($result['success'])->toBeTrue()
         ->and($result['timed_out'])->toBeFalse();
@@ -371,7 +371,7 @@ it('returns promptly after the timeout on a grid with a huge, unsolvable search 
     // Some slot orders stumble on the contradiction within a few hundred placements and finish
     // early, so the seed is one whose order explores the big tree and has to be stopped.
     $start = microtime(true);
-    $result = app(GridFiller::class)->fill($grid, $empty, 5, 5, [], 3, timeout: 1, seed: 3);
+    $result = app(GridFiller::class)->fill($grid, $empty, 5, 5, timeout: 1, seed: 3);
     $elapsed = microtime(true) - $start;
 
     expect($result['success'])->toBeFalse()
@@ -395,7 +395,7 @@ it('tries acceptable words before poor ones whatever the seed', function () {
     $empty = [['', '', '']];
 
     foreach (range(1, 15) as $seed) {
-        $result = $filler->fill($grid, $empty, 3, 1, [], 3, seed: $seed);
+        $result = $filler->fill($grid, $empty, 3, 1, seed: $seed);
 
         expect($result['success'])->toBeTrue()
             ->and($result['fills'])->toBe([['direction' => 'across', 'number' => 1, 'word' => 'ACE']])
@@ -409,7 +409,7 @@ it('still places poor words when nothing acceptable fits', function () {
         ['word' => 'ZAX', 'length' => 3, 'score' => Word::SCORE_UNVETTED, 'created_at' => now(), 'updated_at' => now()],
     ]);
 
-    $result = app(GridFiller::class)->fill([[1, 0, 0]], [['', '', '']], 3, 1, [], 3, seed: 7);
+    $result = app(GridFiller::class)->fill([[1, 0, 0]], [['', '', '']], 3, 1, seed: 7);
 
     expect($result['success'])->toBeTrue()
         ->and($result['fills'])->toBe([['direction' => 'across', 'number' => 1, 'word' => 'ZAX']])
@@ -427,7 +427,7 @@ it('favors higher-scoring words within the acceptable tier without fixing the or
     $picked = ['ACE' => 0, 'ORT' => 0];
 
     foreach (range(1, 60) as $seed) {
-        $result = $filler->fill([[1, 0, 0]], [['', '', '']], 3, 1, [], 3, seed: $seed);
+        $result = $filler->fill([[1, 0, 0]], [['', '', '']], 3, 1, seed: $seed);
         $picked[$result['fills'][0]['word']]++;
     }
 
@@ -437,7 +437,7 @@ it('favors higher-scoring words within the acceptable tier without fixing the or
 });
 
 it('reports the average score of the words it placed', function () {
-    $result = app(GridFiller::class)->fill([[1, 2, 3], [4, 0, 0], [5, 0, 0]], [['', '', ''], ['', '', ''], ['', '', '']], 3, 3, [], 3, seed: 3);
+    $result = app(GridFiller::class)->fill([[1, 2, 3], [4, 0, 0], [5, 0, 0]], [['', '', ''], ['', '', ''], ['', '', '']], 3, 3, seed: 3);
 
     expect($result['success'])->toBeTrue();
 
@@ -454,7 +454,7 @@ it('picks the highest-scored candidate first when unseeded', function () {
         ['word' => 'ACE', 'length' => 3, 'score' => 55.0, 'created_at' => now(), 'updated_at' => now()],
     ]);
 
-    $result = app(GridFiller::class)->fill([[1, 0, 0]], [['', '', '']], 3, 1, [], 3);
+    $result = app(GridFiller::class)->fill([[1, 0, 0]], [['', '', '']], 3, 1);
 
     expect($result['fills'][0]['word'])->toBe('ACE');
 });
@@ -468,8 +468,8 @@ it('uses only words at or above the score floor, including words completed by cr
 
     $filler = app(GridFiller::class);
 
-    $strict = $filler->fill([[1, 0, 0]], [['Z', '', '']], 3, 1, [], 3, seed: 1, minScore: GridFiller::QUALITY_THRESHOLD);
-    $relaxed = $filler->fill([[1, 0, 0]], [['Z', '', '']], 3, 1, [], 3, seed: 1);
+    $strict = $filler->fill([[1, 0, 0]], [['Z', '', '']], 3, 1, seed: 1, minScore: GridFiller::QUALITY_THRESHOLD);
+    $relaxed = $filler->fill([[1, 0, 0]], [['Z', '', '']], 3, 1, seed: 1);
 
     expect($strict['success'])->toBeFalse()
         ->and($strict['fills'])->toBe([])

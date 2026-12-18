@@ -18,7 +18,7 @@ class HelpArticleFactory extends Factory
      */
     public function definition(): array
     {
-        $title = fake()->unique()->sentence(6);
+        $title = fake()->unique()->sentence();
 
         return [
             'category' => array_rand(HelpArticle::CATEGORIES),

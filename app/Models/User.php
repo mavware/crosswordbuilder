@@ -352,7 +352,7 @@ class User extends Authenticatable implements FilamentUser, PasskeyUser
      */
     public function isAnonymous(): bool
     {
-        return $this->is_anonymous;
+        return (bool) $this->is_anonymous;
     }
 
     public function canAccessPanel(Panel $panel): bool

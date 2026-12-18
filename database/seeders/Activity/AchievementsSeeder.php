@@ -8,9 +8,13 @@ use App\Models\Achievement;
 use App\Models\Crossword;
 use App\Models\PuzzleAttempt;
 use Illuminate\Support\Facades\DB;
+use Random\RandomException;
 
 class AchievementsSeeder extends BaseActivitySeeder
 {
+    /**
+     * @throws RandomException
+     */
     protected function runStep(): void
     {
         DB::disableQueryLog();

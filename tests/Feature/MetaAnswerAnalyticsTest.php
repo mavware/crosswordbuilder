@@ -53,7 +53,7 @@ test('analytics does not show meta answer section when no submissions exist', fu
     $user = makeProUser();
     Crossword::factory()
         ->for($user)
-        ->withMetaAnswer('What is the hidden theme?', ['MOVIES'])
+        ->withMetaAnswer()
         ->create(['is_published' => true]);
 
     $this->actingAs($user);
@@ -66,7 +66,7 @@ test('meta answer responses marks correct answers', function () {
     $user = makeProUser();
     $crossword = Crossword::factory()
         ->for($user)
-        ->withMetaAnswer('Theme?', ['MOVIES'])
+        ->withMetaAnswer('Theme?')
         ->create(['is_published' => true]);
 
     PuzzleAttempt::factory()->create([
@@ -100,7 +100,7 @@ test('meta answer responses are ordered by count descending', function () {
     $user = makeProUser();
     $crossword = Crossword::factory()
         ->for($user)
-        ->withMetaAnswer('Theme?', ['MOVIES'])
+        ->withMetaAnswer('Theme?')
         ->create(['is_published' => true]);
 
     PuzzleAttempt::factory()->count(5)->create([
@@ -131,7 +131,7 @@ test('meta answer responses excludes unpublished puzzles', function () {
     $user = makeProUser();
     Crossword::factory()
         ->for($user)
-        ->withMetaAnswer('Theme?', ['MOVIES'])
+        ->withMetaAnswer('Theme?')
         ->create(['is_published' => false]);
 
     $this->actingAs($user);

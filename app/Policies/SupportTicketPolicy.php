@@ -9,7 +9,7 @@ use App\Models\User;
 
 class SupportTicketPolicy
 {
-    public function viewAny(): bool
+    public function viewAny(User $user): bool
     {
         return true;
     }
@@ -19,7 +19,7 @@ class SupportTicketPolicy
         return $user->id === $ticket->user_id || $user->hasRole('Admin');
     }
 
-    public function create(): bool
+    public function create(User $user): bool
     {
         return true;
     }
@@ -38,7 +38,7 @@ class SupportTicketPolicy
         return $user->id === $ticket->user_id || $user->hasRole('Admin');
     }
 
-    public function delete(User $user): bool
+    public function delete(User $user, SupportTicket $ticket): bool
     {
         return $user->hasRole('Admin');
     }

@@ -16,7 +16,7 @@ class DailyPuzzleForm
         return $schema
             ->components([
                 Section::make('Daily Puzzle')
-                    ->columns(2)
+                    ->columns()
                     ->schema([
                         DatePicker::make('date')
                             ->required()

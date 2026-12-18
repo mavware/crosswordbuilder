@@ -184,7 +184,7 @@ test('creating puzzle without template uses blank grid', function () {
     Livewire\Livewire::test('pages::crosswords.index')
         ->set('newWidth', 5)
         ->set('newHeight', 5)
-        ->set('selectedTemplate', null)
+        ->set('selectedTemplate')
         ->call('createPuzzle');
 
     $crossword = Crossword::latest()->first();

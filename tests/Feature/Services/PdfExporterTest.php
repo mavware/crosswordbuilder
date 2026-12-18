@@ -70,7 +70,7 @@ it('includes solution page when requested', function () {
 
     $exporter = app(PdfExporter::class);
 
-    $withSolution = $exporter->export($crossword, includeSolution: true);
+    $withSolution = $exporter->export($crossword);
     $withoutSolution = $exporter->export($crossword, includeSolution: false);
 
     // The PDF with solution should be larger than without
@@ -173,7 +173,7 @@ it('exports freestyle puzzle with void cells as removed squares', function () {
     ]);
 
     $exporter = app(PdfExporter::class);
-    $pdf = $exporter->export($crossword, includeSolution: true);
+    $pdf = $exporter->export($crossword);
 
     expect($pdf)->toStartWith('%PDF');
 
@@ -294,7 +294,7 @@ it('renders circles on cells with shapebg style', function () {
     ]);
 
     $exporter = app(PdfExporter::class);
-    $pdf = $exporter->export($crossword, includeSolution: true);
+    $pdf = $exporter->export($crossword);
 
     expect($pdf)->toStartWith('%PDF');
 
@@ -353,7 +353,7 @@ it('renders bar-style word boundaries in PDF', function () {
     ]);
 
     $exporter = app(PdfExporter::class);
-    $pdf = $exporter->export($crossword, includeSolution: true);
+    $pdf = $exporter->export($crossword);
 
     expect($pdf)->toStartWith('%PDF');
 
@@ -410,7 +410,7 @@ it('renders bars on solution page too', function () {
     ]);
 
     $exporter = app(PdfExporter::class);
-    $pdf = $exporter->export($crossword, includeSolution: true);
+    $pdf = $exporter->export($crossword);
 
     expect($pdf)->toStartWith('%PDF');
 
@@ -893,7 +893,7 @@ it('uses larger cells for wide puzzles in landscape mode', function () {
 
     $exporter = app(PdfExporter::class);
 
-    $portraitPdf = $exporter->export($crossword, orientation: 'portrait');
+    $portraitPdf = $exporter->export($crossword);
     $landscapePdf = $exporter->export($crossword, orientation: 'landscape');
 
     expect($portraitPdf)->toStartWith('%PDF');

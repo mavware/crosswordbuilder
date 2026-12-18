@@ -59,7 +59,7 @@ test('detects ipuz from content when no extension provided', function () {
 
     $numberer = new GridNumberer;
     $detector = new ImportDetector(new IpuzImporter($numberer), new PuzImporter($numberer), new JpzImporter($numberer), new PdfImporter($numberer));
-    $result = $detector->import($ipuzContent, '');
+    $result = $detector->import($ipuzContent);
 
     expect($result['width'])->toBe(3);
 });

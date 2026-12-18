@@ -49,7 +49,7 @@ class UsersTable
                     ->searchable(),
                 TextColumn::make('roles.name')
                     ->badge()
-                    ->separator(','),
+                    ->separator(),
                 TextColumn::make('subscription_status')
                     ->label('Plan')
                     ->badge()

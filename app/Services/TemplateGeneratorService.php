@@ -9,6 +9,7 @@ use App\Models\Template;
 use App\Services\Anthropic\AnthropicClient;
 use App\Support\GenerationCandidate;
 use App\Support\GenerationSpec;
+use Illuminate\Http\Client\ConnectionException;
 use RuntimeException;
 use Throwable;
 
@@ -27,6 +28,8 @@ class TemplateGeneratorService
 
     /**
      * @return list<GenerationCandidate>
+     *
+     * @throws ConnectionException
      */
     public function generate(GenerationSpec $spec): array
     {

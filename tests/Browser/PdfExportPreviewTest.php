@@ -18,15 +18,15 @@ it('shows a preview of the PDF in the export modal and re-renders it when a sett
         ->click('Download PDF')
         ->assertSee('Download Puzzle')
         ->wait(3)
-        ->assertScript("$frameSource.startsWith('blob:')", true)
+        ->assertScript("$frameSource.startsWith('blob:')")
         ->assertScript("$previewData.failed", false);
 
     $firstPreview = $page->script($frameSource);
 
     $page->click('Landscape')
         ->wait(3)
-        ->assertScript("$frameSource.startsWith('blob:')", true)
-        ->assertScript("$frameSource !== ".json_encode($firstPreview), true)
+        ->assertScript("$frameSource.startsWith('blob:')")
+        ->assertScript("$frameSource !== ".json_encode($firstPreview))
         ->assertNoJavaScriptErrors();
 });
 

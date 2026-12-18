@@ -9,7 +9,7 @@ use App\Models\User;
 
 class PuzzleCommentPolicy
 {
-    public function create(): bool
+    public function create(User $user): bool
     {
         return true;
     }

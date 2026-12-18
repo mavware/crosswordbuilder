@@ -33,6 +33,6 @@ class WordForm
                     ->step(0.5)
                     ->helperText('55+ lively fill, 40–45 acceptable, 30 and below poor, 20 unvetted.'),
             ])
-            ->columns(2);
+            ->columns();
     }
 }

@@ -23,7 +23,7 @@ class PdfImporter
      *
      * @return array<string, mixed>
      *
-     * @throws PdfImportException
+     * @throws PdfImportException|PdfNotFound
      */
     public function import(string $contents): array
     {
@@ -100,7 +100,7 @@ class PdfImporter
     private function extractPages(string $pdfPath, string $pdftotext): array
     {
         // Get total page count by extracting all text first
-        $allText = (new Pdf($pdftotext))
+        $allText = new Pdf($pdftotext)
             ->setPdf($pdfPath)
             ->setOptions(['layout'])
             ->text();
@@ -176,7 +176,7 @@ class PdfImporter
     {
         $pageNum = $solutionPageNum + 1; // pdftotext uses 1-based page numbers
 
-        $bboxXml = (new Pdf($pdftotext))
+        $bboxXml = new Pdf($pdftotext)
             ->setPdf($pdfPath)
             ->setOptions(['bbox', "f $pageNum", "l $pageNum"])
             ->text();
@@ -450,7 +450,9 @@ class PdfImporter
      */
     private function extractTitleAndAuthor(string $pageText): array
     {
-        $lines = array_filter(array_map('trim', explode("\n", $pageText)), fn ($l) => $l !== '');
+        $lines = explode("\n", $pageText)
+                |> (fn ($x) => array_map('trim', $x))
+                |> (fn ($x) => array_filter($x, fn ($l) => $l !== ''));
         $lines = array_values($lines);
 
         $title = $lines[0] ?? null;

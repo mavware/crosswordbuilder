@@ -33,7 +33,7 @@ class ResponsesRelationManager extends RelationManager
     protected static bool $isLazy = false;
 
     /** @var array<string, string> */
-    private const STATUS_OPTIONS = [
+    private const array STATUS_OPTIONS = [
         'open' => 'Open',
         'in_progress' => 'In Progress',
         'resolved' => 'Resolved',
@@ -68,7 +68,7 @@ class ResponsesRelationManager extends RelationManager
         return $table
             ->recordTitleAttribute('body')
             ->modifyQueryUsing(fn (Builder $query) => $query->with('user'))
-            ->defaultSort('created_at', 'asc')
+            ->defaultSort('created_at')
             ->paginated(false)
             ->emptyStateHeading('No responses yet')
             ->emptyStateDescription('Reply to start the conversation with the ticket submitter.')

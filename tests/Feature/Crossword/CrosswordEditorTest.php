@@ -785,7 +785,7 @@ test('saveMetadata clears the layout back to auto when set to null', function ()
 
     Livewire::actingAs($user)
         ->test('pages::crosswords.editor', ['crossword' => $crossword])
-        ->set('layout', null)
+        ->set('layout')
         ->call('saveMetadata');
 
     expect($crossword->fresh()->layout)->toBeNull();
@@ -1077,7 +1077,7 @@ test('saveMetadata clearing all default colors removes the colors key', function
 
     Livewire::actingAs($user)
         ->test('pages::crosswords.editor', ['crossword' => $crossword])
-        ->set('cellColor', null)
+        ->set('cellColor')
         ->call('saveMetadata')
         ->assertHasNoErrors();
 

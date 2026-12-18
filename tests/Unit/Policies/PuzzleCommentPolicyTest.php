@@ -23,7 +23,7 @@ function makeComment(int $ownerId): PuzzleComment
 }
 
 test('create allows any authenticated user', function () {
-    expect($this->policy->create())->toBeTrue();
+    expect($this->policy->create($this->owner))->toBeTrue();
 });
 
 test('update allows the owner', function () {

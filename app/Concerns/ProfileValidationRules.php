@@ -8,13 +8,14 @@ use App\Models\User;
 use App\Rules\CleanUsername;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Validation\Rule;
+use Stringable;
 
 trait ProfileValidationRules
 {
     /**
      * Get the validation rules used to validate user profiles.
      *
-     * @return array<string, array<int, \Illuminate\Contracts\Validation\Rule|ValidationRule|\Stringable|array<mixed>|string>>
+     * @return array<string, array<int, \Illuminate\Contracts\Validation\Rule|ValidationRule|Stringable|array<mixed>|string>>
      */
     protected function profileRules(?int $userId = null): array
     {
@@ -39,7 +40,7 @@ trait ProfileValidationRules
     /**
      * Get the validation rules used to validate user emails.
      *
-     * @return array<int, \Illuminate\Contracts\Validation\Rule|\Stringable|array<mixed>|string>
+     * @return array<int, \Illuminate\Contracts\Validation\Rule|Stringable|array<mixed>|string>
      */
     protected function emailRules(?int $userId = null): array
     {

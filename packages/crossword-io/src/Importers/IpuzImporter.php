@@ -7,7 +7,7 @@ namespace CrosswordBuilder\CrosswordIO\Importers;
 use CrosswordBuilder\CrosswordIO\Exceptions\IpuzImportException;
 use CrosswordBuilder\CrosswordIO\GridNumberer;
 
-class IpuzImporter
+readonly class IpuzImporter
 {
     public function __construct(private GridNumberer $numberer) {}
 
@@ -244,8 +244,8 @@ class IpuzImporter
     {
         $result = $this->numberer->number($grid, $width, $height, $styles);
 
-        $finalAcross = $this->matchCluesToSlots($cluesAcross, $result['across'], $result['grid']);
-        $finalDown = $this->matchCluesToSlots($cluesDown, $result['down'], $result['grid']);
+        $finalAcross = $this->matchCluesToSlots($cluesAcross, $result['across']);
+        $finalDown = $this->matchCluesToSlots($cluesDown, $result['down']);
 
         return [
             'grid' => $result['grid'],
@@ -257,7 +257,7 @@ class IpuzImporter
     /**
      * @return array<int, array{number: int, clue: string}>
      */
-    private function matchCluesToSlots(array $clues, array $slots, array $numberedGrid): array
+    private function matchCluesToSlots(array $clues, array $slots): array
     {
         $cellMap = [];
         $numberMap = [];
@@ -332,14 +332,8 @@ class IpuzImporter
         $topLevel = ['version', 'kind', 'dimensions', 'puzzle', 'solution', 'clues',
             'title', 'author', 'copyright', 'notes'];
 
-        $metadata = [];
-
-        foreach ($data as $key => $value) {
-            if (! in_array($key, $topLevel)) {
-                $metadata[$key] = $value;
-            }
-        }
-
-        return $metadata;
+        return array_filter($data, function ($key) use ($topLevel) {
+            return ! in_array($key, $topLevel);
+        }, ARRAY_FILTER_USE_KEY);
     }
 }

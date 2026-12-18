@@ -12,6 +12,7 @@ use App\Support\TemplateSearchOptions;
 use Filament\Notifications\Notification;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
+use Random\RandomException;
 use Throwable;
 
 /**
@@ -49,6 +50,9 @@ class GenerateTemplateDrafts implements ShouldQueue
         public ?int $height = null,
     ) {}
 
+    /**
+     * @throws RandomException
+     */
     public function handle(ProceduralTemplateGenerator $generator, TemplateDraftSaver $drafts): void
     {
         $candidates = $generator->generate(
