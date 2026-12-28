@@ -41,7 +41,7 @@ class CrosswordsTable
                     ->limit(50),
                 TextColumn::make('user.name')
                     ->label('User')
-                    ->description(fn (Crossword $record): string => $record->user->email)
+                    ->description(fn (Crossword $record): ?string => $record->user->email)
                     ->placeholder('—')
                     ->searchable()
                     ->sortable(),
@@ -50,7 +50,7 @@ class CrosswordsTable
                     ->badge()
                     ->state(fn (Crossword $record): ?string => self::userTier($record->user))
                     ->placeholder('—')
-                    ->color(fn (string $state): string => match ($state) {
+                    ->color(fn (?string $state): string => match ($state) {
                         'Pro' => 'success',
                         'Guest' => 'warning',
                         default => 'gray',

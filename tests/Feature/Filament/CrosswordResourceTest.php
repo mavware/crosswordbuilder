@@ -78,6 +78,24 @@ test('the table shows the tier of each puzzle\'s owner', function () {
         ->assertTableColumnStateSet('user_tier', 'Guest', completePuzzle($guest));
 });
 
+test('puzzles page renders when a puzzle belongs to a guest without an email', function () {
+    $guest = User::factory()->create([
+        'is_anonymous' => true,
+        'anonymous_token' => (string) Str::uuid(),
+        'anonymous_created_at' => now(),
+        'email' => null,
+        'password' => null,
+    ]);
+
+    $puzzle = completePuzzle($guest);
+
+    $this->get('/admin/puzzles')->assertOk();
+
+    Livewire::test(ListCrosswords::class)
+        ->assertCanSeeTableRecords([$puzzle])
+        ->assertTableColumnStateSet('user_tier', 'Guest', $puzzle);
+});
+
 test('the published filter narrows the table', function () {
     $published = completePuzzle(User::factory()->create(), ['is_published' => true]);
     $draft = completePuzzle(User::factory()->create(), ['is_published' => false]);
