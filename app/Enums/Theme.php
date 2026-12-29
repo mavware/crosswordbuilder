@@ -47,19 +47,30 @@ enum Theme: string
     public function logoCssVariables(): string
     {
         return match ($this) {
-            self::Classical => "--logo-fill: #b68235; --logo-ink: #ffffff; --logo-radius: 4px; --logo-font: 'Cormorant Garamond', Georgia, serif; --logo-weight: 600; --logo-brand-font: 'Lora', Georgia, 'Times New Roman', serif;",
-            self::Modern => "--logo-fill: oklch(76.9% 0.188 70.08); --logo-ink: #ffffff; --logo-radius: 6px; --logo-font: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif; --logo-weight: 700; --logo-brand-font: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;",
+            self::Classical => "--logo-fill: #b68235; --logo-ink: #ffffff; --logo-radius: 4px; --logo-font: 'Cormorant Garamond', Georgia, serif; --logo-weight: 600; --logo-brand-font: 'Lora', Georgia, 'Times New Roman', serif; --logo-brand-tracking: 0.012em;",
+            self::Modern => "--logo-fill: oklch(76.9% 0.188 70.08); --logo-ink: #ffffff; --logo-radius: 6px; --logo-font: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif; --logo-weight: 700; --logo-brand-font: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif; --logo-brand-tracking: normal;",
         };
     }
 
     /**
-     * Bunny Fonts stylesheet URL for the theme's brand and logo typography.
+     * Primary UI font family name for the theme.
      */
-    public function brandFontUrl(): string
+    public function fontFamily(): string
     {
         return match ($this) {
-            self::Classical => 'https://fonts.bunny.net/css?family=lora:500|cormorant-garamond:600',
-            self::Modern => 'https://fonts.bunny.net/css?family=instrument-sans:500,700',
+            self::Classical => 'Lora',
+            self::Modern => 'Instrument Sans',
+        };
+    }
+
+    /**
+     * Bunny Fonts stylesheet URL for the theme's primary UI font.
+     */
+    public function fontUrl(): string
+    {
+        return match ($this) {
+            self::Classical => 'https://fonts.bunny.net/css?family=lora:400,400i,500,500i,600,600i,700',
+            self::Modern => 'https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700',
         };
     }
 }

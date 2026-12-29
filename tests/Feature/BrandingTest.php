@@ -59,8 +59,14 @@ test('admin panel brand uses the shared app logo component', function () {
             config('app.name'),
         ], false)
         ->assertSee('--logo-fill:', false)
+        ->assertSee('--topbar-height: 3.5rem;', false)
+        ->assertSee('.fi-topbar { padding-inline: 0.75rem; }', false)
+        ->assertSee('.fi-topbar-start .fi-logo { margin-inline-start: 0; }', false)
+        ->assertSee('.fi-logo { font-weight: 500;', false)
+        ->assertSee('font-weight: 500;', false)
         ->assertSee(asset(Theme::current()->logoFile()), false)
-        ->assertSee(Theme::current()->brandFontUrl(), false)
+        ->assertSee("--font-family: '".Theme::current()->fontFamily()."';", false)
+        ->assertSee(Theme::current()->fontUrl(), false)
         ->getContent();
 
     preg_match('/<div[^>]*class="fi-logo"[^>]*>.*?<\/div>/s', $html, $logo);
@@ -68,3 +74,21 @@ test('admin panel brand uses the shared app logo component', function () {
     expect($logo)->not->toBeEmpty()
         ->and($logo[0])->not->toContain('<a ');
 });
+
+test('admin panel uses the active theme font', function (string $theme, string $expectedFont) {
+    config(['app.theme' => $theme]);
+
+    Role::findOrCreate('Admin', 'web');
+    $admin = User::factory()->create();
+    $admin->assignRole('Admin');
+
+    $this->actingAs($admin)
+        ->followingRedirects()
+        ->get('/admin')
+        ->assertOk()
+        ->assertSee("--font-family: '{$expectedFont}';", false)
+        ->assertSee(Theme::current()->fontUrl(), false);
+})->with([
+    'classical' => ['classical', 'Lora'],
+    'modern' => ['modern', 'Instrument Sans'],
+]);

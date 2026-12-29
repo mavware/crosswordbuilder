@@ -45,6 +45,14 @@ class AdminPanelProvider extends PanelProvider
             ->brandLogo(fn (): View => view('components.app-logo', ['linked' => false]))
             ->brandLogoHeight('1.75rem')
             ->favicon(fn (): string => asset(Theme::current()->logoFile()))
+            ->font(
+                fn (): string => Theme::current()->fontFamily(),
+                url: fn (): string => Theme::current()->fontUrl(),
+            )
+            ->serifFont(
+                'Cormorant Garamond',
+                url: 'https://fonts.bunny.net/css?family=cormorant-garamond:400,400i,500,500i,600,600i',
+            )
             ->colors([
                 'primary' => Color::Amber,
             ])
@@ -69,7 +77,7 @@ class AdminPanelProvider extends PanelProvider
             ->discoverClusters(in: app_path('Filament/Clusters'), for: 'App\Filament\Clusters')
             ->renderHook(
                 PanelsRenderHook::STYLES_AFTER,
-                fn (): string => '<link rel="stylesheet" href="'.e(Theme::current()->brandFontUrl()).'"><style>:root { '.Theme::current()->logoCssVariables().' }</style>',
+                fn (): string => $this->renderBrandingStyles(),
             )
             ->renderHook(
                 PanelsRenderHook::HEAD_END,
@@ -108,5 +116,22 @@ class AdminPanelProvider extends PanelProvider
             ->authMiddleware([
                 Authenticate::class,
             ]);
+    }
+
+    /**
+     * Render theme font, SVG logo tokens, and topbar padding rules so the
+     * Filament header matches the user dashboard's proportions and branding.
+     */
+    private function renderBrandingStyles(): string
+    {
+        return '<style>'
+            .':root { '.Theme::current()->logoCssVariables().' }'
+            .'.fi-body { --topbar-height: 3.5rem; }'
+            .'.fi-topbar { padding-inline: 0.75rem; }'
+            .'@media (min-width: 64rem) { .fi-topbar { padding-inline: 2rem; } }'
+            .'.fi-topbar-start .fi-logo { margin-inline-start: 0; }'
+            .'.fi-logo { font-weight: 500; letter-spacing: var(--logo-brand-tracking, normal); -webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto; }'
+            .'.fi-body-has-topbar .fi-sidebar-header { padding-inline: 1rem; }'
+            .'</style>';
     }
 }
