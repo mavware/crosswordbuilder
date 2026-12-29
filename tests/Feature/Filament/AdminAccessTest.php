@@ -48,7 +48,9 @@ test('admin panel shows the admin/user switcher linking to both homepages', func
     expect($topbarEnd)
         ->toContain('fi-panel-switcher-mobile')
         ->toContain('href="'.filament()->getUrl().'"')
-        ->toContain('href="'.route('crosswords.index').'"');
+        ->toContain('href="'.route('crosswords.index').'"')
+        ->toMatch('/<a[^>]*href="'.preg_quote(filament()->getUrl(), '/').'"[^>]*aria-current="page"[^>]*>/s')
+        ->not->toMatch('/<a[^>]*href="'.preg_quote(route('crosswords.index'), '/').'"[^>]*aria-current="page"[^>]*>/s');
 });
 
 test('admin panel does not render the global search bar', function () {

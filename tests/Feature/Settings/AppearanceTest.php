@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\User;
+use Illuminate\Support\Str;
 
 test('pages start visitors with no stored preference on dark before flux applies the appearance', function (string $routeName, bool $signedIn) {
     if ($signedIn) {
@@ -29,4 +30,17 @@ test('choosing an appearance in settings records the choice so system is not res
     $this->get(route('appearance.edit'))
         ->assertOk()
         ->assertSee("window.localStorage.setItem('appearance.chosen', '1')", false);
+});
+
+test('the settings panel navigation does not include an appearance tab', function () {
+    $html = $this->actingAs(User::factory()->create())
+        ->get(route('profile.edit'))
+        ->assertOk()
+        ->getContent();
+
+    $settingsNav = Str::before(Str::after($html, 'data-test="settings-nav"'), '</nav>');
+
+    expect($settingsNav)
+        ->not->toContain('href="'.route('appearance.edit').'"')
+        ->not->toContain(__('Appearance'));
 });

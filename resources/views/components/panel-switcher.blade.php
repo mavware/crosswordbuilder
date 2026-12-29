@@ -1,34 +1,33 @@
 @props([
+    'active' => 'user',
     'fullWidth' => false,
 ])
+
+@php
+    $isAdmin = $active === 'admin';
+    $activeStyle = 'background: var(--primary-500, var(--color-amber-500, #f59e0b)); color: var(--gray-950, #09090b); text-decoration: none;';
+    $inactiveStyle = 'color: var(--gray-500, var(--color-ink-muted, #737373)); text-decoration: none;';
+@endphp
 
 @if (auth()->user()?->hasRole('Admin'))
     <nav
         data-test="panel-switcher"
         aria-label="{{ __('Switch between admin and user views') }}"
-        {{ $attributes->class([
-            'shrink-0 items-center rounded-full bg-zinc-500/15 p-[3px] text-xs leading-none font-semibold',
-            'grid w-full grid-cols-2' => $fullWidth,
-            'inline-flex' => ! $fullWidth,
+        {{ $attributes->merge([
+            'style' => 'display: '.($fullWidth ? 'grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%' : 'inline-flex').'; align-items: center; flex-shrink: 0; padding: 3px; border-radius: 9999px; background: color-mix(in srgb, var(--gray-500, #737373) 18%, transparent); font-size: 0.75rem; font-weight: 600; line-height: 1;',
         ]) }}
     >
         <a
             href="{{ route('filament.admin.home') }}"
-            @class([
-                'text-ink-muted hover:text-ink inline-flex items-center justify-center rounded-full px-3 py-1.5 transition-colors focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400',
-                'w-full' => $fullWidth,
-            ])
+            @if ($isAdmin) aria-current="page" @endif
+            style="display: inline-flex; align-items: center; justify-content: center;{{ $fullWidth ? ' width: 100%;' : '' }} padding: 0.375rem 0.75rem; border-radius: 9999px; {{ $isAdmin ? $activeStyle : $inactiveStyle }}"
         >
             {{ __('Admin') }}
         </a>
         <a
             href="{{ route('crosswords.index') }}"
-            aria-current="page"
-            wire:navigate
-            @class([
-                'inline-flex items-center justify-center rounded-full bg-amber-500 px-3 py-1.5 text-zinc-950 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 dark:bg-amber-400',
-                'w-full' => $fullWidth,
-            ])
+            @if (! $isAdmin) aria-current="page" wire:navigate @endif
+            style="display: inline-flex; align-items: center; justify-content: center;{{ $fullWidth ? ' width: 100%;' : '' }} padding: 0.375rem 0.75rem; border-radius: 9999px; {{ ! $isAdmin ? $activeStyle : $inactiveStyle }}"
         >
             {{ __('User') }}
         </a>

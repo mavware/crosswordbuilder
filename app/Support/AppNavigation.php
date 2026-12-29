@@ -102,6 +102,18 @@ class AppNavigation
     }
 
     /**
+     * Settings link shared by the user menus on both the app chrome and admin panel.
+     */
+    public function settings(): NavigationItem
+    {
+        return new NavigationItem(
+            label: __('Settings'),
+            icon: 'cog',
+            href: route('profile.edit'),
+        );
+    }
+
+    /**
      * The links the sidebar's user menu offers a registered user: their
      * favorites and the constructors directory, since the sidebar lists help,
      * support, and admin itself.

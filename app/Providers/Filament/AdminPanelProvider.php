@@ -8,6 +8,8 @@ use App\Enums\Theme;
 use App\Filament\Pages\Dashboard;
 use App\Filament\Pages\PulseDashboard;
 use App\Models\User;
+use App\Support\AppNavigation;
+use App\Support\NavigationItem as AppNavigationItem;
 use Filament\Actions\Action;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -28,6 +30,7 @@ use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\HtmlString;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 
@@ -90,49 +93,27 @@ class AdminPanelProvider extends PanelProvider
             )
             ->renderHook(
                 PanelsRenderHook::SIDEBAR_LOGO_AFTER,
-                fn (): string => view('filament.components.panel-switcher')->render(),
+                fn (): string => Blade::render('<x-panel-switcher active="admin" class="fi-panel-switcher" />'),
             )
             ->renderHook(
                 PanelsRenderHook::TOPBAR_LOGO_AFTER,
-                fn (): string => view('filament.components.panel-switcher')->render(),
+                fn (): string => Blade::render('<x-panel-switcher active="admin" class="fi-panel-switcher" />'),
             )
             ->renderHook(
                 PanelsRenderHook::GLOBAL_SEARCH_BEFORE,
-                fn (): string => view('filament.components.panel-switcher', ['mobile' => true])->render(),
+                fn (): string => Blade::render('<x-panel-switcher active="admin" class="fi-panel-switcher fi-panel-switcher-mobile" />'),
             )
             ->userMenuItems([
                 'profile' => fn (Action $action): Action => $action
                     ->icon(null)
                     ->label(fn (): HtmlString => $this->renderUserMenuProfile()),
-                Action::make('favorites')
-                    ->label(__('Favorites'))
-                    ->icon(Heroicon::OutlinedHeart)
-                    ->url(fn (): string => route('favorites.index'))
-                    ->sort(1),
-                Action::make('constructors')
-                    ->label(__('Constructors'))
-                    ->icon(Heroicon::OutlinedUsers)
-                    ->url(fn (): string => route('constructors.index'))
-                    ->sort(2),
-                Action::make('help')
-                    ->label(__('Help Center'))
-                    ->icon(Heroicon::OutlinedQuestionMarkCircle)
-                    ->url(fn (): string => route('help.index'))
-                    ->sort(3),
-                Action::make('support')
-                    ->label(__('Support'))
-                    ->icon(Heroicon::OutlinedChatBubbleLeftRight)
-                    ->url(fn (): string => route('support.index'))
-                    ->sort(4),
-                Action::make('settings')
-                    ->label(__('Settings'))
-                    ->icon(Heroicon::OutlinedCog6Tooth)
-                    ->url(fn (): string => route('profile.edit'))
-                    ->sort(5),
                 'logout' => fn (Action $action): Action => $action
                     ->label(__('Log out'))
                     ->icon(Heroicon::OutlinedArrowRightStartOnRectangle),
             ])
+            ->bootUsing(function (Panel $panel): void {
+                $panel->userMenuItems($this->accountUserMenuActions());
+            })
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
             ->widgets([
                 AccountWidget::class,
@@ -164,11 +145,38 @@ class AdminPanelProvider extends PanelProvider
             .':root { '.Theme::current()->logoCssVariables().' }'
             .'.fi-body { --topbar-height: 3.5rem; }'
             .'.fi-topbar { padding-inline: 0.75rem; }'
+            .'.fi-panel-switcher { margin-inline-start: 0.75rem; }'
+            .'.fi-panel-switcher-mobile { margin-inline-start: 0; }'
             .'@media (min-width: 64rem) { .fi-topbar { padding-inline: 2rem; } .fi-panel-switcher-mobile { display: none !important; } }'
             .'.fi-topbar-start .fi-logo { margin-inline-start: 0; }'
             .'.fi-logo { font-weight: 500; letter-spacing: var(--logo-brand-tracking, normal); -webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto; }'
             .'.fi-body-has-topbar .fi-sidebar-header { padding-inline: 1rem; }'
             .'</style>';
+    }
+
+    /**
+     * Build Filament user menu actions from AppNavigation so the admin panel
+     * stays in sync with the user dashboard's account links.
+     *
+     * @return array<int, Action>
+     */
+    private function accountUserMenuActions(): array
+    {
+        $navigation = app(AppNavigation::class);
+        $items = [
+            ...$navigation->account(new User),
+            $navigation->settings(),
+        ];
+
+        return array_map(
+            static fn (AppNavigationItem $item, int $index): Action => Action::make('app-nav-'.$index)
+                ->label($item->label)
+                ->icon(Heroicon::tryFrom('o-'.$item->icon) ?? 'heroicon-o-'.$item->icon)
+                ->url($item->href)
+                ->sort($index + 1),
+            $items,
+            array_keys($items),
+        );
     }
 
     /**
