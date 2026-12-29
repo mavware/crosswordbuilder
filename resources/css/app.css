@@ -109,6 +109,26 @@ select:focus[data-flux-control] {
     --tw-ring-color: var(--color-line);
 }
 
+:root:not(.dark) [data-flux-menu-item] {
+    color: var(--color-ink);
+}
+
+:root:not(.dark) [data-flux-menu-item] [data-flux-menu-item-icon] {
+    color: var(--color-ink-muted);
+}
+
+:root:not(.dark) [data-flux-menu-item][data-active] [data-flux-menu-item-icon] {
+    color: var(--color-ink);
+}
+
+:root:not(.dark) :is([data-flux-profile], [data-flux-sidebar-profile]) > span {
+    color: var(--color-ink);
+}
+
+:root:not(.dark) :is([data-flux-profile], [data-flux-sidebar-profile]) [data-flux-icon] {
+    color: var(--color-ink-muted);
+}
+
 /* \[:where(&)\]:size-4 {
     @apply size-4;
 } */

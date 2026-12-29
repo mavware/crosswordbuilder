@@ -29,8 +29,8 @@
                 :initials="auth()->user()->initials()"
             />
             <div class="grid flex-1 text-start text-sm leading-tight">
-                <flux:heading class="truncate">{{ auth()->user()->name }} <x-supporter-badge :user="auth()->user()" /></flux:heading>
-                <flux:text class="truncate">{{ auth()->user()->email }}</flux:text>
+                <flux:heading class="truncate text-ink">{{ auth()->user()->name }} <x-supporter-badge :user="auth()->user()" /></flux:heading>
+                <flux:text class="truncate text-ink-muted">{{ auth()->user()->email }}</flux:text>
             </div>
         </div>
         <flux:menu.separator />
@@ -54,7 +54,7 @@
                         data-test="theme-switcher-{{ $option['value'] }}"
                         x-on:click="$flux.appearance = '{{ $option['value'] }}'; window.localStorage.setItem('appearance.chosen', '1')"
                         x-bind:aria-checked="$flux.appearance === '{{ $option['value'] }}' ? 'true' : 'false'"
-                        x-bind:class="$flux.appearance === '{{ $option['value'] }}' ? 'bg-zinc-100 text-amber-ink dark:bg-white/10' : 'text-ink-faint hover:bg-zinc-100 hover:text-ink dark:hover:bg-white/5'"
+                        x-bind:class="$flux.appearance === '{{ $option['value'] }}' ? 'bg-zinc-100 text-amber-ink dark:bg-white/10' : 'text-ink-muted hover:bg-zinc-100 hover:text-ink dark:hover:bg-white/5'"
                         class="flex w-full items-center justify-center rounded-md p-2 transition-colors focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
                     >
                         <flux:icon :name="$option['icon']" variant="mini" class="size-4" />

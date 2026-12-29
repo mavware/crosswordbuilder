@@ -233,7 +233,8 @@ test('both chromes offer light, dark, and system appearance buttons in the user 
     preg_match('/data-test="user-menu-theme-switcher".*?<\/div>/s', $html, $switcher);
 
     expect($switcher)->not->toBeEmpty()
-        ->and($switcher[0])->not->toContain('title="');
+        ->and($switcher[0])->not->toContain('title="')
+        ->and($html)->toContain('text-ink-muted');
 })->with(['sidebar', 'header']);
 
 test('the top bar keeps the help menu for guests, who have no user menu', function () {

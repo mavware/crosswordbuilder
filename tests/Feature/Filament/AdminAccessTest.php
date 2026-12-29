@@ -76,7 +76,7 @@ test('admin panel user menu matches the user dashboard menu items', function () 
         ->assertOk()
         ->getContent();
 
-    $userMenu = Str::before(Str::after($html, 'fi-user-menu'), '</nav>');
+    $userMenu = Str::before(Str::after($html, 'fi-dropdown fi-user-menu'), '</nav>');
 
     expect($userMenu)
         ->toContain($admin->initials())
@@ -90,4 +90,8 @@ test('admin panel user menu matches the user dashboard menu items', function () 
         ->toContain('href="'.route('profile.edit').'"')
         ->toContain(__('Log out'))
         ->not->toContain('href="'.url('/dashboard').'"');
+
+    expect($html)
+        ->toContain(':root:not(.dark) .fi-dropdown-list-item-label { color: var(--gray-950); }')
+        ->toContain(':root:not(.dark) .fi-dropdown-list-item > .fi-icon { color: var(--gray-600); }');
 });

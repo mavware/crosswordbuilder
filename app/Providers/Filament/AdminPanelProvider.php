@@ -151,6 +151,13 @@ class AdminPanelProvider extends PanelProvider
             .'.fi-topbar-start .fi-logo { margin-inline-start: 0; }'
             .'.fi-logo { font-weight: 500; letter-spacing: var(--logo-brand-tracking, normal); -webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto; }'
             .'.fi-body-has-topbar .fi-sidebar-header { padding-inline: 1rem; }'
+            .':root:not(.dark) .fi-dropdown-list-item-label { color: var(--gray-950); }'
+            .':root:not(.dark) .fi-dropdown-list-item > .fi-icon { color: var(--gray-600); }'
+            .':root:not(.dark) .fi-theme-switcher-btn:not(.fi-active) { color: var(--gray-600); }'
+            .':root:not(.dark) .fi-user-menu-name { color: var(--gray-950); }'
+            .':root:not(.dark) .fi-user-menu-email { color: var(--gray-600); }'
+            .'.dark .fi-user-menu-name { color: #ffffff; }'
+            .'.dark .fi-user-menu-email { color: var(--gray-400); }'
             .'</style>';
     }
 
@@ -195,8 +202,8 @@ class AdminPanelProvider extends PanelProvider
             '<div style="display: flex; align-items: center; gap: 0.5rem;">'
             .'<div style="display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; flex-shrink: 0; border-radius: 0.375rem; background: color-mix(in srgb, var(--gray-500) 18%, transparent); font-size: 0.75rem; font-weight: 600;">'.e($user->initials()).'</div>'
             .'<div style="min-width: 0; flex: 1; text-align: start; line-height: 1.25;">'
-            .'<div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600;">'.e($user->name).'</div>'
-            .'<div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.75rem; font-weight: 400; color: var(--gray-500);">'.e($user->email).'</div>'
+            .'<div class="fi-user-menu-name" style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600;">'.e($user->name).'</div>'
+            .'<div class="fi-user-menu-email" style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.75rem; font-weight: 400;">'.e($user->email).'</div>'
             .'</div>'
             .'</div>'
         );
