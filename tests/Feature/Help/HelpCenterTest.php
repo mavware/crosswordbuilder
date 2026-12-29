@@ -4,6 +4,7 @@ use App\Http\Controllers\SitemapController;
 use App\Models\HelpArticle;
 use App\Models\User;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Str;
 use Spatie\Permission\Models\Role;
 
 test('help center index renders for guests with seeded categories', function () {
@@ -145,4 +146,14 @@ test('help articles render internal links to the converter as anchors', function
         ->assertOk()
         ->assertSee('href="'.route('tools.convert', absolute: false).'"', false)
         ->assertSee('crossword file converter');
+});
+
+test('help center article list fills the page container width', function () {
+    $html = $this->get(route('help.index'))
+        ->assertOk()
+        ->getContent();
+
+    $container = Str::before(Str::after($html, 'data-test="help-articles-container"'), '>');
+
+    expect($container)->not->toContain('max-w-3xl');
 });

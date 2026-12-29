@@ -72,7 +72,7 @@ class extends Component {
             :subtitle="__('Guides and answers for constructors and solvers.')"
         />
 
-        <div class="mx-auto w-full max-w-3xl space-y-8">
+        <div class="space-y-8" data-test="help-articles-container">
             <flux:input
                 wire:model.live.debounce.300ms="search"
                 icon="magnifying-glass"
