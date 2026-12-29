@@ -89,8 +89,7 @@ class AppNavigation
 
     /**
      * The links the top bar's user menu offers a registered user: their
-     * favorites and the constructors directory, then help, support, and (for
-     * admins) the admin panel.
+     * favorites and the constructors directory, then help and support.
      *
      * @return array<int, NavigationItem>
      */
@@ -98,7 +97,7 @@ class AppNavigation
     {
         return [
             ...$this->sidebarAccount($user),
-            ...$this->secondary($user),
+            ...$this->supportLinks(),
         ];
     }
 
@@ -124,7 +123,29 @@ class AppNavigation
      */
     public function secondary(?User $user): array
     {
-        $items = [
+        $items = $this->supportLinks();
+
+        if ($user?->hasRole('Admin')) {
+            $items[] = new NavigationItem(
+                label: __('Admin'),
+                icon: 'shield-check',
+                href: route('filament.admin.home'),
+                navigate: false,
+            );
+        }
+
+        return $items;
+    }
+
+    /**
+     * Help Center and Support links shared by the top bar's menus and the
+     * sidebar's secondary group.
+     *
+     * @return array<int, NavigationItem>
+     */
+    private function supportLinks(): array
+    {
+        return [
             new NavigationItem(
                 label: __('Help Center'),
                 icon: 'question-mark-circle',
@@ -138,17 +159,6 @@ class AppNavigation
                 current: $this->request->routeIs('support.*'),
             ),
         ];
-
-        if ($user?->hasRole('Admin')) {
-            $items[] = new NavigationItem(
-                label: __('Admin'),
-                icon: 'shield-check',
-                href: route('filament.admin.home'),
-                navigate: false,
-            );
-        }
-
-        return $items;
     }
 
     /**

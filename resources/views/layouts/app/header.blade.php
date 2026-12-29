@@ -13,6 +13,10 @@
 <flux:header sticky class="bg-surface border-line border-b max-lg:px-3">
     <x-app-logo href="{{ route('crosswords.index') }}" wire:navigate class="me-4 max-sm:me-1 max-sm:[&>div:last-child]:hidden"/>
 
+    @if (auth()->user()?->hasRole('Admin'))
+        <x-panel-switcher class="me-3 max-sm:me-1.5" />
+    @endif
+
     <flux:navbar class="-mb-px max-lg:hidden" data-test="header-nav">
         @foreach ($navigation->main(auth()->user()) as $group)
             @unless ($loop->first)

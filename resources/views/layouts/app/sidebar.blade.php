@@ -15,6 +15,12 @@
         <flux:sidebar.collapse data-test="sidebar-collapse-button"/>
     </flux:sidebar.header>
 
+    @if (auth()->user()?->hasRole('Admin'))
+        <div class="px-4 in-data-flux-sidebar-collapsed-desktop:hidden" data-test="sidebar-panel-switcher">
+            <x-panel-switcher full-width />
+        </div>
+    @endif
+
     @include('partials.navigation.sidebar-nav')
 
     <flux:spacer/>
@@ -63,6 +69,10 @@
 <!-- Mobile User Menu -->
 <flux:header class="lg:hidden">
     <flux:sidebar.toggle class="lg:hidden" icon="bars-2" inset="left"/>
+
+    @if (auth()->user()?->hasRole('Admin'))
+        <x-panel-switcher class="ms-2" />
+    @endif
 
     <flux:spacer/>
 

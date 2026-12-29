@@ -187,23 +187,29 @@ test('the current Reference tab stays highlighted after a search re-renders the 
     'words' => ['pages::words.index', 'words.index', 'clues.index'],
 ]);
 
-test('the top bar offers an admin the admin link from the user menu', function () {
-    config(['crosswordbuilder.navigation' => 'header']);
+test('neither chrome includes the admin link in the user menu dropdown', function (string $navigation) {
+    config(['crosswordbuilder.navigation' => $navigation]);
 
     Role::findOrCreate('Admin');
     $admin = User::factory()->create();
     $admin->assignRole('Admin');
 
-    $this->actingAs($admin)
+    $html = $this->actingAs($admin)
         ->get(route('crosswords.index'))
         ->assertOk()
-        ->assertSeeInOrder([
-            'data-test="user-menu-links"',
-            'href="'.route('support.index').'"',
-            'href="'.route('filament.admin.home').'"',
-            'href="'.route('profile.edit').'"',
-        ], false);
-});
+        ->assertSee('data-test="user-menu-links"', false)
+        ->getContent();
+
+    preg_match_all('/data-test="user-menu-links".*?<\/div>/s', $html, $userMenus);
+
+    expect($userMenus[0])->not->toBeEmpty();
+
+    foreach ($userMenus[0] as $userMenu) {
+        expect($userMenu)
+            ->not->toContain('href="'.route('filament.admin.home').'"')
+            ->not->toContain('>'.__('Admin').'<');
+    }
+})->with(['sidebar', 'header']);
 
 test('the top bar keeps the help menu for guests, who have no user menu', function () {
     config(['crosswordbuilder.navigation' => 'header']);
@@ -307,6 +313,52 @@ test('both chromes offer an admin the admin link', function (string $navigation)
     foreach (expectedNavigationLinks(registered: true, admin: true) as $href) {
         $response->assertSee('href="'.$href.'"', false);
     }
+})->with(['sidebar', 'header']);
+
+test('both chromes show the admin/user switcher on the dashboard for admins only', function (string $navigation) {
+    config(['crosswordbuilder.navigation' => $navigation]);
+
+    Role::findOrCreate('Admin');
+    $admin = User::factory()->create();
+    $admin->assignRole('Admin');
+
+    $html = $this->actingAs($admin)
+        ->get(route('crosswords.index'))
+        ->assertOk()
+        ->assertSee('data-test="panel-switcher"', false)
+        ->getContent();
+
+    preg_match_all('/<nav[^>]*data-test="panel-switcher"[^>]*>.*?<\/nav>/s', $html, $switchers);
+
+    expect($switchers[0])->not->toBeEmpty();
+
+    foreach ($switchers[0] as $switcher) {
+        expect($switcher)
+            ->toContain('href="'.route('filament.admin.home').'"')
+            ->toContain('href="'.route('crosswords.index').'"')
+            ->toMatch('/<a[^>]*href="'.preg_quote(route('crosswords.index'), '/').'"[^>]*aria-current="page"[^>]*>/s')
+            ->not->toMatch('/<a[^>]*href="'.preg_quote(route('filament.admin.home'), '/').'"[^>]*aria-current="page"[^>]*>/s');
+    }
+
+    $regularUser = User::factory()->create();
+
+    $this->actingAs($regularUser)
+        ->get(route('crosswords.index'))
+        ->assertOk()
+        ->assertDontSee('data-test="panel-switcher"', false);
+
+    $anon = app(AnonymousUserManager::class)->create();
+
+    $this->actingAs($anon)
+        ->get(route('crosswords.index'))
+        ->assertOk()
+        ->assertDontSee('data-test="panel-switcher"', false);
+
+    auth()->logout();
+
+    $this->get(route('help.index'))
+        ->assertOk()
+        ->assertDontSee('data-test="panel-switcher"', false);
 })->with(['sidebar', 'header']);
 
 test('both chromes offer a guest a sign up button and no account links', function (string $navigation) {
