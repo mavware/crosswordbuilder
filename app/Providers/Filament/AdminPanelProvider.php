@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Providers\Filament;
 
+use App\Enums\Theme;
 use App\Filament\Pages\Dashboard;
 use App\Filament\Pages\PulseDashboard;
 use Filament\Actions\Action;
@@ -19,6 +20,7 @@ use Filament\Support\Icons\Heroicon;
 use Filament\View\PanelsRenderHook;
 use Filament\Widgets\AccountWidget;
 use Filament\Widgets\FilamentInfoWidget;
+use Illuminate\Contracts\View\View;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
@@ -35,6 +37,14 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
+            ->brandName(function (): string {
+                $name = config('app.name');
+
+                return is_string($name) ? $name : '';
+            })
+            ->brandLogo(fn (): View => view('components.app-logo', ['linked' => false]))
+            ->brandLogoHeight('1.75rem')
+            ->favicon(fn (): string => asset(Theme::current()->logoFile()))
             ->colors([
                 'primary' => Color::Amber,
             ])
@@ -57,6 +67,10 @@ class AdminPanelProvider extends PanelProvider
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
             ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
             ->discoverClusters(in: app_path('Filament/Clusters'), for: 'App\Filament\Clusters')
+            ->renderHook(
+                PanelsRenderHook::STYLES_AFTER,
+                fn (): string => '<link rel="stylesheet" href="'.e(Theme::current()->brandFontUrl()).'"><style>:root { '.Theme::current()->logoCssVariables().' }</style>',
+            )
             ->renderHook(
                 PanelsRenderHook::HEAD_END,
                 fn (): string => PulseDashboard::renderAssets(),

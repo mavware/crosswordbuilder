@@ -1,6 +1,8 @@
 <?php
 
+use App\Enums\Theme;
 use App\Models\User;
+use Spatie\Permission\Models\Role;
 
 test('welcome page nav shows the logo followed by the app name', function () {
     $this->get('/')
@@ -40,4 +42,29 @@ test('the logo letters are white in every theme', function () {
         expect(file_get_contents(public_path($file)))
             ->toMatch('/<text[^>]*fill="#ffffff"/', "The $file favicon letters are not white");
     }
+});
+
+test('admin panel brand uses the shared app logo component', function () {
+    Role::findOrCreate('Admin', 'web');
+    $admin = User::factory()->create();
+    $admin->assignRole('Admin');
+
+    $html = $this->actingAs($admin)
+        ->followingRedirects()
+        ->get('/admin')
+        ->assertOk()
+        ->assertSeeInOrder([
+            'class="fi-logo"',
+            '<svg viewBox="0 0 32 32" role="img" aria-label="'.config('app.name').'" data-app-logo',
+            config('app.name'),
+        ], false)
+        ->assertSee('--logo-fill:', false)
+        ->assertSee(asset(Theme::current()->logoFile()), false)
+        ->assertSee(Theme::current()->brandFontUrl(), false)
+        ->getContent();
+
+    preg_match('/<div[^>]*class="fi-logo"[^>]*>.*?<\/div>/s', $html, $logo);
+
+    expect($logo)->not->toBeEmpty()
+        ->and($logo[0])->not->toContain('<a ');
 });

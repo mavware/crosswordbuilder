@@ -39,4 +39,27 @@ enum Theme: string
             self::Modern => 'logo-modern.svg',
         };
     }
+
+    /**
+     * Inline CSS custom properties for the SVG logo mark and brand text when
+     * rendered outside the main app stylesheet (such as the Filament admin panel).
+     */
+    public function logoCssVariables(): string
+    {
+        return match ($this) {
+            self::Classical => "--logo-fill: #b68235; --logo-ink: #ffffff; --logo-radius: 4px; --logo-font: 'Cormorant Garamond', Georgia, serif; --logo-weight: 600; --logo-brand-font: 'Lora', Georgia, 'Times New Roman', serif;",
+            self::Modern => "--logo-fill: oklch(76.9% 0.188 70.08); --logo-ink: #ffffff; --logo-radius: 6px; --logo-font: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif; --logo-weight: 700; --logo-brand-font: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;",
+        };
+    }
+
+    /**
+     * Bunny Fonts stylesheet URL for the theme's brand and logo typography.
+     */
+    public function brandFontUrl(): string
+    {
+        return match ($this) {
+            self::Classical => 'https://fonts.bunny.net/css?family=lora:500|cormorant-garamond:600',
+            self::Modern => 'https://fonts.bunny.net/css?family=instrument-sans:500,700',
+        };
+    }
 }
