@@ -38,6 +38,15 @@ class SupportTicketPolicy
         return $user->id === $ticket->user_id || $user->hasRole('Admin');
     }
 
+    public function close(User $user, SupportTicket $ticket): bool
+    {
+        if ($ticket->status === 'closed') {
+            return false;
+        }
+
+        return $user->id === $ticket->user_id || $user->hasRole('Admin');
+    }
+
     public function delete(User $user, SupportTicket $ticket): bool
     {
         return $user->hasRole('Admin');

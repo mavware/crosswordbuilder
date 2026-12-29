@@ -90,4 +90,15 @@ class SupportTicket extends Model
     {
         return $this->hasMany(TicketResponse::class);
     }
+
+    /**
+     * Mark the ticket as closed and preserve any existing closure timestamp.
+     */
+    public function close(): void
+    {
+        $this->update([
+            'status' => 'closed',
+            'closed_at' => $this->closed_at ?? now(),
+        ]);
+    }
 }

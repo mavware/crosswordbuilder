@@ -2,6 +2,7 @@
 
 use App\Models\SupportTicket;
 use App\Models\TicketResponse;
+use Flux\Flux;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 use Livewire\Attributes\Computed;
@@ -42,11 +43,35 @@ new #[Title('Ticket Detail')] class extends Component {
         $this->reset('responseBody');
         unset($this->responses);
     }
+
+    public function closeTicket(): void
+    {
+        Gate::authorize('close', $this->ticket);
+
+        $this->ticket->close();
+        $this->ticket->refresh();
+
+        Flux::toast(
+            text: __('Ticket closed.'),
+            variant: 'success',
+        );
+    }
 }
 ?>
 
 <div class="space-y-6">
     <x-page-header :kicker="__('Support ticket')" :title="$ticket->subject">
+        @can('close', $ticket)
+            <x-header-button
+                variant="secondary"
+                icon="check-circle"
+                wire:click="closeTicket"
+                wire:confirm="{{ __('Are you sure you want to close this ticket? You will no longer be able to add responses.') }}"
+                data-test="close-ticket-button"
+            >
+                {{ __('Close Ticket') }}
+            </x-header-button>
+        @endcan
         <x-header-button variant="secondary" icon="arrow-left" :href="route('support.index')" wire:navigate aria-label="{{ __('Support Tickets') }}" />
     </x-page-header>
 

@@ -131,8 +131,30 @@ test('user cannot add response to a closed ticket', function () {
 
     Livewire::test('pages::support.show', ['ticket' => $ticket])
         ->assertDontSee('Add a Response')
+        ->assertDontSee('data-test="close-ticket-button"', false)
         ->assertSee('This ticket has been closed.');
 });
+
+test('user can close their own unclosed support ticket', function (string $status) {
+    $user = User::factory()->create();
+    $ticket = SupportTicket::factory()->create([
+        'user_id' => $user->id,
+        'status' => $status,
+    ]);
+    $this->actingAs($user);
+
+    Livewire::test('pages::support.show', ['ticket' => $ticket])
+        ->assertSee('data-test="close-ticket-button"', false)
+        ->call('closeTicket')
+        ->assertDontSee('data-test="close-ticket-button"', false)
+        ->assertDontSee('Add a Response')
+        ->assertSee('This ticket has been closed.');
+
+    $ticket->refresh();
+
+    expect($ticket->status)->toBe('closed')
+        ->and($ticket->closed_at)->not->toBeNull();
+})->with(['open', 'in_progress', 'resolved']);
 
 test('status filter shows only matching tickets', function () {
     $user = User::factory()->create();

@@ -100,3 +100,22 @@ test('unrelated user cannot respond to ticket', function () {
         ->get(route('support.show', $ticket))
         ->assertForbidden();
 });
+
+test('user cannot close an already closed ticket', function () {
+    $owner = User::factory()->create();
+    $ticket = SupportTicket::factory()->closed()->create(['user_id' => $owner->id]);
+
+    $this->actingAs($owner);
+
+    Livewire::test('pages::support.show', ['ticket' => $ticket])
+        ->call('closeTicket')
+        ->assertForbidden();
+});
+
+test('unrelated user cannot close another users ticket', function () {
+    $owner = User::factory()->create();
+    $stranger = User::factory()->create();
+    $ticket = SupportTicket::factory()->open()->create(['user_id' => $owner->id]);
+
+    expect($stranger->can('close', $ticket))->toBeFalse();
+});
