@@ -34,6 +34,35 @@
             </div>
         </div>
         <flux:menu.separator />
+        <div
+            x-data
+            role="group"
+            aria-label="{{ __('Appearance') }}"
+            class="grid grid-flow-col gap-x-1 px-1 py-0.5"
+            data-test="user-menu-theme-switcher"
+        >
+            @foreach ([
+                ['value' => 'light', 'icon' => 'sun', 'label' => __('Light')],
+                ['value' => 'dark', 'icon' => 'moon', 'label' => __('Dark')],
+                ['value' => 'system', 'icon' => 'computer-desktop', 'label' => __('System')],
+            ] as $option)
+                <flux:tooltip :content="$option['label']" position="top" class="w-full">
+                    <button
+                        type="button"
+                        role="menuitemradio"
+                        aria-label="{{ $option['label'] }}"
+                        data-test="theme-switcher-{{ $option['value'] }}"
+                        x-on:click="$flux.appearance = '{{ $option['value'] }}'; window.localStorage.setItem('appearance.chosen', '1')"
+                        x-bind:aria-checked="$flux.appearance === '{{ $option['value'] }}' ? 'true' : 'false'"
+                        x-bind:class="$flux.appearance === '{{ $option['value'] }}' ? 'bg-zinc-100 text-amber-ink dark:bg-white/10' : 'text-ink-faint hover:bg-zinc-100 hover:text-ink dark:hover:bg-white/5'"
+                        class="flex w-full items-center justify-center rounded-md p-2 transition-colors focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+                    >
+                        <flux:icon :name="$option['icon']" variant="mini" class="size-4" />
+                    </button>
+                </flux:tooltip>
+            @endforeach
+        </div>
+        <flux:menu.separator />
         <flux:menu.radio.group>
             @if (count($links) > 0)
                 <div data-test="user-menu-links">

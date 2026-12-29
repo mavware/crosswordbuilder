@@ -211,6 +211,31 @@ test('neither chrome includes the admin link in the user menu dropdown', functio
     }
 })->with(['sidebar', 'header']);
 
+test('both chromes offer light, dark, and system appearance buttons in the user menu dropdown', function (string $navigation) {
+    config(['crosswordbuilder.navigation' => $navigation]);
+
+    $html = $this->actingAs(User::factory()->create())
+        ->get(route('crosswords.index'))
+        ->assertOk()
+        ->assertSeeInOrder([
+            'data-test="user-menu-theme-switcher"',
+            'data-flux-tooltip',
+            'aria-label="'.__('Light').'"',
+            'data-test="theme-switcher-light"',
+            'aria-label="'.__('Dark').'"',
+            'data-test="theme-switcher-dark"',
+            'aria-label="'.__('System').'"',
+            'data-test="theme-switcher-system"',
+            'href="'.route('profile.edit').'"',
+        ], false)
+        ->getContent();
+
+    preg_match('/data-test="user-menu-theme-switcher".*?<\/div>/s', $html, $switcher);
+
+    expect($switcher)->not->toBeEmpty()
+        ->and($switcher[0])->not->toContain('title="');
+})->with(['sidebar', 'header']);
+
 test('the top bar keeps the help menu for guests, who have no user menu', function () {
     config(['crosswordbuilder.navigation' => 'header']);
 

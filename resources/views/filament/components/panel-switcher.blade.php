@@ -1,3 +1,7 @@
+@props([
+    'mobile' => false,
+])
+
 @php
     $adminUrl = filament()->getUrl();
     $userUrl = route('crosswords.index');
@@ -6,8 +10,11 @@
 <nav
     data-test="panel-switcher"
     aria-label="{{ __('Switch between admin and user views') }}"
-    class="fi-panel-switcher"
-    style="display: inline-flex; align-items: center; margin-inline-start: 0.75rem; padding: 3px; border-radius: 9999px; background: color-mix(in srgb, var(--gray-500) 18%, transparent); font-size: 0.75rem; font-weight: 600; line-height: 1;"
+    @class([
+        'fi-panel-switcher',
+        'fi-panel-switcher-mobile' => $mobile,
+    ])
+    style="display: inline-flex; align-items: center; {{ $mobile ? '' : 'margin-inline-start: 0.75rem; ' }}padding: 3px; border-radius: 9999px; background: color-mix(in srgb, var(--gray-500) 18%, transparent); font-size: 0.75rem; font-weight: 600; line-height: 1;"
 >
     <a
         href="{{ $adminUrl }}"

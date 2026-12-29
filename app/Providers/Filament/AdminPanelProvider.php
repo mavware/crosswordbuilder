@@ -7,6 +7,7 @@ namespace App\Providers\Filament;
 use App\Enums\Theme;
 use App\Filament\Pages\Dashboard;
 use App\Filament\Pages\PulseDashboard;
+use App\Models\User;
 use Filament\Actions\Action;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -26,6 +27,8 @@ use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\HtmlString;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 
 class AdminPanelProvider extends PanelProvider
@@ -37,6 +40,7 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
+            ->globalSearch(false)
             ->brandName(function (): string {
                 $name = config('app.name');
 
@@ -92,10 +96,42 @@ class AdminPanelProvider extends PanelProvider
                 PanelsRenderHook::TOPBAR_LOGO_AFTER,
                 fn (): string => view('filament.components.panel-switcher')->render(),
             )
-            ->usermenuitems([
-                Action::make('Dashboard')
-                    ->icon('heroicon-o-home')
-                    ->url('/dashboard'),
+            ->renderHook(
+                PanelsRenderHook::GLOBAL_SEARCH_BEFORE,
+                fn (): string => view('filament.components.panel-switcher', ['mobile' => true])->render(),
+            )
+            ->userMenuItems([
+                'profile' => fn (Action $action): Action => $action
+                    ->icon(null)
+                    ->label(fn (): HtmlString => $this->renderUserMenuProfile()),
+                Action::make('favorites')
+                    ->label(__('Favorites'))
+                    ->icon(Heroicon::OutlinedHeart)
+                    ->url(fn (): string => route('favorites.index'))
+                    ->sort(1),
+                Action::make('constructors')
+                    ->label(__('Constructors'))
+                    ->icon(Heroicon::OutlinedUsers)
+                    ->url(fn (): string => route('constructors.index'))
+                    ->sort(2),
+                Action::make('help')
+                    ->label(__('Help Center'))
+                    ->icon(Heroicon::OutlinedQuestionMarkCircle)
+                    ->url(fn (): string => route('help.index'))
+                    ->sort(3),
+                Action::make('support')
+                    ->label(__('Support'))
+                    ->icon(Heroicon::OutlinedChatBubbleLeftRight)
+                    ->url(fn (): string => route('support.index'))
+                    ->sort(4),
+                Action::make('settings')
+                    ->label(__('Settings'))
+                    ->icon(Heroicon::OutlinedCog6Tooth)
+                    ->url(fn (): string => route('profile.edit'))
+                    ->sort(5),
+                'logout' => fn (Action $action): Action => $action
+                    ->label(__('Log out'))
+                    ->icon(Heroicon::OutlinedArrowRightStartOnRectangle),
             ])
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
             ->widgets([
@@ -128,10 +164,33 @@ class AdminPanelProvider extends PanelProvider
             .':root { '.Theme::current()->logoCssVariables().' }'
             .'.fi-body { --topbar-height: 3.5rem; }'
             .'.fi-topbar { padding-inline: 0.75rem; }'
-            .'@media (min-width: 64rem) { .fi-topbar { padding-inline: 2rem; } }'
+            .'@media (min-width: 64rem) { .fi-topbar { padding-inline: 2rem; } .fi-panel-switcher-mobile { display: none !important; } }'
             .'.fi-topbar-start .fi-logo { margin-inline-start: 0; }'
             .'.fi-logo { font-weight: 500; letter-spacing: var(--logo-brand-tracking, normal); -webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto; }'
             .'.fi-body-has-topbar .fi-sidebar-header { padding-inline: 1rem; }'
             .'</style>';
+    }
+
+    /**
+     * Render the signed-in admin's initials, name, and email inside the
+     * Filament user menu header to match the user dashboard's menu.
+     */
+    private function renderUserMenuProfile(): HtmlString
+    {
+        $user = Auth::user();
+
+        if (! $user instanceof User) {
+            return new HtmlString('');
+        }
+
+        return new HtmlString(
+            '<div style="display: flex; align-items: center; gap: 0.5rem;">'
+            .'<div style="display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; flex-shrink: 0; border-radius: 0.375rem; background: color-mix(in srgb, var(--gray-500) 18%, transparent); font-size: 0.75rem; font-weight: 600;">'.e($user->initials()).'</div>'
+            .'<div style="min-width: 0; flex: 1; text-align: start; line-height: 1.25;">'
+            .'<div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600;">'.e($user->name).'</div>'
+            .'<div style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.75rem; font-weight: 400; color: var(--gray-500);">'.e($user->email).'</div>'
+            .'</div>'
+            .'</div>'
+        );
     }
 }
